@@ -1,8 +1,6 @@
-name: 检查新角色与攻略
+name: 按需更新角色攻略
 
 on:
-  schedule:
-    - cron: '17 12 * * *' # 20:17 Asia/Shanghai
   workflow_dispatch:
     inputs:
       replay:
@@ -28,7 +26,7 @@ jobs:
         with:
           ref: main
       - name: 演练历史角色
-        if: github.event_name == 'workflow_dispatch' && inputs.replay != ''
+        if: inputs.replay != ''
         env:
           REPLAY: ${{ inputs.replay }}
         run: python3 scripts/sync_guides.py --replay "$REPLAY"

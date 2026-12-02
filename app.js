@@ -398,7 +398,7 @@
   const travelers = atlas.characters.filter((c) => c.id.startsWith('traveler-')).length;
   const total = atlas.characters.length;
   $('hero-count').textContent = total + ' 份角色档案';
-  $('collection-scope').textContent = '已收录 ' + total + ' 份档案，含旅行者的 ' + travelers + ' 种元素形态。男女奇偶共用一份攻略。新角色实装且配装、面板和阵容资料齐全后加入图鉴。';
+  $('collection-scope').textContent = '已收录 ' + total + ' 份档案，含旅行者的 ' + travelers + ' 种元素形态。男女奇偶共用一份攻略。每次更新均核对新角色的实装时间、配装、毕业面板和阵容。';
   $('elements').innerHTML = ['', '火','水','风','雷','草','冰','岩'].map((el) =>
     '<button type="button" class="element-btn" data-element="' + el + '" aria-label="' + (el ? el + '元素' : '全部元素') + '"' +
     (el ? ' style="' + theme(el) + '"' : '') + '>' + (el ? elementImage(el) + el : '全部') + '</button>').join('');
