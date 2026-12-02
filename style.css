@@ -203,7 +203,7 @@ body:has(dialog[open]){overflow:hidden}
 .build-options{display:flex;gap:6px;flex-wrap:wrap}
 .build-options button{border:1px solid #405064;border-radius:5px;padding:5px 9px;color:#c2ccda;font-size:.83rem;background:#1d2939}
 .build-options button[aria-pressed="true"]{color:#f0d497;border-color:#a38a5b;background:#3a342c}
-.detail-tabs{display:grid;grid-template-columns:repeat(4,1fr);flex:0 0 auto;border-bottom:1px solid #384354;background:#182332;padding:0 21px}
+.detail-tabs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));flex:0 0 auto;border-bottom:1px solid #384354;background:#182332;padding:0 21px}
 .detail-tabs button{position:relative;display:flex;justify-content:center;align-items:center;gap:7px;padding:10px 4px 12px;color:#aebbcc;font-size:.9rem}
 .detail-tabs button[aria-selected="true"]{color:var(--gold-light);font-weight:600}
 .detail-tabs button[aria-selected="true"]::after{content:"";position:absolute;bottom:-1px;left:12%;right:12%;height:2px;background:var(--gold)}
@@ -293,7 +293,6 @@ button.team-mate:hover{border-color:var(--gold)}
 .card[data-id="raidenshogun"] .card-art{width:auto;height:132%;left:47%;top:-2%}
 .card[data-id="bennett"] .card-art{left:52%}
 @media(max-width:480px){.card[data-id="raidenshogun"] .card-art{left:44%}}
-.detail-tabs{grid-template-columns:repeat(5,minmax(0,1fr))}
 .tab-short{display:none}
 .play-intro{background:#1c2a39;border:1px solid #3a4a59;border-radius:7px;padding:11px 14px}
 .play-intro strong{font-weight:650;color:var(--gold-light);font-size:.94rem}
@@ -312,12 +311,37 @@ button.team-mate:hover{border-color:var(--gold)}
 .const-top strong{color:#f2e7ce;font-size:1rem}
 .const-top span{font-size:.73rem;line-height:1.5;padding:1px 6px;background:#39362f;border:1px solid #5e5441;border-radius:4px;color:var(--gold-light)}
 .const-copy p{color:#cdd6e1;font-size:.94rem;line-height:1.75;margin:4px 0 0}
+.wish-counts{display:flex;flex-wrap:wrap;gap:5px 18px;margin:0 0 15px;color:var(--muted);font-size:.86rem}
+.wish-counts b{color:var(--gold-light);font-size:1rem;font-variant-numeric:tabular-nums}
+.wish-timeline{list-style:none;margin:0;padding:0 0 0 5px}
+.wish-entry{position:relative;border-left:1px solid #465568;padding:0 0 15px 18px}
+.wish-entry:last-child{border-left-color:transparent;padding-bottom:0}
+.wish-entry::before{content:"";position:absolute;top:.42em;left:-4px;width:7px;height:7px;border:1px solid #94a7bb;border-radius:50%;background:#233142}
+.wish-debut::before{background:var(--gold);border-color:var(--gold);border-radius:1px;transform:rotate(45deg)}
+.wish-special::before{border-color:#bab0d8;background:#66577e}
+.wish-entry-head,.wish-entry-detail{display:flex;align-items:baseline;justify-content:space-between;gap:4px 16px}
+.wish-entry-head strong{color:#ece7dc;font-size:.96rem;font-weight:610}
+.wish-debut .wish-entry-head strong{color:var(--gold-light)}
+.wish-dates{color:#e3e9ee;font-size:.88rem;font-variant-numeric:tabular-nums}
+.wish-dates time{white-space:nowrap}
+.wish-dates>span{font-size:.77rem;color:var(--muted);padding:0 3px}
+.wish-entry-detail{margin-top:2px;color:var(--muted);font-size:.79rem;line-height:1.6}
+.wish-entry-detail a{display:inline-flex;align-items:center;gap:4px;flex:none;color:var(--gold);padding:2px 0}
+.wish-entry-detail a:hover,.wish-entry-detail a:focus-visible{text-decoration:underline}
+.wish-entry-detail .icon{width:12px;height:12px}
+@media(min-width:601px) and (max-width:760px){
+ .detail-tabs{padding:0 8px}.detail-tabs .icon{display:none}
+}
 @media(max-width:600px){
+ .detail-tabs{grid-template-columns:1fr .8fr .8fr 1.25fr .8fr 1.25fr}
  .detail-tabs button{min-height:44px;gap:0;font-size:.86rem}
  .detail-tabs .icon,.detail-tabs .tab-full{display:none}
  .detail-tabs .tab-short{display:inline}
  .play-intro{padding:9px 11px}.play-intro p,.rotation li,.const-copy p{font-size:.88rem}
  .constellations li{gap:9px;padding:11px}.const-sigil{width:33px;height:33px;flex-basis:33px}.const-top strong{font-size:.92rem}.const-top{gap:4px 6px}
+ .wish-entry-head{flex-direction:column;gap:1px}
+ .wish-entry-head strong{padding-right:4.8rem}
+ .wish-entry-detail a{position:absolute;right:0;top:0;min-height:24px;align-items:baseline;padding:0}
 }
 
 .detail-title small{font:400 .76rem/1.5 var(--sans);letter-spacing:0;color:var(--subtle);margin-left:auto}

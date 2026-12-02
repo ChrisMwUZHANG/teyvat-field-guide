@@ -34,6 +34,37 @@ def version_key(version):
     return tuple(map(int, version.split(".")))
 
 
+def validate_wishes(history, characters):
+    by_id = {c["id"]: c for c in characters}
+    checked = date.fromisoformat(history["updated"])
+    banners = history["banners"]
+    if not banners or urlsplit(history["source"]).scheme != "https":
+        raise ValueError("缺少角色祈愿记录或资料来源")
+    pages = set()
+    last_start = date.min
+    for b in banners:
+        page = b["page"]
+        start, end = date.fromisoformat(b["start"]), date.fromisoformat(b["end"])
+        if page in pages or not page.endswith("/" + b["start"]) or not last_start <= start <= checked or end < start:
+            raise ValueError(f"祈愿日期、顺序或编号有误 {page}")
+        pages.add(page)
+        last_start = start
+        version_key(b["version"])
+        if b["kind"] not in {"event", "chronicled", "lightrace"} or (b["kind"] != "event" and not b.get("name")):
+            raise ValueError(f"无效祈愿类别 {page}")
+        source = urlsplit(b["source"])
+        if source.scheme != "https" or not source.hostname:
+            raise ValueError(f"缺少祈愿公告 {page}")
+        if not b["five"] or not b["four"] or len(set(b["five"] + b["four"])) != len(b["five"]) + len(b["four"]):
+            raise ValueError(f"祈愿名单空缺或重复 {page}")
+        for rarity, members in ((5, b["five"]), (4, b["four"])):
+            for key in members:
+                # A new banner may arrive before all featured characters have complete build guides.
+                c = by_id.get(key)
+                if not re.fullmatch(r"[a-z0-9-]+", key) or (c and (c["rarity"] != rarity or c["released"] > b["start"])):
+                    raise ValueError(f"祈愿角色、星级或实装时间不符 {page} · {key}")
+
+
 def validate(data, staging=None):
     def require(test, message):
         if not test:
@@ -54,6 +85,7 @@ def validate(data, staging=None):
     chars = data["characters"]
     names = {c["name"] for c in chars}
     require(chars and len(chars) == len(names) == len({c["id"] for c in chars}), "角色名称或 ID 重复")
+    validate_wishes(data["wishes"], chars)
     for item in data["sets"].values():
         for slot in SLOTS:
             asset("sets", item["key"] + "-" + slot, item.get("ext", "webp"))

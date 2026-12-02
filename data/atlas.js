@@ -14118,5 +14118,3342 @@ window.TEYVAT_ATLAS = {
       "type": "单手剑",
       "stat": "暴击率"
     }
+  },
+  "wishes": {
+    "updated": "2026-12-03",
+    "source": "https://genshin-impact.fandom.com/wiki/Wish/List",
+    "banners": [
+      {
+        "page": "Ballad in Goblets/2020-09-28",
+        "kind": "event",
+        "version": "1.0",
+        "start": "2020-09-28",
+        "end": "2020-10-18",
+        "five": [
+          "venti"
+        ],
+        "four": [
+          "barbara",
+          "fischl",
+          "xiangling"
+        ],
+        "source": "https://x.com/GenshinImpact/status/1309704246971990017"
+      },
+      {
+        "page": "Sparkling Steps/2020-10-20",
+        "kind": "event",
+        "version": "1.0",
+        "start": "2020-10-20",
+        "end": "2020-11-10",
+        "five": [
+          "klee"
+        ],
+        "four": [
+          "xingqiu",
+          "noelle",
+          "sucrose"
+        ],
+        "source": "https://x.com/GenshinImpact/status/1317676780250038273"
+      },
+      {
+        "page": "Farewell of Snezhnaya/2020-11-11",
+        "kind": "event",
+        "version": "1.1",
+        "start": "2020-11-11",
+        "end": "2020-12-01",
+        "five": [
+          "tartaglia"
+        ],
+        "four": [
+          "diona",
+          "beidou",
+          "ningguang"
+        ],
+        "source": "https://www.hoyolab.com/article/78956"
+      },
+      {
+        "page": "Gentry of Hermitage/2020-12-01",
+        "kind": "event",
+        "version": "1.1",
+        "start": "2020-12-01",
+        "end": "2020-12-22",
+        "five": [
+          "zhongli"
+        ],
+        "four": [
+          "xinyan",
+          "razor",
+          "chongyun"
+        ],
+        "source": "https://genshin.hoyoverse.com/en/news/detail/6998"
+      },
+      {
+        "page": "Secretum Secretorum/2020-12-23",
+        "kind": "event",
+        "version": "1.2",
+        "start": "2020-12-23",
+        "end": "2021-01-12",
+        "five": [
+          "albedo"
+        ],
+        "four": [
+          "fischl",
+          "sucrose",
+          "bennett"
+        ],
+        "source": "https://genshin.hoyoverse.com/en/news/detail/7491"
+      },
+      {
+        "page": "Adrift in the Harbor/2021-01-12",
+        "kind": "event",
+        "version": "1.2",
+        "start": "2021-01-12",
+        "end": "2021-02-02",
+        "five": [
+          "ganyu"
+        ],
+        "four": [
+          "xiangling",
+          "xingqiu",
+          "noelle"
+        ],
+        "source": "https://www.hoyolab.com/article/131757"
+      },
+      {
+        "page": "Invitation to Mundane Life/2021-02-03",
+        "kind": "event",
+        "version": "1.3",
+        "start": "2021-02-03",
+        "end": "2021-02-17",
+        "five": [
+          "xiao"
+        ],
+        "four": [
+          "diona",
+          "beidou",
+          "xinyan"
+        ],
+        "source": "https://genshin.hoyoverse.com/en/news/detail/8514"
+      },
+      {
+        "page": "Dance of Lanterns/2021-02-17",
+        "kind": "event",
+        "version": "1.3",
+        "start": "2021-02-17",
+        "end": "2021-03-02",
+        "five": [
+          "keqing"
+        ],
+        "four": [
+          "ningguang",
+          "bennett",
+          "barbara"
+        ],
+        "source": "https://genshin.hoyoverse.com/en/news/detail/8617"
+      },
+      {
+        "page": "Moment of Bloom/2021-03-02",
+        "kind": "event",
+        "version": "1.3",
+        "start": "2021-03-02",
+        "end": "2021-03-16",
+        "five": [
+          "hutao"
+        ],
+        "four": [
+          "xingqiu",
+          "xiangling",
+          "chongyun"
+        ],
+        "source": "https://genshin.hoyoverse.com/en/news/detail/8894"
+      },
+      {
+        "page": "Ballad in Goblets/2021-03-17",
+        "kind": "event",
+        "version": "1.4",
+        "start": "2021-03-17",
+        "end": "2021-04-06",
+        "five": [
+          "venti"
+        ],
+        "four": [
+          "sucrose",
+          "razor",
+          "noelle"
+        ],
+        "source": "https://genshin.hoyoverse.com/en/news/detail/9269"
+      },
+      {
+        "page": "Farewell of Snezhnaya/2021-04-06",
+        "kind": "event",
+        "version": "1.4",
+        "start": "2021-04-06",
+        "end": "2021-04-27",
+        "five": [
+          "tartaglia"
+        ],
+        "four": [
+          "rosaria",
+          "barbara",
+          "fischl"
+        ],
+        "source": "https://genshin.hoyoverse.com/en/news/detail/9714"
+      },
+      {
+        "page": "Gentry of Hermitage/2021-04-28",
+        "kind": "event",
+        "version": "1.5",
+        "start": "2021-04-28",
+        "end": "2021-05-18",
+        "five": [
+          "zhongli"
+        ],
+        "four": [
+          "yanfei",
+          "noelle",
+          "diona"
+        ],
+        "source": "https://genshin.hoyoverse.com/en/news/detail/12265"
+      },
+      {
+        "page": "Born of Ocean Swell/2021-05-18",
+        "kind": "event",
+        "version": "1.5",
+        "start": "2021-05-18",
+        "end": "2021-06-08",
+        "five": [
+          "eula"
+        ],
+        "four": [
+          "xinyan",
+          "xingqiu",
+          "beidou"
+        ],
+        "source": "https://genshin.hoyoverse.com/en/news/detail/12736"
+      },
+      {
+        "page": "Sparkling Steps/2021-06-09",
+        "kind": "event",
+        "version": "1.6",
+        "start": "2021-06-09",
+        "end": "2021-06-29",
+        "five": [
+          "klee"
+        ],
+        "four": [
+          "barbara",
+          "sucrose",
+          "fischl"
+        ],
+        "source": "https://genshin.hoyoverse.com/en/news/detail/13294"
+      },
+      {
+        "page": "Leaves in the Wind/2021-06-29",
+        "kind": "event",
+        "version": "1.6",
+        "start": "2021-06-29",
+        "end": "2021-07-20",
+        "five": [
+          "kaedeharakazuha"
+        ],
+        "four": [
+          "rosaria",
+          "bennett",
+          "razor"
+        ],
+        "source": "https://genshin.hoyoverse.com/en/news/detail/13657"
+      },
+      {
+        "page": "The Heron's Court/2021-07-21",
+        "kind": "event",
+        "version": "2.0",
+        "start": "2021-07-21",
+        "end": "2021-08-10",
+        "five": [
+          "kamisatoayaka"
+        ],
+        "four": [
+          "ningguang",
+          "chongyun",
+          "yanfei"
+        ],
+        "source": "https://genshin.hoyoverse.com/en/news/detail/14330"
+      },
+      {
+        "page": "Tapestry of Golden Flames/2021-08-10",
+        "kind": "event",
+        "version": "2.0",
+        "start": "2021-08-10",
+        "end": "2021-08-31",
+        "five": [
+          "yoimiya"
+        ],
+        "four": [
+          "sayu",
+          "diona",
+          "xinyan"
+        ],
+        "source": "https://genshin.hoyoverse.com/en/news/detail/14773"
+      },
+      {
+        "page": "Reign of Serenity/2021-09-01",
+        "kind": "event",
+        "version": "2.1",
+        "start": "2021-09-01",
+        "end": "2021-09-21",
+        "five": [
+          "raidenshogun"
+        ],
+        "four": [
+          "kujousara",
+          "xiangling",
+          "sucrose"
+        ],
+        "source": "https://genshin.hoyoverse.com/en/news/detail/15391"
+      },
+      {
+        "page": "Drifting Luminescence/2021-09-21",
+        "kind": "event",
+        "version": "2.1",
+        "start": "2021-09-21",
+        "end": "2021-10-12",
+        "five": [
+          "sangonomiyakokomi"
+        ],
+        "four": [
+          "rosaria",
+          "beidou",
+          "xingqiu"
+        ],
+        "source": "https://genshin.hoyoverse.com/en/news/detail/15990"
+      },
+      {
+        "page": "Farewell of Snezhnaya/2021-10-13",
+        "kind": "event",
+        "version": "2.2",
+        "start": "2021-10-13",
+        "end": "2021-11-02",
+        "five": [
+          "tartaglia"
+        ],
+        "four": [
+          "ningguang",
+          "chongyun",
+          "yanfei"
+        ],
+        "source": "https://genshin.hoyoverse.com/en/news/detail/16388"
+      },
+      {
+        "page": "Moment of Bloom/2021-11-02",
+        "kind": "event",
+        "version": "2.2",
+        "start": "2021-11-02",
+        "end": "2021-11-23",
+        "five": [
+          "hutao"
+        ],
+        "four": [
+          "thoma",
+          "diona",
+          "sayu"
+        ],
+        "source": "https://genshin.hoyoverse.com/en/news/detail/16822"
+      },
+      {
+        "page": "Born of Ocean Swell/2021-11-24",
+        "kind": "event",
+        "version": "2.3",
+        "start": "2021-11-24",
+        "end": "2021-12-14",
+        "five": [
+          "eula"
+        ],
+        "four": [
+          "bennett",
+          "noelle",
+          "rosaria"
+        ],
+        "source": "https://genshin.hoyoverse.com/en/news/detail/17165"
+      },
+      {
+        "page": "Secretum Secretorum/2021-11-24",
+        "kind": "event",
+        "version": "2.3",
+        "start": "2021-11-24",
+        "end": "2021-12-14",
+        "five": [
+          "albedo"
+        ],
+        "four": [
+          "bennett",
+          "noelle",
+          "rosaria"
+        ],
+        "source": "https://genshin.hoyoverse.com/en/news/detail/17164"
+      },
+      {
+        "page": "Oni's Royale/2021-12-14",
+        "kind": "event",
+        "version": "2.3",
+        "start": "2021-12-14",
+        "end": "2022-01-04",
+        "five": [
+          "aratakiitto"
+        ],
+        "four": [
+          "gorou",
+          "barbara",
+          "xiangling"
+        ],
+        "source": "https://genshin.hoyoverse.com/en/news/detail/17668"
+      },
+      {
+        "page": "Invitation to Mundane Life/2022-01-05",
+        "kind": "event",
+        "version": "2.4",
+        "start": "2022-01-05",
+        "end": "2022-01-25",
+        "five": [
+          "xiao"
+        ],
+        "four": [
+          "yunjin",
+          "ningguang",
+          "chongyun"
+        ],
+        "source": "https://genshin.hoyoverse.com/en/news/detail/18158"
+      },
+      {
+        "page": "The Transcendent One Returns/2022-01-05",
+        "kind": "event",
+        "version": "2.4",
+        "start": "2022-01-05",
+        "end": "2022-01-25",
+        "five": [
+          "shenhe"
+        ],
+        "four": [
+          "yunjin",
+          "ningguang",
+          "chongyun"
+        ],
+        "source": "https://genshin.hoyoverse.com/en/news/detail/18155"
+      },
+      {
+        "page": "Adrift in the Harbor/2022-01-25",
+        "kind": "event",
+        "version": "2.4",
+        "start": "2022-01-25",
+        "end": "2022-02-15",
+        "five": [
+          "ganyu"
+        ],
+        "four": [
+          "xingqiu",
+          "beidou",
+          "yanfei"
+        ],
+        "source": "https://genshin.hoyoverse.com/en/news/detail/18161"
+      },
+      {
+        "page": "Gentry of Hermitage/2022-01-25",
+        "kind": "event",
+        "version": "2.4",
+        "start": "2022-01-25",
+        "end": "2022-02-15",
+        "five": [
+          "zhongli"
+        ],
+        "four": [
+          "xingqiu",
+          "beidou",
+          "yanfei"
+        ],
+        "source": "https://genshin.hoyoverse.com/en/news/detail/18160"
+      },
+      {
+        "page": "Everbloom Violet/2022-02-16",
+        "kind": "event",
+        "version": "2.5",
+        "start": "2022-02-16",
+        "end": "2022-03-08",
+        "five": [
+          "yaemiko"
+        ],
+        "four": [
+          "fischl",
+          "diona",
+          "thoma"
+        ],
+        "source": "https://genshin.hoyoverse.com/en/news/detail/19397"
+      },
+      {
+        "page": "Drifting Luminescence/2022-03-08",
+        "kind": "event",
+        "version": "2.5",
+        "start": "2022-03-08",
+        "end": "2022-03-29",
+        "five": [
+          "sangonomiyakokomi"
+        ],
+        "four": [
+          "bennett",
+          "xinyan",
+          "kujousara"
+        ],
+        "source": "https://genshin.hoyoverse.com/en/news/detail/19830"
+      },
+      {
+        "page": "Reign of Serenity/2022-03-08",
+        "kind": "event",
+        "version": "2.5",
+        "start": "2022-03-08",
+        "end": "2022-03-29",
+        "five": [
+          "raidenshogun"
+        ],
+        "four": [
+          "bennett",
+          "xinyan",
+          "kujousara"
+        ],
+        "source": "https://genshin.hoyoverse.com/en/news/detail/19823"
+      },
+      {
+        "page": "Azure Excursion/2022-03-30",
+        "kind": "event",
+        "version": "2.6",
+        "start": "2022-03-30",
+        "end": "2022-04-19",
+        "five": [
+          "kamisatoayato"
+        ],
+        "four": [
+          "sucrose",
+          "xiangling",
+          "yunjin"
+        ],
+        "source": "https://genshin.hoyoverse.com/en/news/detail/20186"
+      },
+      {
+        "page": "Ballad in Goblets/2022-03-30",
+        "kind": "event",
+        "version": "2.6",
+        "start": "2022-03-30",
+        "end": "2022-04-19",
+        "five": [
+          "venti"
+        ],
+        "four": [
+          "sucrose",
+          "xiangling",
+          "yunjin"
+        ],
+        "source": "https://genshin.hoyoverse.com/en/news/detail/20187"
+      },
+      {
+        "page": "The Heron's Court/2022-04-19",
+        "kind": "event",
+        "version": "2.6",
+        "start": "2022-04-19",
+        "end": "2022-05-31",
+        "five": [
+          "kamisatoayaka"
+        ],
+        "four": [
+          "razor",
+          "rosaria",
+          "sayu"
+        ],
+        "source": "https://genshin.hoyoverse.com/en/news/detail/20567"
+      },
+      {
+        "page": "Discerner of Enigmas/2022-05-31",
+        "kind": "event",
+        "version": "2.7",
+        "start": "2022-05-31",
+        "end": "2022-06-21",
+        "five": [
+          "yelan"
+        ],
+        "four": [
+          "barbara",
+          "yanfei",
+          "noelle"
+        ],
+        "source": "https://www.hoyolab.com/article/4998733"
+      },
+      {
+        "page": "Invitation to Mundane Life/2022-05-31",
+        "kind": "event",
+        "version": "2.7",
+        "start": "2022-05-31",
+        "end": "2022-06-21",
+        "five": [
+          "xiao"
+        ],
+        "four": [
+          "barbara",
+          "yanfei",
+          "noelle"
+        ],
+        "source": "https://www.hoyolab.com/article/4998734"
+      },
+      {
+        "page": "Oni's Royale/2022-06-21",
+        "kind": "event",
+        "version": "2.7",
+        "start": "2022-06-21",
+        "end": "2022-07-12",
+        "five": [
+          "aratakiitto"
+        ],
+        "four": [
+          "kukishinobu",
+          "chongyun",
+          "gorou"
+        ],
+        "source": "https://genshin.hoyoverse.com/en/news/detail/21509"
+      },
+      {
+        "page": "Leaves in the Wind/2022-07-13",
+        "kind": "event",
+        "version": "2.8",
+        "start": "2022-07-13",
+        "end": "2022-08-02",
+        "five": [
+          "kaedeharakazuha"
+        ],
+        "four": [
+          "shikanoinheizou",
+          "ningguang",
+          "thoma"
+        ],
+        "source": "https://genshin.hoyoverse.com/en/news/detail/22114"
+      },
+      {
+        "page": "Sparkling Steps/2022-07-13",
+        "kind": "event",
+        "version": "2.8",
+        "start": "2022-07-13",
+        "end": "2022-08-02",
+        "five": [
+          "klee"
+        ],
+        "four": [
+          "shikanoinheizou",
+          "ningguang",
+          "thoma"
+        ],
+        "source": "https://www.hoyolab.com/article/5915988"
+      },
+      {
+        "page": "Tapestry of Golden Flames/2022-08-02",
+        "kind": "event",
+        "version": "2.8",
+        "start": "2022-08-02",
+        "end": "2022-08-23",
+        "five": [
+          "yoimiya"
+        ],
+        "four": [
+          "bennett",
+          "xinyan",
+          "yunjin"
+        ],
+        "source": "https://genshin.hoyoverse.com/en/news/detail/22492"
+      },
+      {
+        "page": "Gentry of Hermitage/2022-08-24",
+        "kind": "event",
+        "version": "3.0",
+        "start": "2022-08-24",
+        "end": "2022-09-09",
+        "five": [
+          "zhongli"
+        ],
+        "four": [
+          "collei",
+          "diona",
+          "fischl"
+        ],
+        "source": "https://genshin.hoyoverse.com/en/news/detail/23136"
+      },
+      {
+        "page": "Viridescent Vigil/2022-08-24",
+        "kind": "event",
+        "version": "3.0",
+        "start": "2022-08-24",
+        "end": "2022-09-09",
+        "five": [
+          "tighnari"
+        ],
+        "four": [
+          "collei",
+          "diona",
+          "fischl"
+        ],
+        "source": "https://genshin.hoyoverse.com/en/news/detail/23151"
+      },
+      {
+        "page": "Adrift in the Harbor/2022-09-09",
+        "kind": "event",
+        "version": "3.0",
+        "start": "2022-09-09",
+        "end": "2022-09-27",
+        "five": [
+          "ganyu"
+        ],
+        "four": [
+          "dori",
+          "sucrose",
+          "xingqiu"
+        ],
+        "source": "https://www.hoyolab.com/article/8554614"
+      },
+      {
+        "page": "Drifting Luminescence/2022-09-09",
+        "kind": "event",
+        "version": "3.0",
+        "start": "2022-09-09",
+        "end": "2022-09-27",
+        "five": [
+          "sangonomiyakokomi"
+        ],
+        "four": [
+          "dori",
+          "sucrose",
+          "xingqiu"
+        ],
+        "source": "https://genshin.hoyoverse.com/en/news/detail/23576"
+      },
+      {
+        "page": "Ballad in Goblets/2022-09-28",
+        "kind": "event",
+        "version": "3.1",
+        "start": "2022-09-28",
+        "end": "2022-10-14",
+        "five": [
+          "venti"
+        ],
+        "four": [
+          "candace",
+          "kukishinobu",
+          "sayu"
+        ],
+        "source": "https://www.hoyolab.com/article/9331369"
+      },
+      {
+        "page": "Twilight Arbiter/2022-09-28",
+        "kind": "event",
+        "version": "3.1",
+        "start": "2022-09-28",
+        "end": "2022-10-14",
+        "five": [
+          "cyno"
+        ],
+        "four": [
+          "candace",
+          "kukishinobu",
+          "sayu"
+        ],
+        "source": "https://www.hoyolab.com/article/9331354"
+      },
+      {
+        "page": "Secretum Secretorum/2022-10-14",
+        "kind": "event",
+        "version": "3.1",
+        "start": "2022-10-14",
+        "end": "2022-11-01",
+        "five": [
+          "albedo"
+        ],
+        "four": [
+          "barbara",
+          "beidou",
+          "xiangling"
+        ],
+        "source": "https://www.hoyolab.com/article/12079396"
+      },
+      {
+        "page": "Twirling Lotus/2022-10-14",
+        "kind": "event",
+        "version": "3.1",
+        "start": "2022-10-14",
+        "end": "2022-11-01",
+        "five": [
+          "nilou"
+        ],
+        "four": [
+          "barbara",
+          "beidou",
+          "xiangling"
+        ],
+        "source": "https://www.hoyolab.com/article/12079386"
+      },
+      {
+        "page": "Tapestry of Golden Flames/2022-11-02",
+        "kind": "event",
+        "version": "3.2",
+        "start": "2022-11-02",
+        "end": "2022-11-18",
+        "five": [
+          "yoimiya"
+        ],
+        "four": [
+          "razor",
+          "noelle",
+          "bennett"
+        ],
+        "source": "https://genshin.hoyoverse.com/en/news/detail/25269"
+      },
+      {
+        "page": "The Moongrass' Enlightenment/2022-11-02",
+        "kind": "event",
+        "version": "3.2",
+        "start": "2022-11-02",
+        "end": "2022-11-18",
+        "five": [
+          "nahida"
+        ],
+        "four": [
+          "razor",
+          "noelle",
+          "bennett"
+        ],
+        "source": "https://genshin.hoyoverse.com/en/news/detail/25269"
+      },
+      {
+        "page": "Everbloom Violet/2022-11-18",
+        "kind": "event",
+        "version": "3.2",
+        "start": "2022-11-18",
+        "end": "2022-12-06",
+        "five": [
+          "yaemiko"
+        ],
+        "four": [
+          "layla",
+          "thoma",
+          "shikanoinheizou"
+        ],
+        "source": "https://genshin.hoyoverse.com/en/news/detail/25637"
+      },
+      {
+        "page": "Farewell of Snezhnaya/2022-11-18",
+        "kind": "event",
+        "version": "3.2",
+        "start": "2022-11-18",
+        "end": "2022-12-06",
+        "five": [
+          "tartaglia"
+        ],
+        "four": [
+          "layla",
+          "thoma",
+          "shikanoinheizou"
+        ],
+        "source": "https://genshin.hoyoverse.com/en/news/detail/25637"
+      },
+      {
+        "page": "From Ashes Reborn/2022-12-07",
+        "kind": "event",
+        "version": "3.3",
+        "start": "2022-12-07",
+        "end": "2022-12-27",
+        "five": [
+          "wanderer"
+        ],
+        "four": [
+          "faruzan",
+          "gorou",
+          "yanfei"
+        ],
+        "source": "https://genshin.hoyoverse.com/en/news/detail/26121"
+      },
+      {
+        "page": "Oni's Royale/2022-12-07",
+        "kind": "event",
+        "version": "3.3",
+        "start": "2022-12-07",
+        "end": "2022-12-27",
+        "five": [
+          "aratakiitto"
+        ],
+        "four": [
+          "faruzan",
+          "gorou",
+          "yanfei"
+        ],
+        "source": "https://genshin.hoyoverse.com/en/news/detail/26121"
+      },
+      {
+        "page": "Azure Excursion/2022-12-27",
+        "kind": "event",
+        "version": "3.3",
+        "start": "2022-12-27",
+        "end": "2023-01-17",
+        "five": [
+          "kamisatoayato"
+        ],
+        "four": [
+          "rosaria",
+          "sayu",
+          "kujousara"
+        ],
+        "source": "https://genshin.hoyoverse.com/en/news/detail/28315"
+      },
+      {
+        "page": "Reign of Serenity/2022-12-27",
+        "kind": "event",
+        "version": "3.3",
+        "start": "2022-12-27",
+        "end": "2023-01-17",
+        "five": [
+          "raidenshogun"
+        ],
+        "four": [
+          "rosaria",
+          "sayu",
+          "kujousara"
+        ],
+        "source": "https://genshin.hoyoverse.com/en/news/detail/28315"
+      },
+      {
+        "page": "Caution in Confidence/2023-01-18",
+        "kind": "event",
+        "version": "3.4",
+        "start": "2023-01-18",
+        "end": "2023-02-07",
+        "five": [
+          "alhaitham"
+        ],
+        "four": [
+          "yaoyao",
+          "yunjin",
+          "xinyan"
+        ],
+        "source": "https://www.hoyolab.com/article/15053172"
+      },
+      {
+        "page": "Invitation to Mundane Life/2023-01-18",
+        "kind": "event",
+        "version": "3.4",
+        "start": "2023-01-18",
+        "end": "2023-02-07",
+        "five": [
+          "xiao"
+        ],
+        "four": [
+          "yaoyao",
+          "yunjin",
+          "xinyan"
+        ],
+        "source": "https://www.hoyolab.com/article/15053172"
+      },
+      {
+        "page": "Discerner of Enigmas/2023-02-07",
+        "kind": "event",
+        "version": "3.4",
+        "start": "2023-02-07",
+        "end": "2023-02-28",
+        "five": [
+          "yelan"
+        ],
+        "four": [
+          "xingqiu",
+          "ningguang",
+          "beidou"
+        ],
+        "source": "https://www.hoyolab.com/article/15075039"
+      },
+      {
+        "page": "Moment of Bloom/2023-02-07",
+        "kind": "event",
+        "version": "3.4",
+        "start": "2023-02-07",
+        "end": "2023-02-28",
+        "five": [
+          "hutao"
+        ],
+        "four": [
+          "xingqiu",
+          "ningguang",
+          "beidou"
+        ],
+        "source": "https://www.hoyolab.com/article/15075039"
+      },
+      {
+        "page": "Auric Blaze/2023-03-01",
+        "kind": "event",
+        "version": "3.5",
+        "start": "2023-03-01",
+        "end": "2023-03-21",
+        "five": [
+          "dehya"
+        ],
+        "four": [
+          "bennett",
+          "barbara",
+          "collei"
+        ],
+        "source": "https://genshin.hoyoverse.com/en/news/detail/105418"
+      },
+      {
+        "page": "Twilight Arbiter/2023-03-01",
+        "kind": "event",
+        "version": "3.5",
+        "start": "2023-03-01",
+        "end": "2023-03-21",
+        "five": [
+          "cyno"
+        ],
+        "four": [
+          "bennett",
+          "barbara",
+          "collei"
+        ],
+        "source": "https://genshin.hoyoverse.com/en/news/detail/105418"
+      },
+      {
+        "page": "The Heron's Court/2023-03-21",
+        "kind": "event",
+        "version": "3.5",
+        "start": "2023-03-21",
+        "end": "2023-04-11",
+        "five": [
+          "kamisatoayaka"
+        ],
+        "four": [
+          "diona",
+          "sucrose",
+          "mika"
+        ],
+        "source": "https://genshin.hoyoverse.com/en/news/detail/105560"
+      },
+      {
+        "page": "The Transcendent One Returns/2023-03-21",
+        "kind": "event",
+        "version": "3.5",
+        "start": "2023-03-21",
+        "end": "2023-04-11",
+        "five": [
+          "shenhe"
+        ],
+        "four": [
+          "diona",
+          "sucrose",
+          "mika"
+        ],
+        "source": "https://genshin.hoyoverse.com/en/news/detail/105560"
+      },
+      {
+        "page": "The Moongrass' Enlightenment/2023-04-12",
+        "kind": "event",
+        "version": "3.6",
+        "start": "2023-04-12",
+        "end": "2023-05-02",
+        "five": [
+          "nahida"
+        ],
+        "four": [
+          "kukishinobu",
+          "dori",
+          "layla"
+        ],
+        "source": "https://genshin.hoyoverse.com/en/news/detail/111027"
+      },
+      {
+        "page": "Twirling Lotus/2023-04-12",
+        "kind": "event",
+        "version": "3.6",
+        "start": "2023-04-12",
+        "end": "2023-05-02",
+        "five": [
+          "nilou"
+        ],
+        "four": [
+          "kukishinobu",
+          "dori",
+          "layla"
+        ],
+        "source": "https://genshin.hoyoverse.com/en/news/detail/111027"
+      },
+      {
+        "page": "Adrift in the Harbor/2023-05-02",
+        "kind": "event",
+        "version": "3.6",
+        "start": "2023-05-02",
+        "end": "2023-05-23",
+        "five": [
+          "ganyu"
+        ],
+        "four": [
+          "kaveh",
+          "candace",
+          "fischl"
+        ],
+        "source": "https://www.hoyolab.com/article/18031187"
+      },
+      {
+        "page": "Immaculate Pulse/2023-05-02",
+        "kind": "event",
+        "version": "3.6",
+        "start": "2023-05-02",
+        "end": "2023-05-23",
+        "five": [
+          "baizhu"
+        ],
+        "four": [
+          "kaveh",
+          "candace",
+          "fischl"
+        ],
+        "source": "https://www.hoyolab.com/article/18031187"
+      },
+      {
+        "page": "Everbloom Violet/2023-05-24",
+        "kind": "event",
+        "version": "3.7",
+        "start": "2023-05-24",
+        "end": "2023-06-13",
+        "five": [
+          "yaemiko"
+        ],
+        "four": [
+          "kirara",
+          "yunjin",
+          "chongyun"
+        ],
+        "source": "https://genshin.hoyoverse.com/en/news/detail/111539"
+      },
+      {
+        "page": "Tapestry of Golden Flames/2023-05-24",
+        "kind": "event",
+        "version": "3.7",
+        "start": "2023-05-24",
+        "end": "2023-06-13",
+        "five": [
+          "yoimiya"
+        ],
+        "four": [
+          "kirara",
+          "yunjin",
+          "chongyun"
+        ],
+        "source": "https://genshin.hoyoverse.com/en/news/detail/111539"
+      },
+      {
+        "page": "Caution in Confidence/2023-06-13",
+        "kind": "event",
+        "version": "3.7",
+        "start": "2023-06-13",
+        "end": "2023-07-04",
+        "five": [
+          "alhaitham"
+        ],
+        "four": [
+          "shikanoinheizou",
+          "xiangling",
+          "yaoyao"
+        ],
+        "source": "https://genshin.hoyoverse.com/en/news/detail/111782"
+      },
+      {
+        "page": "Leaves in the Wind/2023-06-13",
+        "kind": "event",
+        "version": "3.7",
+        "start": "2023-06-13",
+        "end": "2023-07-04",
+        "five": [
+          "kaedeharakazuha"
+        ],
+        "four": [
+          "shikanoinheizou",
+          "xiangling",
+          "yaoyao"
+        ],
+        "source": "https://genshin.hoyoverse.com/en/news/detail/111782"
+      },
+      {
+        "page": "Born of Ocean Swell/2023-07-05",
+        "kind": "event",
+        "version": "3.8",
+        "start": "2023-07-05",
+        "end": "2023-07-25",
+        "five": [
+          "eula"
+        ],
+        "four": [
+          "mika",
+          "razor",
+          "thoma"
+        ],
+        "source": "https://genshin.hoyoverse.com/en/news/detail/112158"
+      },
+      {
+        "page": "Sparkling Steps/2023-07-05",
+        "kind": "event",
+        "version": "3.8",
+        "start": "2023-07-05",
+        "end": "2023-07-25",
+        "five": [
+          "klee"
+        ],
+        "four": [
+          "mika",
+          "razor",
+          "thoma"
+        ],
+        "source": "https://genshin.hoyoverse.com/en/news/detail/112158"
+      },
+      {
+        "page": "Drifting Luminescence/2023-07-25",
+        "kind": "event",
+        "version": "3.8",
+        "start": "2023-07-25",
+        "end": "2023-08-15",
+        "five": [
+          "sangonomiyakokomi"
+        ],
+        "four": [
+          "faruzan",
+          "rosaria",
+          "yanfei"
+        ],
+        "source": "https://genshin.hoyoverse.com/en/news/detail/112339"
+      },
+      {
+        "page": "From Ashes Reborn/2023-07-25",
+        "kind": "event",
+        "version": "3.8",
+        "start": "2023-07-25",
+        "end": "2023-08-15",
+        "five": [
+          "wanderer"
+        ],
+        "four": [
+          "faruzan",
+          "rosaria",
+          "yanfei"
+        ],
+        "source": "https://genshin.hoyoverse.com/en/news/detail/112339"
+      },
+      {
+        "page": "Conjuring Chiaroscuro/2023-08-16",
+        "kind": "event",
+        "version": "4.0",
+        "start": "2023-08-16",
+        "end": "2023-09-05",
+        "five": [
+          "lyney"
+        ],
+        "four": [
+          "lynette",
+          "bennett",
+          "barbara"
+        ],
+        "source": "https://genshin.hoyoverse.com/en/news/detail/112658"
+      },
+      {
+        "page": "Discerner of Enigmas/2023-08-16",
+        "kind": "event",
+        "version": "4.0",
+        "start": "2023-08-16",
+        "end": "2023-09-05",
+        "five": [
+          "yelan"
+        ],
+        "four": [
+          "lynette",
+          "bennett",
+          "barbara"
+        ],
+        "source": "https://genshin.hoyoverse.com/en/news/detail/112658"
+      },
+      {
+        "page": "Farewell of Snezhnaya/2023-09-05",
+        "kind": "event",
+        "version": "4.0",
+        "start": "2023-09-05",
+        "end": "2023-09-26",
+        "five": [
+          "tartaglia"
+        ],
+        "four": [
+          "freminet",
+          "sayu",
+          "noelle"
+        ],
+        "source": "https://genshin.hoyoverse.com/en/news/detail/112850"
+      },
+      {
+        "page": "Gentry of Hermitage/2023-09-05",
+        "kind": "event",
+        "version": "4.0",
+        "start": "2023-09-05",
+        "end": "2023-09-26",
+        "five": [
+          "zhongli"
+        ],
+        "four": [
+          "freminet",
+          "sayu",
+          "noelle"
+        ],
+        "source": "https://genshin.hoyoverse.com/en/news/detail/112850"
+      },
+      {
+        "page": "Decree of the Deeps/2023-09-27",
+        "kind": "event",
+        "version": "4.1",
+        "start": "2023-09-27",
+        "end": "2023-10-17",
+        "five": [
+          "neuvillette"
+        ],
+        "four": [
+          "fischl",
+          "xingqiu",
+          "diona"
+        ],
+        "source": "https://genshin.hoyoverse.com/en/news/detail/113105"
+      },
+      {
+        "page": "Moment of Bloom/2023-09-27",
+        "kind": "event",
+        "version": "4.1",
+        "start": "2023-09-27",
+        "end": "2023-10-17",
+        "five": [
+          "hutao"
+        ],
+        "four": [
+          "fischl",
+          "xingqiu",
+          "diona"
+        ],
+        "source": "https://genshin.hoyoverse.com/en/news/detail/113105"
+      },
+      {
+        "page": "Ballad in Goblets/2023-10-17",
+        "kind": "event",
+        "version": "4.1",
+        "start": "2023-10-17",
+        "end": "2023-11-07",
+        "five": [
+          "venti"
+        ],
+        "four": [
+          "chongyun",
+          "thoma",
+          "dori"
+        ],
+        "source": "https://genshin.hoyoverse.com/en/news/detail/113289"
+      },
+      {
+        "page": "Tempestuous Destiny/2023-10-17",
+        "kind": "event",
+        "version": "4.1",
+        "start": "2023-10-17",
+        "end": "2023-11-07",
+        "five": [
+          "wriothesley"
+        ],
+        "four": [
+          "chongyun",
+          "thoma",
+          "dori"
+        ],
+        "source": "https://genshin.hoyoverse.com/en/news/detail/113289"
+      },
+      {
+        "page": "Chanson of Many Waters/2023-11-08",
+        "kind": "event",
+        "version": "4.2",
+        "start": "2023-11-08",
+        "end": "2023-11-28",
+        "five": [
+          "furina"
+        ],
+        "four": [
+          "charlotte",
+          "collei",
+          "beidou"
+        ],
+        "source": "https://genshin.hoyoverse.com/en/news/detail/113503"
+      },
+      {
+        "page": "Immaculate Pulse/2023-11-08",
+        "kind": "event",
+        "version": "4.2",
+        "start": "2023-11-08",
+        "end": "2023-11-28",
+        "five": [
+          "baizhu"
+        ],
+        "four": [
+          "charlotte",
+          "collei",
+          "beidou"
+        ],
+        "source": "https://genshin.hoyoverse.com/en/news/detail/113503"
+      },
+      {
+        "page": "Azure Excursion/2023-11-28",
+        "kind": "event",
+        "version": "4.2",
+        "start": "2023-11-28",
+        "end": "2023-12-19",
+        "five": [
+          "kamisatoayato"
+        ],
+        "four": [
+          "kirara",
+          "kukishinobu",
+          "xiangling"
+        ],
+        "source": "https://genshin.hoyoverse.com/en/news/detail/113745"
+      },
+      {
+        "page": "Twilight Arbiter/2023-11-28",
+        "kind": "event",
+        "version": "4.2",
+        "start": "2023-11-28",
+        "end": "2023-12-19",
+        "five": [
+          "cyno"
+        ],
+        "four": [
+          "kirara",
+          "kukishinobu",
+          "xiangling"
+        ],
+        "source": "https://genshin.hoyoverse.com/en/news/detail/113745"
+      },
+      {
+        "page": "In the Name of the Rosula/2023-12-20",
+        "kind": "event",
+        "version": "4.3",
+        "start": "2023-12-20",
+        "end": "2024-01-09",
+        "five": [
+          "navia"
+        ],
+        "four": [
+          "sucrose",
+          "rosaria",
+          "candace"
+        ],
+        "source": "https://genshin.hoyoverse.com/en/news/detail/114060"
+      },
+      {
+        "page": "The Heron's Court/2023-12-20",
+        "kind": "event",
+        "version": "4.3",
+        "start": "2023-12-20",
+        "end": "2024-01-09",
+        "five": [
+          "kamisatoayaka"
+        ],
+        "four": [
+          "sucrose",
+          "rosaria",
+          "candace"
+        ],
+        "source": "https://genshin.hoyoverse.com/en/news/detail/114060"
+      },
+      {
+        "page": "Reign of Serenity/2024-01-09",
+        "kind": "event",
+        "version": "4.3",
+        "start": "2024-01-09",
+        "end": "2024-01-30",
+        "five": [
+          "raidenshogun"
+        ],
+        "four": [
+          "chevreuse",
+          "kujousara",
+          "bennett"
+        ],
+        "source": "https://genshin.hoyoverse.com/en/news/detail/114231"
+      },
+      {
+        "page": "Tapestry of Golden Flames/2024-01-09",
+        "kind": "event",
+        "version": "4.3",
+        "start": "2024-01-09",
+        "end": "2024-01-30",
+        "five": [
+          "yoimiya"
+        ],
+        "four": [
+          "chevreuse",
+          "kujousara",
+          "bennett"
+        ],
+        "source": "https://genshin.hoyoverse.com/en/news/detail/114231"
+      },
+      {
+        "page": "The Crane Soars Skyward/2024-01-31",
+        "kind": "event",
+        "version": "4.4",
+        "start": "2024-01-31",
+        "end": "2024-02-20",
+        "five": [
+          "xianyun"
+        ],
+        "four": [
+          "gaming",
+          "faruzan",
+          "noelle"
+        ],
+        "source": "https://genshin.hoyoverse.com/en/news/detail/122075"
+      },
+      {
+        "page": "The Moongrass' Enlightenment/2024-01-31",
+        "kind": "event",
+        "version": "4.4",
+        "start": "2024-01-31",
+        "end": "2024-02-20",
+        "five": [
+          "nahida"
+        ],
+        "four": [
+          "gaming",
+          "faruzan",
+          "noelle"
+        ],
+        "source": "https://genshin.hoyoverse.com/en/news/detail/122075"
+      },
+      {
+        "page": "Everbloom Violet/2024-02-20",
+        "kind": "event",
+        "version": "4.4",
+        "start": "2024-02-20",
+        "end": "2024-03-12",
+        "five": [
+          "yaemiko"
+        ],
+        "four": [
+          "yaoyao",
+          "xinyan",
+          "ningguang"
+        ],
+        "source": "https://genshin.hoyoverse.com/en/news/detail/122137"
+      },
+      {
+        "page": "Invitation to Mundane Life/2024-02-20",
+        "kind": "event",
+        "version": "4.4",
+        "start": "2024-02-20",
+        "end": "2024-03-12",
+        "five": [
+          "xiao"
+        ],
+        "four": [
+          "yaoyao",
+          "xinyan",
+          "ningguang"
+        ],
+        "source": "https://genshin.hoyoverse.com/en/news/detail/122137"
+      },
+      {
+        "page": "Of Silken Clouds Woven/2024-03-13",
+        "kind": "event",
+        "version": "4.5",
+        "start": "2024-03-13",
+        "end": "2024-04-02",
+        "five": [
+          "chiori"
+        ],
+        "four": [
+          "gorou",
+          "yunjin",
+          "dori"
+        ],
+        "source": "https://genshin.hoyoverse.com/en/news/detail/122791"
+      },
+      {
+        "page": "Oni's Royale/2024-03-13",
+        "kind": "event",
+        "version": "4.5",
+        "start": "2024-03-13",
+        "end": "2024-04-02",
+        "five": [
+          "aratakiitto"
+        ],
+        "four": [
+          "gorou",
+          "yunjin",
+          "dori"
+        ],
+        "source": "https://genshin.hoyoverse.com/en/news/detail/122791"
+      },
+      {
+        "page": "Ode to the Dawn Breeze/2024-03-13",
+        "kind": "chronicled",
+        "version": "4.5",
+        "start": "2024-03-13",
+        "end": "2024-04-02",
+        "five": [
+          "albedo",
+          "diluc",
+          "eula",
+          "jean",
+          "klee",
+          "mona"
+        ],
+        "four": [
+          "amber",
+          "barbara",
+          "bennett",
+          "diona",
+          "fischl",
+          "kaeya",
+          "lisa",
+          "mika",
+          "noelle",
+          "razor",
+          "rosaria",
+          "sucrose"
+        ],
+        "source": "https://genshin.hoyoverse.com/en/news/detail/122791",
+        "name": "晨风之诗"
+      },
+      {
+        "page": "Decree of the Deeps/2024-04-02",
+        "kind": "event",
+        "version": "4.5",
+        "start": "2024-04-02",
+        "end": "2024-04-23",
+        "five": [
+          "neuvillette"
+        ],
+        "four": [
+          "barbara",
+          "xingqiu",
+          "yanfei"
+        ],
+        "source": "https://genshin.hoyoverse.com/en/news/detail/123027"
+      },
+      {
+        "page": "Leaves in the Wind/2024-04-02",
+        "kind": "event",
+        "version": "4.5",
+        "start": "2024-04-02",
+        "end": "2024-04-23",
+        "five": [
+          "kaedeharakazuha"
+        ],
+        "four": [
+          "barbara",
+          "xingqiu",
+          "yanfei"
+        ],
+        "source": "https://genshin.hoyoverse.com/en/news/detail/123027"
+      },
+      {
+        "page": "Conjuring Chiaroscuro/2024-04-24",
+        "kind": "event",
+        "version": "4.6",
+        "start": "2024-04-24",
+        "end": "2024-05-14",
+        "five": [
+          "lyney"
+        ],
+        "four": [
+          "freminet",
+          "lynette",
+          "xiangling"
+        ],
+        "source": "https://genshin.hoyoverse.com/en/news/detail/123336"
+      },
+      {
+        "page": "The Hearth's Ashen Shadow/2024-04-24",
+        "kind": "event",
+        "version": "4.6",
+        "start": "2024-04-24",
+        "end": "2024-05-14",
+        "five": [
+          "arlecchino"
+        ],
+        "four": [
+          "freminet",
+          "lynette",
+          "xiangling"
+        ],
+        "source": "https://genshin.hoyoverse.com/en/news/detail/123336"
+      },
+      {
+        "page": "From Ashes Reborn/2024-05-14",
+        "kind": "event",
+        "version": "4.6",
+        "start": "2024-05-14",
+        "end": "2024-06-04",
+        "five": [
+          "wanderer"
+        ],
+        "four": [
+          "beidou",
+          "faruzan",
+          "layla"
+        ],
+        "source": "https://genshin.hoyoverse.com/en/news/detail/123628"
+      },
+      {
+        "page": "Immaculate Pulse/2024-05-14",
+        "kind": "event",
+        "version": "4.6",
+        "start": "2024-05-14",
+        "end": "2024-06-04",
+        "five": [
+          "baizhu"
+        ],
+        "four": [
+          "beidou",
+          "faruzan",
+          "layla"
+        ],
+        "source": "https://genshin.hoyoverse.com/en/news/detail/123628"
+      },
+      {
+        "page": "Caution in Confidence/2024-06-05",
+        "kind": "event",
+        "version": "4.7",
+        "start": "2024-06-05",
+        "end": "2024-06-25",
+        "five": [
+          "alhaitham"
+        ],
+        "four": [
+          "sethos",
+          "bennett",
+          "thoma"
+        ],
+        "source": "https://genshin.hoyoverse.com/en/news/detail/123933"
+      },
+      {
+        "page": "Illuminating Lightning/2024-06-05",
+        "kind": "event",
+        "version": "4.7",
+        "start": "2024-06-05",
+        "end": "2024-06-25",
+        "five": [
+          "clorinde"
+        ],
+        "four": [
+          "sethos",
+          "bennett",
+          "thoma"
+        ],
+        "source": "https://genshin.hoyoverse.com/en/news/detail/123933"
+      },
+      {
+        "page": "Chanson of Many Waters/2024-06-25",
+        "kind": "event",
+        "version": "4.7",
+        "start": "2024-06-25",
+        "end": "2024-07-16",
+        "five": [
+          "furina"
+        ],
+        "four": [
+          "noelle",
+          "gaming",
+          "rosaria"
+        ],
+        "source": "https://genshin.hoyoverse.com/en/news/detail/124188"
+      },
+      {
+        "page": "Romaritime Meluserenity/2024-06-25",
+        "kind": "event",
+        "version": "4.7",
+        "start": "2024-06-25",
+        "end": "2024-07-16",
+        "five": [
+          "sigewinne"
+        ],
+        "four": [
+          "noelle",
+          "gaming",
+          "rosaria"
+        ],
+        "source": "https://genshin.hoyoverse.com/en/news/detail/124188"
+      },
+      {
+        "page": "In the Name of the Rosula/2024-07-17",
+        "kind": "event",
+        "version": "4.8",
+        "start": "2024-07-17",
+        "end": "2024-08-06",
+        "five": [
+          "navia"
+        ],
+        "four": [
+          "kirara",
+          "kaveh",
+          "ningguang"
+        ],
+        "source": "https://genshin.hoyoverse.com/en/news/detail/124773"
+      },
+      {
+        "page": "Twirling Lotus/2024-07-17",
+        "kind": "event",
+        "version": "4.8",
+        "start": "2024-07-17",
+        "end": "2024-08-06",
+        "five": [
+          "nilou"
+        ],
+        "four": [
+          "kirara",
+          "kaveh",
+          "ningguang"
+        ],
+        "source": "https://genshin.hoyoverse.com/en/news/detail/124773"
+      },
+      {
+        "page": "Ambrosial Essence/2024-08-06",
+        "kind": "event",
+        "version": "4.8",
+        "start": "2024-08-06",
+        "end": "2024-08-27",
+        "five": [
+          "emilie"
+        ],
+        "four": [
+          "yanfei",
+          "xiangling",
+          "razor"
+        ],
+        "source": "https://genshin.hoyoverse.com/en/news/detail/125075"
+      },
+      {
+        "page": "Discerner of Enigmas/2024-08-06",
+        "kind": "event",
+        "version": "4.8",
+        "start": "2024-08-06",
+        "end": "2024-08-27",
+        "five": [
+          "yelan"
+        ],
+        "four": [
+          "yanfei",
+          "xiangling",
+          "razor"
+        ],
+        "source": "https://genshin.hoyoverse.com/en/news/detail/125075"
+      },
+      {
+        "page": "Leaves in the Wind/2024-08-28",
+        "kind": "event",
+        "version": "5.0",
+        "start": "2024-08-28",
+        "end": "2024-09-17",
+        "five": [
+          "kaedeharakazuha"
+        ],
+        "four": [
+          "kachina",
+          "xinyan",
+          "bennett"
+        ],
+        "source": "https://genshin.hoyoverse.com/en/news/detail/125473"
+      },
+      {
+        "page": "Sharktacular Surfari/2024-08-28",
+        "kind": "event",
+        "version": "5.0",
+        "start": "2024-08-28",
+        "end": "2024-09-17",
+        "five": [
+          "mualani"
+        ],
+        "four": [
+          "kachina",
+          "xinyan",
+          "bennett"
+        ],
+        "source": "https://genshin.hoyoverse.com/en/news/detail/125473"
+      },
+      {
+        "page": "Reign of Serenity/2024-09-17",
+        "kind": "event",
+        "version": "5.0",
+        "start": "2024-09-17",
+        "end": "2024-10-08",
+        "five": [
+          "raidenshogun"
+        ],
+        "four": [
+          "thoma",
+          "kujousara",
+          "chevreuse"
+        ],
+        "source": "https://genshin.hoyoverse.com/en/news/detail/125821"
+      },
+      {
+        "page": "Seeker of Flame-Wrought Secrets/2024-09-17",
+        "kind": "event",
+        "version": "5.0",
+        "start": "2024-09-17",
+        "end": "2024-10-08",
+        "five": [
+          "kinich"
+        ],
+        "four": [
+          "thoma",
+          "kujousara",
+          "chevreuse"
+        ],
+        "source": "https://genshin.hoyoverse.com/en/news/detail/125821"
+      },
+      {
+        "page": "Forgefire's Blessing/2024-10-09",
+        "kind": "event",
+        "version": "5.1",
+        "start": "2024-10-09",
+        "end": "2024-10-29",
+        "five": [
+          "xilonen"
+        ],
+        "four": [
+          "dori",
+          "candace",
+          "collei"
+        ],
+        "source": "https://genshin.hoyoverse.com/en/news/detail/126240"
+      },
+      {
+        "page": "Of Silken Clouds Woven/2024-10-09",
+        "kind": "event",
+        "version": "5.1",
+        "start": "2024-10-09",
+        "end": "2024-10-29",
+        "five": [
+          "chiori"
+        ],
+        "four": [
+          "dori",
+          "candace",
+          "collei"
+        ],
+        "source": "https://genshin.hoyoverse.com/en/news/detail/126240"
+      },
+      {
+        "page": "Moment of Bloom/2024-10-29",
+        "kind": "event",
+        "version": "5.1",
+        "start": "2024-10-29",
+        "end": "2024-11-19",
+        "five": [
+          "hutao"
+        ],
+        "four": [
+          "sethos",
+          "xingqiu",
+          "kukishinobu"
+        ],
+        "source": "https://genshin.hoyoverse.com/en/news/detail/126570"
+      },
+      {
+        "page": "The Moongrass' Enlightenment/2024-10-29",
+        "kind": "event",
+        "version": "5.1",
+        "start": "2024-10-29",
+        "end": "2024-11-19",
+        "five": [
+          "nahida"
+        ],
+        "four": [
+          "sethos",
+          "xingqiu",
+          "kukishinobu"
+        ],
+        "source": "https://genshin.hoyoverse.com/en/news/detail/126570"
+      },
+      {
+        "page": "Conjuring Chiaroscuro/2024-11-20",
+        "kind": "event",
+        "version": "5.2",
+        "start": "2024-11-20",
+        "end": "2024-12-10",
+        "five": [
+          "lyney"
+        ],
+        "four": [
+          "ororon",
+          "sucrose",
+          "barbara"
+        ],
+        "source": "https://genshin.hoyoverse.com/en/news/detail/126974"
+      },
+      {
+        "page": "Piercing Shot's Crimson Wake/2024-11-20",
+        "kind": "event",
+        "version": "5.2",
+        "start": "2024-11-20",
+        "end": "2024-12-10",
+        "five": [
+          "chasca"
+        ],
+        "four": [
+          "ororon",
+          "sucrose",
+          "barbara"
+        ],
+        "source": "https://genshin.hoyoverse.com/en/news/detail/126974"
+      },
+      {
+        "page": "Decree of the Deeps/2024-12-10",
+        "kind": "event",
+        "version": "5.2",
+        "start": "2024-12-10",
+        "end": "2024-12-31",
+        "five": [
+          "neuvillette"
+        ],
+        "four": [
+          "shikanoinheizou",
+          "fischl",
+          "yaoyao"
+        ],
+        "source": "https://genshin.hoyoverse.com/en/news/detail/127244"
+      },
+      {
+        "page": "Gentry of Hermitage/2024-12-10",
+        "kind": "event",
+        "version": "5.2",
+        "start": "2024-12-10",
+        "end": "2024-12-31",
+        "five": [
+          "zhongli"
+        ],
+        "four": [
+          "shikanoinheizou",
+          "fischl",
+          "yaoyao"
+        ],
+        "source": "https://genshin.hoyoverse.com/en/news/detail/127244"
+      },
+      {
+        "page": "Ancient Flame Ablaze/2025-01-01",
+        "kind": "event",
+        "version": "5.3",
+        "start": "2025-01-01",
+        "end": "2025-01-21",
+        "five": [
+          "mavuika"
+        ],
+        "four": [
+          "kachina",
+          "bennett",
+          "diona"
+        ],
+        "source": "https://genshin.hoyoverse.com/en/news/detail/127690"
+      },
+      {
+        "page": "Starry Night's Whispers/2025-01-01",
+        "kind": "event",
+        "version": "5.3",
+        "start": "2025-01-01",
+        "end": "2025-01-21",
+        "five": [
+          "citlali"
+        ],
+        "four": [
+          "kachina",
+          "bennett",
+          "diona"
+        ],
+        "source": "https://genshin.hoyoverse.com/en/news/detail/127690"
+      },
+      {
+        "page": "Illuminating Lightning/2025-01-21",
+        "kind": "event",
+        "version": "5.3",
+        "start": "2025-01-21",
+        "end": "2025-02-11",
+        "five": [
+          "clorinde"
+        ],
+        "four": [
+          "lanyan",
+          "chevreuse",
+          "rosaria"
+        ],
+        "source": "https://genshin.hoyoverse.com/en/news/detail/127691"
+      },
+      {
+        "page": "The Hearth's Ashen Shadow/2025-01-21",
+        "kind": "event",
+        "version": "5.3",
+        "start": "2025-01-21",
+        "end": "2025-02-11",
+        "five": [
+          "arlecchino"
+        ],
+        "four": [
+          "lanyan",
+          "chevreuse",
+          "rosaria"
+        ],
+        "source": "https://genshin.hoyoverse.com/en/news/detail/127691"
+      },
+      {
+        "page": "Remembrance of Jade and Stone/2025-01-21",
+        "kind": "chronicled",
+        "version": "5.3",
+        "start": "2025-01-21",
+        "end": "2025-02-11",
+        "five": [
+          "baizhu",
+          "shenhe",
+          "keqing",
+          "ganyu",
+          "qiqi",
+          "tartaglia",
+          "xiao"
+        ],
+        "four": [
+          "beidou",
+          "chongyun",
+          "gaming",
+          "ningguang",
+          "xiangling",
+          "xingqiu",
+          "xinyan",
+          "yanfei",
+          "yaoyao",
+          "yunjin"
+        ],
+        "source": "https://genshin.hoyoverse.com/en/news/detail/127691",
+        "name": "玉岩之忆"
+      },
+      {
+        "page": "Dawn's Drifting Reverie/2025-02-12",
+        "kind": "event",
+        "version": "5.4",
+        "start": "2025-02-12",
+        "end": "2025-03-04",
+        "five": [
+          "yumemizukimizuki"
+        ],
+        "four": [
+          "gorou",
+          "sayu",
+          "xiangling"
+        ],
+        "source": "https://genshin.hoyoverse.com/en/news/detail/129799"
+      },
+      {
+        "page": "Romaritime Meluserenity/2025-02-12",
+        "kind": "event",
+        "version": "5.4",
+        "start": "2025-02-12",
+        "end": "2025-03-04",
+        "five": [
+          "sigewinne"
+        ],
+        "four": [
+          "gorou",
+          "sayu",
+          "xiangling"
+        ],
+        "source": "https://genshin.hoyoverse.com/en/news/detail/129799"
+      },
+      {
+        "page": "Chanson of Many Waters/2025-03-04",
+        "kind": "event",
+        "version": "5.4",
+        "start": "2025-03-04",
+        "end": "2025-03-25",
+        "five": [
+          "furina"
+        ],
+        "four": [
+          "charlotte",
+          "chongyun",
+          "mika"
+        ],
+        "source": "https://genshin.hoyoverse.com/en/news/detail/154505"
+      },
+      {
+        "page": "Tempestuous Destiny/2025-03-04",
+        "kind": "event",
+        "version": "5.4",
+        "start": "2025-03-04",
+        "end": "2025-03-25",
+        "five": [
+          "wriothesley"
+        ],
+        "four": [
+          "charlotte",
+          "chongyun",
+          "mika"
+        ],
+        "source": "https://genshin.hoyoverse.com/en/news/detail/154505"
+      },
+      {
+        "page": "Cornucopia of Contention/2025-03-26",
+        "kind": "event",
+        "version": "5.5",
+        "start": "2025-03-26",
+        "end": "2025-04-15",
+        "five": [
+          "varesa"
+        ],
+        "four": [
+          "iansan",
+          "chevreuse",
+          "gaming"
+        ],
+        "source": "https://genshin.hoyoverse.com/en/news/detail/155096"
+      },
+      {
+        "page": "The Crane Soars Skyward/2025-03-26",
+        "kind": "event",
+        "version": "5.5",
+        "start": "2025-03-26",
+        "end": "2025-04-15",
+        "five": [
+          "xianyun"
+        ],
+        "four": [
+          "iansan",
+          "chevreuse",
+          "gaming"
+        ],
+        "source": "https://genshin.hoyoverse.com/en/news/detail/155096"
+      },
+      {
+        "page": "Ballad in Goblets/2025-04-15",
+        "kind": "event",
+        "version": "5.5",
+        "start": "2025-04-15",
+        "end": "2025-05-06",
+        "five": [
+          "venti"
+        ],
+        "four": [
+          "faruzan",
+          "beidou",
+          "yanfei"
+        ],
+        "source": "https://genshin.hoyoverse.com/en/news/detail/155416"
+      },
+      {
+        "page": "Forgefire's Blessing/2025-04-15",
+        "kind": "event",
+        "version": "5.5",
+        "start": "2025-04-15",
+        "end": "2025-05-06",
+        "five": [
+          "xilonen"
+        ],
+        "four": [
+          "faruzan",
+          "beidou",
+          "yanfei"
+        ],
+        "source": "https://genshin.hoyoverse.com/en/news/detail/155416"
+      },
+      {
+        "page": "In the Name of the Rosula/2025-05-07",
+        "kind": "event",
+        "version": "5.6",
+        "start": "2025-05-07",
+        "end": "2025-05-27",
+        "five": [
+          "navia"
+        ],
+        "four": [
+          "ifa",
+          "ororon",
+          "layla"
+        ],
+        "source": "https://genshin.hoyoverse.com/en/news/detail/155725"
+      },
+      {
+        "page": "La Chanson Cerise/2025-05-07",
+        "kind": "event",
+        "version": "5.6",
+        "start": "2025-05-07",
+        "end": "2025-05-27",
+        "five": [
+          "escoffier"
+        ],
+        "four": [
+          "ifa",
+          "ororon",
+          "layla"
+        ],
+        "source": "https://genshin.hoyoverse.com/en/news/detail/155725"
+      },
+      {
+        "page": "Reign of Serenity/2025-05-27",
+        "kind": "event",
+        "version": "5.6",
+        "start": "2025-05-27",
+        "end": "2025-06-17",
+        "five": [
+          "raidenshogun"
+        ],
+        "four": [
+          "thoma",
+          "kujousara",
+          "lynette"
+        ],
+        "source": "https://genshin.hoyoverse.com/en/news/detail/155991"
+      },
+      {
+        "page": "Seeker of Flame-Wrought Secrets/2025-05-27",
+        "kind": "event",
+        "version": "5.6",
+        "start": "2025-05-27",
+        "end": "2025-06-17",
+        "five": [
+          "kinich"
+        ],
+        "four": [
+          "thoma",
+          "kujousara",
+          "lynette"
+        ],
+        "source": "https://genshin.hoyoverse.com/en/news/detail/155991"
+      },
+      {
+        "page": "Thunder Rends the Plains on High/2025-05-27",
+        "kind": "chronicled",
+        "version": "5.6",
+        "start": "2025-05-27",
+        "end": "2025-06-17",
+        "five": [
+          "kamisatoayaka",
+          "kamisatoayato",
+          "yoimiya",
+          "chiori",
+          "yaemiko",
+          "aratakiitto",
+          "sangonomiyakokomi",
+          "kaedeharakazuha"
+        ],
+        "four": [
+          "gorou",
+          "kirara",
+          "kujousara",
+          "kukishinobu",
+          "sayu",
+          "shikanoinheizou",
+          "thoma"
+        ],
+        "source": "https://genshin.hoyoverse.com/en/news/detail/155991",
+        "name": "鸣雷贯天原"
+      },
+      {
+        "page": "The Transcendent One Returns/2025-06-18",
+        "kind": "event",
+        "version": "5.7",
+        "start": "2025-06-18",
+        "end": "2025-07-08",
+        "five": [
+          "shenhe"
+        ],
+        "four": [
+          "dahlia",
+          "candace",
+          "diona"
+        ],
+        "source": "https://genshin.hoyoverse.com/en/news/detail/156954"
+      },
+      {
+        "page": "Void Star's Advent/2025-06-18",
+        "kind": "event",
+        "version": "5.7",
+        "start": "2025-06-18",
+        "end": "2025-07-08",
+        "five": [
+          "skirk"
+        ],
+        "four": [
+          "dahlia",
+          "candace",
+          "diona"
+        ],
+        "source": "https://genshin.hoyoverse.com/en/news/detail/156954"
+      },
+      {
+        "page": "Ambrosial Essence/2025-07-08",
+        "kind": "event",
+        "version": "5.7",
+        "start": "2025-07-08",
+        "end": "2025-07-29",
+        "five": [
+          "emilie"
+        ],
+        "four": [
+          "iansan",
+          "yaoyao",
+          "xiangling"
+        ],
+        "source": "https://genshin.hoyoverse.com/en/news/detail/157433"
+      },
+      {
+        "page": "Ancient Flame Ablaze/2025-07-08",
+        "kind": "event",
+        "version": "5.7",
+        "start": "2025-07-08",
+        "end": "2025-07-29",
+        "five": [
+          "mavuika"
+        ],
+        "four": [
+          "iansan",
+          "yaoyao",
+          "xiangling"
+        ],
+        "source": "https://genshin.hoyoverse.com/en/news/detail/157433"
+      },
+      {
+        "page": "Astral Actuation/2025-07-30",
+        "kind": "event",
+        "version": "5.8",
+        "start": "2025-07-30",
+        "end": "2025-08-19",
+        "five": [
+          "ineffa"
+        ],
+        "four": [
+          "sethos",
+          "xingqiu",
+          "fischl"
+        ],
+        "source": "https://genshin.hoyoverse.com/en/news/detail/157970"
+      },
+      {
+        "page": "Starry Night's Whispers/2025-07-30",
+        "kind": "event",
+        "version": "5.8",
+        "start": "2025-07-30",
+        "end": "2025-08-19",
+        "five": [
+          "citlali"
+        ],
+        "four": [
+          "sethos",
+          "xingqiu",
+          "fischl"
+        ],
+        "source": "https://genshin.hoyoverse.com/en/news/detail/157970"
+      },
+      {
+        "page": "Piercing Shot's Crimson Wake/2025-08-19",
+        "kind": "event",
+        "version": "5.8",
+        "start": "2025-08-19",
+        "end": "2025-09-09",
+        "five": [
+          "chasca"
+        ],
+        "four": [
+          "ifa",
+          "ororon",
+          "bennett"
+        ],
+        "source": "https://genshin.hoyoverse.com/en/news/detail/158611"
+      },
+      {
+        "page": "Sharktacular Surfari/2025-08-19",
+        "kind": "event",
+        "version": "5.8",
+        "start": "2025-08-19",
+        "end": "2025-09-09",
+        "five": [
+          "mualani"
+        ],
+        "four": [
+          "ifa",
+          "ororon",
+          "bennett"
+        ],
+        "source": "https://genshin.hoyoverse.com/en/news/detail/158611"
+      },
+      {
+        "page": "Moonsong of the Groves/2025-09-10",
+        "kind": "event",
+        "version": "6.0",
+        "start": "2025-09-10",
+        "end": "2025-09-30",
+        "five": [
+          "lauma"
+        ],
+        "four": [
+          "barbara",
+          "kukishinobu",
+          "kaveh"
+        ],
+        "source": "https://www.hoyolab.com/article/40952500"
+      },
+      {
+        "page": "The Moongrass' Enlightenment/2025-09-10",
+        "kind": "event",
+        "version": "6.0",
+        "start": "2025-09-10",
+        "end": "2025-09-30",
+        "five": [
+          "nahida"
+        ],
+        "four": [
+          "barbara",
+          "kukishinobu",
+          "kaveh"
+        ],
+        "source": "https://www.hoyolab.com/article/40952500"
+      },
+      {
+        "page": "Roving Chalice of Dewgrass/2025-09-10",
+        "kind": "chronicled",
+        "version": "6.0",
+        "start": "2025-09-10",
+        "end": "2025-09-30",
+        "five": [
+          "dehya",
+          "alhaitham",
+          "wanderer",
+          "cyno",
+          "nilou",
+          "tighnari"
+        ],
+        "four": [
+          "sethos",
+          "kaveh",
+          "faruzan",
+          "layla",
+          "candace",
+          "dori",
+          "collei"
+        ],
+        "source": "https://www.hoyolab.com/article/40952500",
+        "name": "露草的行盏"
+      },
+      {
+        "page": "Discerner of Enigmas/2025-09-30",
+        "kind": "event",
+        "version": "6.0",
+        "start": "2025-09-30",
+        "end": "2025-10-21",
+        "five": [
+          "yelan"
+        ],
+        "four": [
+          "aino",
+          "sucrose",
+          "dori"
+        ],
+        "source": "https://genshin.hoyoverse.com/en/news/detail/159690"
+      },
+      {
+        "page": "The Lone Light Knocks at Night/2025-09-30",
+        "kind": "event",
+        "version": "6.0",
+        "start": "2025-09-30",
+        "end": "2025-10-21",
+        "five": [
+          "flins"
+        ],
+        "four": [
+          "aino",
+          "sucrose",
+          "dori"
+        ],
+        "source": "https://genshin.hoyoverse.com/en/news/detail/159690"
+      },
+      {
+        "page": "Chanson of Many Waters/2025-10-22",
+        "kind": "event",
+        "version": "6.1",
+        "start": "2025-10-22",
+        "end": "2025-11-11",
+        "five": [
+          "furina"
+        ],
+        "four": [
+          "xingqiu",
+          "collei",
+          "yaoyao"
+        ],
+        "source": "https://genshin.hoyoverse.com/en/news/detail/160338"
+      },
+      {
+        "page": "Temptation of the Crimson Sands/2025-10-22",
+        "kind": "event",
+        "version": "6.1",
+        "start": "2025-10-22",
+        "end": "2025-11-11",
+        "five": [
+          "nefer"
+        ],
+        "four": [
+          "xingqiu",
+          "collei",
+          "yaoyao"
+        ],
+        "source": "https://genshin.hoyoverse.com/en/news/detail/160338"
+      },
+      {
+        "page": "Gentry of Hermitage/2025-11-11",
+        "kind": "event",
+        "version": "6.1",
+        "start": "2025-11-11",
+        "end": "2025-12-02",
+        "five": [
+          "zhongli"
+        ],
+        "four": [
+          "lanyan",
+          "rosaria",
+          "yunjin"
+        ],
+        "source": "https://genshin.hoyoverse.com/en/news/detail/160749"
+      },
+      {
+        "page": "The Hearth's Ashen Shadow/2025-11-11",
+        "kind": "event",
+        "version": "6.1",
+        "start": "2025-11-11",
+        "end": "2025-12-02",
+        "five": [
+          "arlecchino"
+        ],
+        "four": [
+          "lanyan",
+          "rosaria",
+          "yunjin"
+        ],
+        "source": "https://genshin.hoyoverse.com/en/news/detail/160749"
+      },
+      {
+        "page": "Ballad in Goblets/2025-12-03",
+        "kind": "event",
+        "version": "6.2",
+        "start": "2025-12-03",
+        "end": "2025-12-23",
+        "five": [
+          "venti"
+        ],
+        "four": [
+          "jahoda",
+          "bennett",
+          "faruzan"
+        ],
+        "source": "https://genshin.hoyoverse.com/en/news/detail/161137"
+      },
+      {
+        "page": "Rubedo, of White Stone Born/2025-12-03",
+        "kind": "event",
+        "version": "6.2",
+        "start": "2025-12-03",
+        "end": "2025-12-23",
+        "five": [
+          "durin"
+        ],
+        "four": [
+          "jahoda",
+          "bennett",
+          "faruzan"
+        ],
+        "source": "https://genshin.hoyoverse.com/en/news/detail/161137"
+      },
+      {
+        "page": "Cornucopia of Contention/2025-12-23",
+        "kind": "event",
+        "version": "6.2",
+        "start": "2025-12-23",
+        "end": "2026-01-13",
+        "five": [
+          "varesa"
+        ],
+        "four": [
+          "iansan",
+          "chevreuse",
+          "gaming"
+        ],
+        "source": "https://genshin.hoyoverse.com/en/news/detail/161521"
+      },
+      {
+        "page": "Forgefire's Blessing/2025-12-23",
+        "kind": "event",
+        "version": "6.2",
+        "start": "2025-12-23",
+        "end": "2026-01-13",
+        "five": [
+          "xilonen"
+        ],
+        "four": [
+          "iansan",
+          "chevreuse",
+          "gaming"
+        ],
+        "source": "https://genshin.hoyoverse.com/en/news/detail/161521"
+      },
+      {
+        "page": "Astral Actuation/2026-01-14",
+        "kind": "event",
+        "version": "6.3",
+        "start": "2026-01-14",
+        "end": "2026-02-03",
+        "five": [
+          "ineffa"
+        ],
+        "four": [
+          "sethos",
+          "fischl",
+          "ifa"
+        ],
+        "source": "https://genshin.hoyoverse.com/en/news/detail/162089"
+      },
+      {
+        "page": "Somnias a Luna/2026-01-14",
+        "kind": "event",
+        "version": "6.3",
+        "start": "2026-01-14",
+        "end": "2026-02-03",
+        "five": [
+          "columbina"
+        ],
+        "four": [
+          "sethos",
+          "fischl",
+          "ifa"
+        ],
+        "source": "https://genshin.hoyoverse.com/en/news/detail/162089"
+      },
+      {
+        "page": "Decree of the Deeps/2026-02-03",
+        "kind": "event",
+        "version": "6.3",
+        "start": "2026-02-03",
+        "end": "2026-02-24",
+        "five": [
+          "neuvillette"
+        ],
+        "four": [
+          "illuga",
+          "aino",
+          "gorou"
+        ],
+        "source": "https://genshin.hoyoverse.com/en/news/detail/162090"
+      },
+      {
+        "page": "Harmonious Abundance/2026-02-03",
+        "kind": "event",
+        "version": "6.3",
+        "start": "2026-02-03",
+        "end": "2026-02-24",
+        "five": [
+          "zibai"
+        ],
+        "four": [
+          "illuga",
+          "aino",
+          "gorou"
+        ],
+        "source": "https://genshin.hoyoverse.com/en/news/detail/162090"
+      },
+      {
+        "page": "The Lone Light Knocks at Night/2026-02-25",
+        "kind": "event",
+        "version": "6.4",
+        "start": "2026-02-25",
+        "end": "2026-03-17",
+        "five": [
+          "flins"
+        ],
+        "four": [
+          "bennett",
+          "xiangling",
+          "sucrose"
+        ],
+        "source": "https://genshin.hoyoverse.com/en/news/detail/162721"
+      },
+      {
+        "page": "The Northerly Wind's Song of Triumph/2026-02-25",
+        "kind": "event",
+        "version": "6.4",
+        "start": "2026-02-25",
+        "end": "2026-03-17",
+        "five": [
+          "varka"
+        ],
+        "four": [
+          "bennett",
+          "xiangling",
+          "sucrose"
+        ],
+        "source": "https://genshin.hoyoverse.com/en/news/detail/162721"
+      },
+      {
+        "page": "Ode to the Dawn Breeze/2026-02-25",
+        "kind": "chronicled",
+        "version": "6.4",
+        "start": "2026-02-25",
+        "end": "2026-03-17",
+        "five": [
+          "eula",
+          "mona",
+          "albedo",
+          "klee",
+          "diluc",
+          "jean"
+        ],
+        "four": [
+          "dahlia",
+          "mika",
+          "rosaria",
+          "sucrose",
+          "diona",
+          "noelle",
+          "bennett",
+          "fischl",
+          "amber",
+          "razor",
+          "kaeya",
+          "barbara",
+          "lisa"
+        ],
+        "source": "https://genshin.hoyoverse.com/en/news/detail/162721",
+        "name": "晨风之诗"
+      },
+      {
+        "page": "La Chanson Cerise/2026-03-17",
+        "kind": "event",
+        "version": "6.4",
+        "start": "2026-03-17",
+        "end": "2026-04-07",
+        "five": [
+          "escoffier"
+        ],
+        "four": [
+          "dahlia",
+          "candace",
+          "charlotte"
+        ],
+        "source": "https://genshin.hoyoverse.com/en/news/detail/163094"
+      },
+      {
+        "page": "Void Star's Advent/2026-03-17",
+        "kind": "event",
+        "version": "6.4",
+        "start": "2026-03-17",
+        "end": "2026-04-07",
+        "five": [
+          "skirk"
+        ],
+        "four": [
+          "dahlia",
+          "candace",
+          "charlotte"
+        ],
+        "source": "https://genshin.hoyoverse.com/en/news/detail/163094"
+      },
+      {
+        "page": "Piercing Shot's Crimson Wake/2026-04-08",
+        "kind": "event",
+        "version": "6.5",
+        "start": "2026-04-08",
+        "end": "2026-04-28",
+        "five": [
+          "chasca"
+        ],
+        "four": [
+          "illuga",
+          "aino",
+          "noelle"
+        ],
+        "source": "https://genshin.hoyoverse.com/en/news/detail/163415"
+      },
+      {
+        "page": "Ya-hoho! Compendium/2026-04-08",
+        "kind": "event",
+        "version": "6.5",
+        "start": "2026-04-08",
+        "end": "2026-04-28",
+        "five": [
+          "linnea"
+        ],
+        "four": [
+          "illuga",
+          "aino",
+          "noelle"
+        ],
+        "source": "https://genshin.hoyoverse.com/en/news/detail/163415"
+      },
+      {
+        "page": "Moonsong of the Groves/2026-04-28",
+        "kind": "event",
+        "version": "6.5",
+        "start": "2026-04-28",
+        "end": "2026-05-19",
+        "five": [
+          "lauma"
+        ],
+        "four": [
+          "xingqiu",
+          "kirara",
+          "jahoda"
+        ],
+        "source": "https://genshin.hoyoverse.com/en/news/detail/163629"
+      },
+      {
+        "page": "Temptation of the Crimson Sands/2026-04-28",
+        "kind": "event",
+        "version": "6.5",
+        "start": "2026-04-28",
+        "end": "2026-05-19",
+        "five": [
+          "nefer"
+        ],
+        "four": [
+          "xingqiu",
+          "kirara",
+          "jahoda"
+        ],
+        "source": "https://genshin.hoyoverse.com/en/news/detail/163629"
+      },
+      {
+        "page": "Dewlit Tranquility/2026-04-28",
+        "kind": "chronicled",
+        "version": "6.5",
+        "start": "2026-04-28",
+        "end": "2026-05-19",
+        "five": [
+          "emilie",
+          "clorinde",
+          "sigewinne",
+          "navia",
+          "lyney"
+        ],
+        "four": [
+          "chevreuse",
+          "charlotte",
+          "freminet",
+          "lynette"
+        ],
+        "source": "https://genshin.hoyoverse.com/en/news/detail/163629",
+        "name": "露景涓然"
+      },
+      {
+        "page": "Angel's Reverie/2026-05-20",
+        "kind": "event",
+        "version": "6.6",
+        "start": "2026-05-20",
+        "end": "2026-06-09",
+        "five": [
+          "nicole"
+        ],
+        "four": [
+          "prune",
+          "razor",
+          "fischl"
+        ],
+        "source": "https://www.hoyolab.com/article/45076841"
+      },
+      {
+        "page": "Rubedo, of White Stone Born/2026-05-20",
+        "kind": "event",
+        "version": "6.6",
+        "start": "2026-05-20",
+        "end": "2026-06-09",
+        "five": [
+          "durin"
+        ],
+        "four": [
+          "prune",
+          "razor",
+          "fischl"
+        ],
+        "source": "https://genshin.hoyoverse.com/en/news/detail/164019"
+      },
+      {
+        "page": "Ancient Flame Ablaze/2026-06-09",
+        "kind": "event",
+        "version": "6.6",
+        "start": "2026-06-09",
+        "end": "2026-06-30",
+        "five": [
+          "mavuika"
+        ],
+        "four": [
+          "mika",
+          "xiangling",
+          "bennett"
+        ],
+        "source": "https://genshin.hoyoverse.com/en/news/detail/164591"
+      },
+      {
+        "page": "Frostedge Nocturne/2026-06-09",
+        "kind": "event",
+        "version": "6.6",
+        "start": "2026-06-09",
+        "end": "2026-06-30",
+        "five": [
+          "lohen"
+        ],
+        "four": [
+          "mika",
+          "xiangling",
+          "bennett"
+        ],
+        "source": "https://genshin.hoyoverse.com/en/news/detail/164591"
+      },
+      {
+        "page": "Starry Night's Whispers/2026-07-01",
+        "kind": "event",
+        "version": "6.7",
+        "start": "2026-07-01",
+        "end": "2026-07-21",
+        "five": [
+          "citlali"
+        ],
+        "four": [
+          "beidou",
+          "diona",
+          "freminet"
+        ],
+        "source": "https://genshin.hoyoverse.com/en/news/detail/165007"
+      },
+      {
+        "page": "To the Looking-Glass the Mademoiselle Said/2026-07-01",
+        "kind": "event",
+        "version": "6.7",
+        "start": "2026-07-01",
+        "end": "2026-07-21",
+        "five": [
+          "sandrone"
+        ],
+        "four": [
+          "beidou",
+          "diona",
+          "freminet"
+        ],
+        "source": "https://genshin.hoyoverse.com/en/news/detail/165007"
+      },
+      {
+        "page": "Heavenlit Prophecy/2026-07-01",
+        "kind": "lightrace",
+        "version": "6.7",
+        "start": "2026-07-01",
+        "end": "2026-07-21",
+        "five": [
+          "yumemizukimizuki",
+          "wriothesley",
+          "cyno",
+          "yaemiko",
+          "qiqi"
+        ],
+        "four": [
+          "prune",
+          "illuga",
+          "jahoda",
+          "aino",
+          "dahlia",
+          "ifa",
+          "iansan",
+          "lanyan",
+          "ororon",
+          "kachina",
+          "sethos",
+          "gaming",
+          "chevreuse",
+          "charlotte",
+          "freminet",
+          "lynette",
+          "kaveh",
+          "mika",
+          "yaoyao",
+          "faruzan",
+          "layla",
+          "candace",
+          "dori",
+          "collei",
+          "kukishinobu",
+          "yunjin",
+          "kirara",
+          "shikanoinheizou",
+          "kujousara",
+          "gorou",
+          "sayu",
+          "thoma",
+          "yanfei",
+          "rosaria",
+          "xinyan",
+          "sucrose",
+          "diona",
+          "chongyun",
+          "noelle",
+          "bennett",
+          "fischl",
+          "ningguang",
+          "xingqiu",
+          "beidou",
+          "xiangling",
+          "amber",
+          "razor",
+          "kaeya",
+          "barbara",
+          "lisa"
+        ],
+        "source": "https://genshin.hoyoverse.com/en/news/detail/165007",
+        "name": "辉天的星告"
+      },
+      {
+        "page": "Reign of Serenity/2026-07-21",
+        "kind": "event",
+        "version": "6.7",
+        "start": "2026-07-21",
+        "end": "2026-08-11",
+        "five": [
+          "raidenshogun"
+        ],
+        "four": [
+          "jahoda",
+          "ororon",
+          "sethos"
+        ],
+        "source": "https://genshin.hoyoverse.com/en/news/detail/165236"
+      },
+      {
+        "page": "Somnias a Luna/2026-07-21",
+        "kind": "event",
+        "version": "6.7",
+        "start": "2026-07-21",
+        "end": "2026-08-11",
+        "five": [
+          "columbina"
+        ],
+        "four": [
+          "jahoda",
+          "ororon",
+          "sethos"
+        ],
+        "source": "https://genshin.hoyoverse.com/en/news/detail/165236"
+      },
+      {
+        "page": "Swan's Shadow in Silken Ice/2026-08-12",
+        "kind": "event",
+        "version": "7.0",
+        "start": "2026-08-12",
+        "end": "2026-09-01",
+        "five": [
+          "odette"
+        ],
+        "four": [
+          "alyosha",
+          "sucrose",
+          "lynette"
+        ],
+        "source": "https://genshin.hoyoverse.com/en/news/detail/165610"
+      },
+      {
+        "page": "The Hearth's Ashen Shadow/2026-08-12",
+        "kind": "event",
+        "version": "7.0",
+        "start": "2026-08-12",
+        "end": "2026-09-01",
+        "five": [
+          "arlecchino"
+        ],
+        "four": [
+          "alyosha",
+          "sucrose",
+          "lynette"
+        ],
+        "source": "https://genshin.hoyoverse.com/en/news/detail/165610"
+      },
+      {
+        "page": "Astral Actuation/2026-09-01",
+        "kind": "event",
+        "version": "7.0",
+        "start": "2026-09-01",
+        "end": "2026-09-22",
+        "five": [
+          "ineffa"
+        ],
+        "four": [
+          "aino",
+          "iansan",
+          "lanyan"
+        ],
+        "source": "https://genshin.hoyoverse.com/en/news/detail/165901"
+      },
+      {
+        "page": "The Lone Light Knocks at Night/2026-09-01",
+        "kind": "event",
+        "version": "7.0",
+        "start": "2026-09-01",
+        "end": "2026-09-22",
+        "five": [
+          "flins"
+        ],
+        "four": [
+          "aino",
+          "iansan",
+          "lanyan"
+        ],
+        "source": "https://genshin.hoyoverse.com/en/news/detail/165901"
+      },
+      {
+        "page": "Surging Ballad/2026-09-23",
+        "kind": "event",
+        "version": "7.1",
+        "start": "2026-09-23",
+        "end": "2026-10-13",
+        "five": [
+          "vodyanitsa"
+        ],
+        "four": [
+          "diona",
+          "faruzan",
+          "chongyun"
+        ],
+        "source": "https://genshin.hoyoverse.com/en/news/detail/166228"
+      },
+      {
+        "page": "When Warm Winds Cavort/2026-09-23",
+        "kind": "event",
+        "version": "7.1",
+        "start": "2026-09-23",
+        "end": "2026-10-13",
+        "five": [
+          "vesna"
+        ],
+        "four": [
+          "diona",
+          "faruzan",
+          "chongyun"
+        ],
+        "source": "https://genshin.hoyoverse.com/en/news/detail/166228"
+      },
+      {
+        "page": "La Chanson Cerise/2026-10-13",
+        "kind": "event",
+        "version": "7.1",
+        "start": "2026-10-13",
+        "end": "2026-11-03",
+        "five": [
+          "escoffier"
+        ],
+        "four": [
+          "dahlia",
+          "candace",
+          "mika"
+        ],
+        "source": "https://genshin.hoyoverse.com/en/news/detail/166634"
+      },
+      {
+        "page": "Void Star's Advent/2026-10-13",
+        "kind": "event",
+        "version": "7.1",
+        "start": "2026-10-13",
+        "end": "2026-11-03",
+        "five": [
+          "skirk"
+        ],
+        "four": [
+          "dahlia",
+          "candace",
+          "mika"
+        ],
+        "source": "https://genshin.hoyoverse.com/en/news/detail/166634"
+      },
+      {
+        "page": "Chanson of Many Waters/2026-11-04",
+        "kind": "event",
+        "version": "7.2",
+        "start": "2026-11-04",
+        "end": "2026-11-24",
+        "five": [
+          "furina"
+        ],
+        "four": [
+          "valeriy",
+          "charlotte",
+          "rosaria"
+        ],
+        "source": "https://genshin.hoyoverse.com/en/news/detail/167139"
+      },
+      {
+        "page": "Myriad Patterns Unfold/2026-11-04",
+        "kind": "event",
+        "version": "7.2",
+        "start": "2026-11-04",
+        "end": "2026-11-24",
+        "five": [
+          "mitya"
+        ],
+        "four": [
+          "valeriy",
+          "charlotte",
+          "rosaria"
+        ],
+        "source": "https://genshin.hoyoverse.com/en/news/detail/167139"
+      },
+      {
+        "page": "Harmonious Abundance/2026-11-24",
+        "kind": "event",
+        "version": "7.2",
+        "start": "2026-11-24",
+        "end": "2026-12-15",
+        "five": [
+          "zibai"
+        ],
+        "four": [
+          "illuga",
+          "aino",
+          "ningguang"
+        ],
+        "source": "https://genshin.hoyoverse.com/en/news/detail/167370"
+      },
+      {
+        "page": "Ya-hoho! Compendium/2026-11-24",
+        "kind": "event",
+        "version": "7.2",
+        "start": "2026-11-24",
+        "end": "2026-12-15",
+        "five": [
+          "linnea"
+        ],
+        "four": [
+          "illuga",
+          "aino",
+          "ningguang"
+        ],
+        "source": "https://genshin.hoyoverse.com/en/news/detail/167370"
+      },
+      {
+        "page": "Names Forged Beneath Blazing Skies/2026-11-24",
+        "kind": "chronicled",
+        "version": "7.2",
+        "start": "2026-11-24",
+        "end": "2026-12-15",
+        "five": [
+          "varesa",
+          "chasca",
+          "xilonen",
+          "mualani",
+          "kinich"
+        ],
+        "four": [
+          "ifa",
+          "iansan",
+          "ororon",
+          "kachina"
+        ],
+        "source": "https://genshin.hoyoverse.com/en/news/detail/167370",
+        "name": "炎天铸名"
+      }
+    ]
   }
 };

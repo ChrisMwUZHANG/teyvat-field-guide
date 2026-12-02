@@ -17,7 +17,7 @@
   const tabs = [
     ['build', '圣遗物', 'flower', '圣遗物'], ['panel', '毕业面板', 'stats', '面板'],
     ['arms', '推荐武器', 'sword', '武器'], ['team', '玩法与阵容', 'users', '玩法配队'],
-    ['cons', '推荐命座', 'spark', '命座']
+    ['cons', '推荐命座', 'spark', '命座'], ['reruns', '复刻时间', 'calendar', '复刻时间']
   ];
   const aliases = {
     '爆伤': '暴击伤害', '暴伤': '暴击伤害', '精通': '精通', '双爆': '双暴',
@@ -279,7 +279,7 @@
       '<p>' + elementImage(c.element) + html(c.element === '共鸣' ? '元素随旅行者' : c.element + '元素') +
       '<i>·</i>' + html(c.weapon) + '<i>·</i>' + html(c.region) + '</p>' + releaseDate + '</div>' + favoriteButton(c, true) + '</header>' +
       '<div class="play-row"><span class="detail-muted">玩法</span>' + buildPicker + '</div>' +
-      '<div class="detail-tabs" role="tablist" aria-label="配装分类">' + tabs.map(([id, title, symbol, shortTitle]) =>
+      '<div class="detail-tabs" role="tablist" aria-label="角色档案分类">' + tabs.map(([id, title, symbol, shortTitle]) =>
         '<button type="button" role="tab" id="tab-' + id + '" data-tab="' + id + '" aria-label="' + title + '" aria-controls="guide-panel">' +
         icon(symbol) + '<span class="tab-full">' + title + '</span><span class="tab-short">' + shortTitle + '</span></button>'
       ).join('') + '</div><div id="guide-panel" class="guide-panel" role="tabpanel" tabindex="0"></div>';
@@ -359,6 +359,70 @@
           '<strong>' + html(title) + '</strong><span>' + html(item.tag) + '</span></div><p>' + html(item.text) + '</p></div></li>';
       }).join('') + '</ul>';
   }
+  function wishPeriods(c) {
+    const periods = new Map();
+    for (const banner of atlas.wishes.banners) {
+      const pool = c.rarity === 5 ? banner.five : banner.four;
+      if (!pool.includes(c.id)) continue;
+      // Parallel character wishes share their featured four-stars for the whole period.
+      const key = banner.kind === 'event' ? banner.start + '/' + banner.end : banner.page;
+      const period = periods.get(key);
+      if (period) period.five = [...new Set([...period.five, ...banner.five])];
+      else periods.set(key, { ...banner });
+    }
+    return [...periods.values()];
+  }
+  function wishEntry(label, start, end, detail, source, style) {
+    const dates = releaseTime(start) + (end ? ' <span>至</span> ' + releaseTime(end) : '');
+    const linkLabel = end ? '祈愿公告' : '上线来源';
+    return '<li class="wish-entry ' + style + '"><div class="wish-entry-head"><strong>' + html(label) +
+      '</strong><div class="wish-dates">' + dates + '</div></div><div class="wish-entry-detail"><span>' + html(detail) +
+      '</span><a href="' + html(source) + '" target="_blank" rel="noopener" aria-label="' + html(start + ' ' + label + ' · ' + linkLabel) +
+      '">' + linkLabel + icon('link') + '</a></div></li>';
+  }
+  function rerunPanel(c) {
+    const periods = wishPeriods(c);
+    const events = periods.filter((p) => p.kind === 'event');
+    const debutInWish = events[0]?.start === c.released;
+    const counts = ['活动祈愿复刻 <b>' + Math.max(0, events.length - 1) + '</b> 次'];
+    const specialTypes = { chronicled:'集录祈愿', lightrace:'溯光祈愿' };
+    for (const [kind, title] of Object.entries(specialTypes)) {
+      const count = periods.filter((p) => p.kind === kind).length;
+      if (count) counts.push(title + ' <b>' + count + '</b> 期');
+    }
+    const rows = [];
+    if (!debutInWish) {
+      let acquisition = '角色首次可获取';
+      if (c.id.startsWith('traveler-')) acquisition = '旅行者元素形态开放';
+      if (c.id === 'aloy') acquisition = '联动角色，通过游戏内邮件发放';
+      if (c.id === 'manekin') acquisition = '奇偶随「千星奇域」开放';
+      rows.push(wishEntry('首次上线', c.released, '', c.version + ' 版本 · ' + acquisition,
+        c.releaseSource || atlas.meta.releaseSource, 'wish-debut'));
+    }
+    let eventIndex = 0;
+    for (const p of periods) {
+      let label, detail, style;
+      if (p.kind === 'event') {
+        const debut = eventIndex === 0 && debutInWish;
+        label = eventIndex ? '第 ' + eventIndex + ' 次复刻' : (debut ? '首次上线 · 首次 UP' : '首次活动祈愿 UP');
+        style = debut ? 'wish-debut' : 'wish-event';
+        const featured = p.five.map((id) => charactersById.get(id)?.name || id).join('、');
+        detail = c.rarity === 4 ? '四星陪跑 · 同期五星 ' + featured : '五星角色活动祈愿';
+        eventIndex += 1;
+      } else {
+        label = specialTypes[p.kind];
+        style = 'wish-special';
+        detail = '「' + p.name + '」 · ' + (c.rarity === 5 ? '五星可定轨' : '四星在池');
+      }
+      rows.push(wishEntry(label, p.start, p.end, p.version + ' 版本 · ' + detail, p.source, style));
+    }
+    return sectionTitle('复刻时间', '国服日期') + '<div class="wish-counts">' + counts.map((count) => '<span>' + count + '</span>').join('') +
+      '</div><ol class="wish-timeline">' + rows.join('') + '</ol>';
+  }
+  function guideReference(note, url, label) {
+    return '<div class="guide-source"><span>' + html(note) + '</span><a target="_blank" rel="noopener" href="' +
+      html(url) + '">' + icon('link') + html(label) + '</a></div>';
+  }
   function renderGuide(state) {
     const dialog = $('detail-dialog');
     if (!state) {
@@ -386,10 +450,12 @@
       button.tabIndex = selected ? 0 : -1;
     });
     const panel = $('guide-panel');
-    const render = { build:() => buildPanel(b), panel:() => statsPanel(b), arms:() => weaponPanel(b), team:() => teamPanel(c,b), cons:() => constellationPanel(c) };
-    const sourceUrl = b.sources?.[tab] || (tab === 'cons' ? c.constellationSource : c.source);
-    const sourceLabel = tab === 'cons' ? '查看命座参考资料' : '查看角色参考资料';
-    panel.innerHTML = render[tab]() + '<div class="guide-source"><span>资料版本 ' + html(c.guideVersion || atlas.meta.baseline) + '</span><a target="_blank" rel="noopener" href="' + html(sourceUrl) + '">' + icon('link') + sourceLabel + '</a></div>';
+    const render = { build:() => buildPanel(b), panel:() => statsPanel(b), arms:() => weaponPanel(b), team:() => teamPanel(c,b), cons:() => constellationPanel(c), reruns:() => rerunPanel(c) };
+    const reference = tab === 'reruns'
+      ? guideReference('祈愿记录更新于 ' + atlas.wishes.updated, atlas.wishes.source, '查看历期祈愿')
+      : guideReference('资料版本 ' + (c.guideVersion || atlas.meta.baseline), b.sources?.[tab] || (tab === 'cons' ? c.constellationSource : c.source),
+        tab === 'cons' ? '查看命座参考资料' : '查看角色参考资料');
+    panel.innerHTML = render[tab]() + reference;
     panel.setAttribute('aria-labelledby','tab-' + tab);
     panel.scrollTop = 0;
     if (!dialog.open) dialog.showModal();
