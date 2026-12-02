@@ -86,6 +86,22 @@ def validate(data, staging=None):
     names = {c["name"] for c in chars}
     require(chars and len(chars) == len(names) == len({c["id"] for c in chars}), "角色名称或 ID 重复")
     validate_wishes(data["wishes"], chars)
+    date.fromisoformat(data["meta"]["lineupUpdated"])
+    ids = {c["id"] for c in chars}
+    rosters = set()
+    lineup_members = {}
+    for lineup in data["lineups"]:
+        members = lineup["members"]
+        roster = frozenset(members)
+        tag = lineup["name"]
+        require(len(members) == len(roster) == 4 and roster <= ids and roster not in rosters,
+                f"配队重复或成员有误 {tag}")
+        require(sum(key.startswith("traveler-") for key in members) <= 1, f"同队出现两名旅行者 {tag}")
+        require(lineup["focus"] in roster and len(lineup["actions"]) == 4 and link(lineup["source"]), f"配队缺少分工或依据 {tag}")
+        require(all(isinstance(value, str) and value.strip() for value in
+                    [tag, lineup["plan"], lineup["tip"], *lineup["actions"]]), f"配队说明空缺 {tag}")
+        rosters.add(roster)
+        lineup_members[".".join(sorted(members))] = roster
     for item in data["sets"].values():
         for slot in SLOTS:
             asset("sets", item["key"] + "-" + slot, item.get("ext", "webp"))
@@ -106,7 +122,11 @@ def validate(data, staging=None):
         asset("portraits", c["portrait"], c.get("portraitExt", "webp"))
         if c.get("art"):
             asset("art", c["art"])
+        assigned = set()
         for build in c["builds"]:
+            for key in build.get("lineupKeys", []):
+                require(c["id"] in lineup_members.get(key, ()) and key not in assigned, f"{tag} 阵容与配装关联无效")
+                assigned.add(key)
             require(set(build["roles"]) <= ROLES and build["roles"], f"{tag} 定位无效")
             for field in ("name", "sands", "goblet", "circlet", "key", "priority", "note"):
                 require(isinstance(build[field], str) and build[field].strip(), f"{tag} 缺少 {field}")
@@ -121,6 +141,12 @@ def validate(data, staging=None):
                     and any(re.search(r"\d", value) for _, value in stats), f"{tag} 面板无效")
             team = build["team"]
             require(len(team) == len(set(team)) == 4 and tag in team and set(team) <= names, f"{tag} 阵容无效 {team}")
+            known_teams = {frozenset(team)}
+            for other in build.get("teamAlternatives", []):
+                roster = frozenset(other)
+                require(len(other) == len(roster) == 4 and tag in roster and roster <= names and
+                        roster not in known_teams, f"{tag} 备选阵容无效 {other}")
+                known_teams.add(roster)
             for rank in (4, 5):
                 picks = build[f"weapon{rank}"]
                 require(picks and all(w in data["weapons"] and data["weapons"][w]["rarity"] == rank and
@@ -137,4 +163,4 @@ def validate(data, staging=None):
 if __name__ == "__main__":
     atlas = read_atlas()
     validate(atlas)
-    print(f"通过校验：{len(atlas['characters'])} 份角色档案，{sum(len(c['builds']) for c in atlas['characters'])} 套玩法")
+    print(f"通过校验：{len(atlas['characters'])} 份角色档案，{sum(len(c['builds']) for c in atlas['characters'])} 套配装，{len(atlas['lineups'])} 支补充阵容")

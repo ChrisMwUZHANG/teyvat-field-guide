@@ -3,7 +3,8 @@ window.TEYVAT_ATLAS = {
     "version": "7.2",
     "updated": "2026-12-03",
     "baseline": "7.2",
-    "releaseSource": "https://genshin-impact.fandom.com/wiki/Character/List"
+    "releaseSource": "https://genshin-impact.fandom.com/wiki/Character/List",
+    "lineupUpdated": "2026-12-03"
   },
   "characters": [
     {
@@ -171,7 +172,13 @@ window.TEYVAT_ATLAS = {
               "雷电将军切回在圈内开爆发，用普攻接重击命中目标。",
               "尽量打完整个梦想一心窗口，结束后补战技，再把时间交给队友。"
             ]
-          }
+          },
+          "lineupKeys": [
+            "kujousara.navia.raidenshogun.xilonen",
+            "charlotte.eula.raidenshogun.shenhe",
+            "eula.furina.qiqi.raidenshogun",
+            "bennett.kaedeharakazuha.kujousara.raidenshogun"
+          ]
         },
         {
           "name": "后台超绽放",
@@ -222,7 +229,11 @@ window.TEYVAT_ATLAS = {
               "行秋开爆发，心海上场挂水和普攻，让目标附近不断生成草原核。",
               "保持敌人和原核靠近以便协同雷击命中，雷眼到期前切回续战技。"
             ]
-          }
+          },
+          "lineupKeys": [
+            "kirara.nahida.neuvillette.raidenshogun",
+            "alhaitham.raidenshogun.xingqiu.yaoyao"
+          ]
         }
       ],
       "art": "raidenshogun",
@@ -311,7 +322,23 @@ window.TEYVAT_ATLAS = {
               "行秋开水剑，久岐忍开雷环，切艾尔海森持续打草反应。",
               "出现新一波敌人时重新施加标记，再回到原来的输出循环。"
             ]
-          }
+          },
+          "lineupKeys": [
+            "manekin.nahida.nilou.yaoyao",
+            "kaveh.nahida.sangonomiyakokomi.xingqiu",
+            "kirara.nahida.neuvillette.raidenshogun",
+            "bennett.nahida.traveler-pyro.wriothesley",
+            "bennett.nahida.razor.xingqiu",
+            "kirara.klee.nahida.xingqiu",
+            "ineffa.nahida.tighnari.yaemiko",
+            "bennett.chongyun.nahida.rosaria",
+            "baizhu.cyno.nahida.yelan",
+            "aino.kukishinobu.nahida.nefer",
+            "dori.fischl.kaedeharakazuha.nahida",
+            "clorinde.fischl.nahida.xilonen",
+            "bennett.dehya.ganyu.nahida",
+            "fischl.kamisatoayato.kukishinobu.nahida"
+          ]
         },
         {
           "name": "站场超绽放驾驶",
@@ -909,7 +936,14 @@ window.TEYVAT_ATLAS = {
               "行秋、夜兰铺好后台水，切胡桃打蒸发重击。",
               "盾量不足或进入下一轮时再长按战技续盾，纯盾循环可直接略过天星。"
             ]
-          }
+          },
+          "lineupKeys": [
+            "bennett.traveler-anemo.xiao.zhongli",
+            "aratakiitto.gorou.traveler-geo.zhongli",
+            "albedo.kujousara.ningguang.zhongli",
+            "albedo.diluc.xingqiu.zhongli",
+            "fischl.kaedeharakazuha.neuvillette.zhongli"
+          ]
         },
         {
           "name": "双岩天星速切",
@@ -1207,7 +1241,13 @@ window.TEYVAT_ATLAS = {
               "玛薇卡短按战技命中水附着目标，触发蒸发与绘卷。",
               "切玛拉妮滑行叠层，利用后续火环给鲨鲨撕咬保留火底。"
             ]
-          }
+          },
+          "lineupKeys": [
+            "emilie.iansan.kinich.mavuika",
+            "chevreuse.keqing.mavuika.ororon",
+            "mavuika.mona.mualani.prune",
+            "chasca.furina.mavuika.xilonen"
+          ]
         }
       ],
       "constellationSource": "https://keqingmains.com/q/mavuika-quickguide/#Constellations",
@@ -1388,7 +1428,11 @@ window.TEYVAT_ATLAS = {
               "瓦列里开盾并释放特殊重击，米提亚接场消耗已有信标打重击。",
               "爆发可补充三枚信标，有能量就穿插，再用重击消耗。"
             ]
-          }
+          },
+          "lineupKeys": [
+            "diona.mitya.sucrose.valeriy",
+            "mitya.traveler-cryo.valeriy.yaemiko"
+          ]
         },
         {
           "name": "后台星超导",
@@ -1445,7 +1489,11 @@ window.TEYVAT_ATLAS = {
               "米提亚点按战技召唤稳态炉心，有能量时接爆发再退场。",
               "阿罗夏开治疗与标记，换桑多涅长按攻击，炉心在后台配合打星超导。"
             ]
-          }
+          },
+          "lineupKeys": [
+            "cyno.mitya.odette.yaemiko",
+            "mitya.odette.sandrone.yaemiko"
+          ]
         }
       ],
       "constellationSource": "https://www.taptap.cn/moment/867107195630651483",
@@ -1815,7 +1863,10 @@ window.TEYVAT_ATLAS = {
               "水母仍存在时切心海开爆发，刷新它的持续时间。",
               "在爆发窗口持续普攻，让队友回血、夜兰触发水箭，并积累海染泡沫。"
             ]
-          }
+          },
+          "lineupKeys": [
+            "beidou.ineffa.lynette.sangonomiyakokomi"
+          ]
         },
         {
           "name": "冻结后台挂水",
@@ -1867,7 +1918,10 @@ window.TEYVAT_ATLAS = {
               "切绫华打爆发窗口，尽量把敌人留在水母脉动范围内。",
               "若需要无缝挂水，在水母消失前切心海开爆发续时，再换回主输出。"
             ]
-          }
+          },
+          "lineupKeys": [
+            "kamisatoayaka.sangonomiyakokomi.shenhe.shikanoinheizou"
+          ]
         }
       ],
       "art": "sangonomiyakokomi",
@@ -1951,7 +2005,15 @@ window.TEYVAT_ATLAS = {
               "温迪点按战技并朝敌群开爆发，将冰元素卷入风眼。",
               "莫娜补水冻结，甘雨开爆发并向聚拢的目标蓄力射击。"
             ]
-          }
+          },
+          "lineupKeys": [
+            "faruzan.thoma.venti.wanderer",
+            "diona.ganyu.kamisatoayato.venti",
+            "charlotte.furina.kamisatoayaka.venti",
+            "clorinde.furina.lisa.venti",
+            "barbara.beidou.fischl.venti",
+            "bennett.durin.varka.venti"
+          ]
         },
         {
           "name": "魔导风伤普攻",
@@ -2545,7 +2607,10 @@ window.TEYVAT_ATLAS = {
               "甘雨站到旋火轮能碰到目标的位置，将箭蓄到第二段。",
               "目标仍带火时射击。火附着较紧张时留住冰莲和爆发，避免抢掉重击的融化。"
             ]
-          }
+          },
+          "lineupKeys": [
+            "bennett.dehya.ganyu.nahida"
+          ]
         },
         {
           "name": "冻结对群",
@@ -2602,7 +2667,11 @@ window.TEYVAT_ATLAS = {
               "温迪朝敌群开风眼聚怪并染冰，莫娜补水冻结与星异。",
               "甘雨在安全位置蓄力，敌人转移或摆脱冻结时重新布置冰水。"
             ]
-          }
+          },
+          "lineupKeys": [
+            "diona.ganyu.kamisatoayato.venti",
+            "aloy.ganyu.jean.mona"
+          ]
         }
       ],
       "art": "ganyu",
@@ -2687,7 +2756,10 @@ window.TEYVAT_ATLAS = {
               "沃雅妮莎施放战技，召出角笛后切走。",
               "薇斯纳开战技并触发星扩散，在角笛持续期间使用高阶翔风剑。"
             ]
-          }
+          },
+          "lineupKeys": [
+            "faruzan.odette.vesna.vodyanitsa"
+          ]
         },
         {
           "name": "水队治疗增幅",
@@ -2739,7 +2811,12 @@ window.TEYVAT_ATLAS = {
               "沃雅妮莎开战技，若充能允许则接爆发。",
               "切那维莱特用战技或爆发产生源水之滴，接重击持续输出。"
             ]
-          }
+          },
+          "lineupKeys": [
+            "albedo.mona.traveler-hydro.vodyanitsa",
+            "dahlia.rosaria.skirk.vodyanitsa",
+            "alyosha.odette.sandrone.vodyanitsa"
+          ]
         }
       ],
       "constellationSource": "https://keqingmains.com/q/vodyanitsa-quickguide/",
@@ -2834,7 +2911,10 @@ window.TEYVAT_ATLAS = {
               "冰主施放战技，站场普攻，在凝冰之刃就绪时使用强化重击。",
               "观察寒辉层数，能接近满层时释放爆发，再轮换队友刷新后台技能。"
             ]
-          }
+          },
+          "lineupKeys": [
+            "alyosha.diona.sucrose.traveler-cryo"
+          ]
         },
         {
           "name": "星扩散后台辅助",
@@ -2891,7 +2971,11 @@ window.TEYVAT_ATLAS = {
               "砂糖扩散冰并分享精通，再交薇斯纳站场打星扩散。",
               "冰晶到期或新一波敌人出现时重放战技，积攒寒辉后视时机补爆发。"
             ]
-          }
+          },
+          "lineupKeys": [
+            "lanyan.odette.traveler-cryo.yumemizukimizuki",
+            "faruzan.odette.traveler-cryo.vesna"
+          ]
         }
       ],
       "constellationSource": "https://wiki.biligame.com/ys/%E6%97%85%E8%A1%8C%E8%80%85/%E5%86%B0/%E6%94%BB%E7%95%A5",
@@ -3253,7 +3337,10 @@ window.TEYVAT_ATLAS = {
               "杜林按战技、普攻、元素爆发，进入黑度形态。",
               "洛恩开战技，反复用一段普攻接重击维持冰附着，让杜林的后台火伤融化。"
             ]
-          }
+          },
+          "lineupKeys": [
+            "durin.lohen.nicole.prune"
+          ]
         },
         {
           "name": "燃烧融化",
@@ -3773,7 +3860,15 @@ window.TEYVAT_ATLAS = {
               "纳西妲标记目标，菈乌玛用战技和爆发启动增幅。",
               "切奈芙尔开战技并打强化重击，等下一轮再让哥伦比娅补水。"
             ]
-          }
+          },
+          "lineupKeys": [
+            "columbina.lauma.linnea.nefer",
+            "chiori.columbina.illuga.navia",
+            "columbina.gorou.kachina.noelle",
+            "aratakiitto.columbina.illuga.linnea",
+            "columbina.ineffa.xilonen.yumemizukimizuki",
+            "columbina.fischl.flins.xilonen"
+          ]
         },
         {
           "name": "站场月绽放",
@@ -4012,7 +4107,13 @@ window.TEYVAT_ATLAS = {
               "杜林连续按两次战技进入白化形态，再施放元素爆发。",
               "切瓦雷莎打下落攻击。奥兹消失时用菲谢尔的战技或爆发续上。"
             ]
-          }
+          },
+          "lineupKeys": [
+            "chasca.durin.ineffa.mona",
+            "chiori.durin.lyney.nicole",
+            "bennett.durin.varka.venti",
+            "chevreuse.durin.fischl.razor"
+          ]
         },
         {
           "name": "黑焰融化",
@@ -4071,7 +4172,10 @@ window.TEYVAT_ATLAS = {
               "杜林先按战技，再按普通攻击转黑度形态，随后开爆发。",
               "切洛恩开战技，以普攻接重击保持冰附着。"
             ]
-          }
+          },
+          "lineupKeys": [
+            "durin.lohen.nicole.prune"
+          ]
         }
       ],
       "constellationSource": "https://keqingmains.com/q/durin-quickguide/",
@@ -5400,7 +5504,10 @@ window.TEYVAT_ATLAS = {
               "砂糖在场扩冰、分享精通。瑞希有能量时先开爆发，再开战技进入梦浮。",
               "操控移动维持攻击范围，持续触发星扩散，血线偏低时拾取点心。"
             ]
-          }
+          },
+          "lineupKeys": [
+            "lanyan.odette.traveler-cryo.yumemizukimizuki"
+          ]
         },
         {
           "name": "常规扩散驾驶",
@@ -5453,7 +5560,11 @@ window.TEYVAT_ATLAS = {
               "瑞希有能量时先开爆发，再开战技进入梦浮。",
               "移动贴近敌群持续扩散，血量偏低时拾取点心治疗。"
             ]
-          }
+          },
+          "lineupKeys": [
+            "aino.furina.ororon.yumemizukimizuki",
+            "columbina.ineffa.xilonen.yumemizukimizuki"
+          ]
         }
       ],
       "constellationSource": "https://keqingmains.com/q/mizuki-quickguide/#Constellations",
@@ -7313,7 +7424,11 @@ window.TEYVAT_ATLAS = {
               "莱欧斯利开启战技后连续普攻，贴着目标维持水冰覆盖。",
               "出现强化重击提示时接重击，一命可在第五拳命中后稳定触发。"
             ]
-          }
+          },
+          "lineupKeys": [
+            "furina.lynette.sigewinne.wriothesley",
+            "lynette.mika.wriothesley.xingqiu"
+          ]
         },
         {
           "name": "星超导站场",
@@ -8106,7 +8221,13 @@ window.TEYVAT_ATLAS = {
               "迪希雅在预定站位放战技，班尼特开大后切林尼进入领域。",
               "抗打断强化阶段内连续蓄力，敌人移位时可用第二段战技调整领域。"
             ]
-          }
+          },
+          "lineupKeys": [
+            "chiori.dehya.kachina.mualani",
+            "chevreuse.clorinde.dehya.kujousara",
+            "dehya.emilie.iansan.kinich",
+            "bennett.dehya.ganyu.nahida"
+          ]
         },
         {
           "name": "蒸发爆发输出",
@@ -8853,7 +8974,10 @@ window.TEYVAT_ATLAS = {
               "赛诺战技后开大，打普攻并穿插如雷额外提供的战技。",
               "眼形提示亮起时优先放战技触发裁定，队友技能结束就准备换人。"
             ]
-          }
+          },
+          "lineupKeys": [
+            "baizhu.cyno.nahida.yelan"
+          ]
         },
         {
           "name": "星超导双雷输出",
@@ -8909,7 +9033,12 @@ window.TEYVAT_ATLAS = {
               "瓦列里开盾增益，赛诺用战技进入强化窗口，有足够时间再接爆发长轴。",
               "普攻穿插战技并对准提示，队友场地或护盾将结束时切回铺场。"
             ]
-          }
+          },
+          "lineupKeys": [
+            "cyno.odette.valeriy.yaemiko",
+            "alyosha.cyno.qiqi.traveler-cryo",
+            "cyno.mitya.odette.yaemiko"
+          ]
         }
       ],
       "art": "cyno",
@@ -9643,7 +9772,14 @@ window.TEYVAT_ATLAS = {
               "瓦列里开盾与增益，切米提亚站场，让冰雷持续触发星超导。",
               "保持杀生樱覆盖目标。爆发可留给空档，不必为施放它中断米提亚的窗口。"
             ]
-          }
+          },
+          "lineupKeys": [
+            "cyno.odette.valeriy.yaemiko",
+            "escoffier.qiqi.sandrone.yaemiko",
+            "cyno.mitya.odette.yaemiko",
+            "mitya.odette.sandrone.yaemiko",
+            "mitya.traveler-cryo.valeriy.yaemiko"
+          ]
         },
         {
           "name": "杀生樱激化",
@@ -9699,7 +9835,11 @@ window.TEYVAT_ATLAS = {
               "提纳里开战技，连续打出加速蓄力箭，按能量情况穿插爆发。",
               "敌群移动后调整杀生樱的位置，八重的爆发留给短轴空档。"
             ]
-          }
+          },
+          "lineupKeys": [
+            "alhaitham.collei.kukishinobu.yaemiko",
+            "ineffa.nahida.tighnari.yaemiko"
+          ]
         }
       ],
       "art": "yaemiko",
@@ -10143,7 +10283,11 @@ window.TEYVAT_ATLAS = {
               "托马放战技并开爆发，先取得初始护盾。",
               "宵宫开战技连续普攻，让火浪逐步叠盾，下一轮开始前再检查爆发能量。"
             ]
-          }
+          },
+          "lineupKeys": [
+            "faruzan.thoma.venti.wanderer",
+            "hutao.shikanoinheizou.thoma.yelan"
+          ]
         },
         {
           "name": "烈绽放触发",
@@ -10195,7 +10339,11 @@ window.TEYVAT_ATLAS = {
               "托马开爆发再放战技，尤其适用于喜多院十文字。",
               "绫人开战技普攻，站在原核附近让火浪引爆，保持白术的治疗覆盖。"
             ]
-          }
+          },
+          "lineupKeys": [
+            "diona.tartaglia.thoma.traveler-dendro",
+            "bennett.kinich.thoma.yelan"
+          ]
         }
       ],
       "art": "thoma",
@@ -17455,5 +17603,2935 @@ window.TEYVAT_ATLAS = {
         "name": "炎天铸名"
       }
     ]
-  }
+  },
+  "lineups": [
+    {
+      "name": "冰主站场 · 四星星超导",
+      "members": [
+        "traveler-cryo",
+        "diona",
+        "alyosha",
+        "sucrose"
+      ],
+      "focus": "traveler-cryo",
+      "plan": "迪奥娜先给盾，阿罗夏布置后台雷，砂糖扩冰雷后让冰主留场打强化重击。",
+      "tip": "冰主可用剧情武器星锋剑。迪奥娜携西风或祭礼，把冰微粒留给冰主。",
+      "actions": [
+        "在辉域内打强化重击，接寒辉爆发",
+        "长按战技给盾并给冰主送球",
+        "后台挂雷，补治疗并帮助触发星超导",
+        "扩散已有附着，分享精通并用翠绿之影减抗"
+      ],
+      "source": "https://www.taptap.cn/moment/837390854883641693"
+    },
+    {
+      "name": "水奇偶 · 丰穰绽放",
+      "members": [
+        "manekin",
+        "nilou",
+        "nahida",
+        "yaoyao"
+      ],
+      "focus": "manekin",
+      "plan": "大世界先将奇偶切为水元素。妮露开启金杯的丰馈，纳西妲标记后由奇偶在场打水附魔普攻。",
+      "tip": "只带水草角色。奇偶可堆精通，瑶瑶的治疗需能承受草原核自伤。",
+      "actions": [
+        "分两段使用战技，让水附魔普攻持续产核",
+        "完成战技舞步，开启丰穰之核",
+        "给每波敌人重新挂标记并开爆发分享精通",
+        "用月桂补草，血线低时开爆发留场群疗"
+      ],
+      "source": "https://gamewith.net/genshin-impact/article/show/71084",
+      "adapted": true
+    },
+    {
+      "name": "草奇偶 · 双水超绽放",
+      "members": [
+        "manekin",
+        "xingqiu",
+        "kukishinobu",
+        "yelan"
+      ],
+      "focus": "manekin",
+      "plan": "在大世界切成草奇偶，以附魔普攻同时驱动行秋和夜兰。让久岐忍贴近草原核，用雷环引爆。",
+      "tip": "超绽放主要看久岐忍的等级与精通。两位水后台都要能按轮开爆发。",
+      "actions": [
+        "用草附魔普攻造核并触发双水协同攻击",
+        "开剑雨，给前台补水与抗打断",
+        "堆精通，用雷环触发种子并治疗",
+        "开爆发，用协同水箭和渐增增伤配合普攻"
+      ],
+      "source": "https://gamewith.net/genshin-impact/article/show/71084",
+      "adapted": true
+    },
+    {
+      "name": "赛诺站场 · 护盾星超导",
+      "members": [
+        "cyno",
+        "odette",
+        "yaemiko",
+        "valeriy"
+      ],
+      "focus": "cyno",
+      "plan": "先布置舞伴、杀生樱和护盾，再让赛诺开大。把后台准备放在前面，避免提前切断赛诺的爆发。",
+      "tip": "瓦列里的特殊重击负责给雷系站场手增益。换波或后台覆盖结束时，可提前重开一轮。",
+      "actions": [
+        "抓住末途真眼提示施放强化战技",
+        "连续施放战技，部署舞伴持续挂冰",
+        "提前放下三座杀生樱，后续轮次刷新",
+        "战技拿盾，攒势能后打特殊重击"
+      ],
+      "source": "https://aurumgg.com/genshin/builds/10000071/"
+    },
+    {
+      "name": "优菈物理 · 雷主供能",
+      "members": [
+        "eula",
+        "traveler-electro",
+        "rosaria",
+        "mika"
+      ],
+      "focus": "traveler-electro",
+      "plan": "雷主制造丰穰勾玉给优菈拾取。罗莎莉亚、米卡先开增益，再让优菈在超导期间叠光降之剑。",
+      "tip": "优菈爆发按轮可用比多堆一档暴伤更重要。米卡六命提升物理暴伤，低命仍有治疗与攻速。",
+      "actions": [
+        "拾取勾玉，开爆发后用普攻与长按战技叠层",
+        "用战技产勾玉，爆发随普攻补雷和回能",
+        "用战技打冰微粒，爆发补冰并分享暴击率",
+        "在优菈上场前用战技提速，爆发负责治疗"
+      ],
+      "source": "https://aurumgg.com/genshin/builds/10000005-electro/"
+    },
+    {
+      "name": "雷泽物理 · 辛焱盾辅",
+      "members": [
+        "xinyan",
+        "razor",
+        "fischl",
+        "kaeya"
+      ],
+      "focus": "xinyan",
+      "plan": "先用凯亚和菲谢尔打超导，再用辛焱开盾。雷泽贴着敌人普攻，兼顾冰锥和奥兹的攻击范围。",
+      "tip": "辛焱四命可用战技额外降低物抗。想保住护盾带来的物伤加成，可给辛焱堆防御。",
+      "actions": [
+        "让护盾覆盖雷泽的站场段",
+        "开爆发拉长普攻连段，避免过早切人",
+        "放奥兹持续挂雷，下一轮用爆发续召",
+        "用战技和环绕冰锥给近战目标挂冰"
+      ],
+      "source": "https://keqingmains.com/xinyan/"
+    },
+    {
+      "name": "赛索斯激化 · 四星双草",
+      "members": [
+        "sethos",
+        "traveler-dendro",
+        "collei",
+        "dori"
+      ],
+      "focus": "sethos",
+      "plan": "草主和柯莱轮流布置脱手技能，多莉给赛索斯回能。赛索斯按能量情况选择蓄力贯影箭或爆发普攻。",
+      "tip": "蓄力玩法会消耗元素能量，同一小段里要给蓄力和开大择一留能。草主优先保证爆发循环。",
+      "actions": [
+        "有能量时速射二段蓄力，或开大打瞑弦矢",
+        "放莲光幻变维持草底",
+        "用飞叶轮和爆发接续草附着",
+        "让灯灵连到赛索斯，为他治疗并回能"
+      ],
+      "source": "https://aurumgg.com/genshin/builds/10000097/"
+    },
+    {
+      "name": "水主站场 · 水伤速切",
+      "members": [
+        "vodyanitsa",
+        "traveler-hydro",
+        "mona",
+        "albedo"
+      ],
+      "focus": "vodyanitsa",
+      "plan": "沃雅妮莎和莫娜先铺增益，阿贝多放花，水主短按或长按战技集中输出。适合想用水主打直伤的玩家。",
+      "tip": "水主需结合已解锁的剧情强化与武器。莫娜星异窗口短，把水主的主要伤害放在开大后。",
+      "actions": [
+        "对稳定目标长按水滴，容易脱靶时改短按",
+        "以战技提供水系增益与生存",
+        "在水主输出前开爆发施加星异",
+        "把阳华放在攻击范围内，后台补岩伤"
+      ],
+      "source": "https://keqingmains.com/q/vodyanitsa-quickguide/"
+    },
+    {
+      "name": "诺艾尔站场 · 四星纯岩",
+      "members": [
+        "gorou",
+        "noelle",
+        "yunjin",
+        "illuga"
+      ],
+      "focus": "gorou",
+      "plan": "三名岩辅先铺增益，诺艾尔开大后连续普攻。对群时利用大剑横扫，同时为全队回血。",
+      "tip": "四岩产球多，仍要实测诺艾尔能否续大。云堇强化普攻，优先用普攻连段吃满加成。",
+      "actions": [
+        "用战技或爆发维持多岩防御增益",
+        "开盾开大，以普攻横扫并回血",
+        "爆发给诺艾尔追加普攻伤害",
+        "用爆发辅助岩输出，西风触发后及时切人接球"
+      ],
+      "source": "https://keqingmains.com/q/gorou-quickguide/"
+    },
+    {
+      "name": "瓦雷莎超载 · 火主后台",
+      "members": [
+        "varesa",
+        "chevreuse",
+        "traveler-pyro",
+        "iansan"
+      ],
+      "focus": "varesa",
+      "plan": "火主提供脱手火，夏沃蕾触发火雷队增益，伊安珊接战技。瓦雷莎靠突进和下落攻击持续输出。",
+      "tip": "四个席位保持火、雷两种元素。先触发超载，再让夏沃蕾长按战技发射超量装药弹头。",
+      "actions": [
+        "冲刺接强化下落，在激情状态打爆发",
+        "长按战技刷新攻击增益并回血",
+        "用战技布置随场上角色生效的火附着",
+        "开爆发后让瓦雷莎持续移动，维持攻击增益"
+      ],
+      "source": "https://keqingmains.com/q/varesa-quickguide/"
+    },
+    {
+      "name": "丝柯克站场 · 四星水冰队",
+      "members": [
+        "skirk",
+        "aino",
+        "chongyun",
+        "layla"
+      ],
+      "focus": "skirk",
+      "plan": "重云先放战技，爱诺接爆发，再由莱依拉开盾。丝柯克点按战技进入站场模式打强化普攻。",
+      "tip": "保持全队水冰元素。缺少高配辅助时，先保证爱诺每轮开大和莱依拉的盾量。",
+      "actions": [
+        "点按战技开强化状态，集中普攻",
+        "开水炮提供后台水附着",
+        "用战技与爆发补冰伤和微粒",
+        "盾护住普攻窗口，爆发继续挂冰"
+      ],
+      "source": "https://keqingmains.com/q/skirk-quickguide/"
+    },
+    {
+      "name": "玛拉妮蒸发 · 双岩构造物",
+      "members": [
+        "kachina",
+        "mualani",
+        "dehya",
+        "chiori"
+      ],
+      "focus": "kachina",
+      "plan": "卡齐娜放出转转，千织借构造物召出额外人偶，迪希雅挂火。玛拉妮攒够层数再咬带火目标。",
+      "tip": "千织零命也能利用队友的岩造物。卡齐娜带烬城勇者绘卷时，把结晶元素对准队伍要提升的伤害。",
+      "actions": [
+        "布置转转，触发结晶并留下岩造物",
+        "冲浪积层，确认火附着后打鲨鲨撕咬",
+        "放净焰剑狱，持续补火并提供抗打断",
+        "在转转附近施放战技，放出后台人偶"
+      ],
+      "source": "https://keqingmains.com/q/kachina-quickguide/"
+    },
+    {
+      "name": "洛恩挂冰 · 杜林正向融化",
+      "members": [
+        "prune",
+        "lohen",
+        "durin",
+        "nicole"
+      ],
+      "focus": "prune",
+      "plan": "洛恩留场维持冰底，让杜林的黑焰在后台打融化。布伦妮和尼可先完成增益，减少对洛恩站场的切割。",
+      "tip": "杜林走融化输出时选黑化形态。布伦妮的减抗和增伤应覆盖后台火伤窗口。",
+      "actions": [
+        "在可扩散的附着上施放风技能并提供团队增益",
+        "持续打冰附着，为杜林保留融化机会",
+        "进入黑化后开爆发，让黑焰打火伤融化",
+        "先开护盾并提供魔导队攻击增益"
+      ],
+      "source": "https://keqingmains.com/q/prune-quickguide/"
+    },
+    {
+      "name": "伊法驾驶 · 双风感电",
+      "members": [
+        "ifa",
+        "ororon",
+        "furina",
+        "sayu"
+      ],
+      "focus": "ifa",
+      "plan": "欧洛伦和芙宁娜留下水雷，伊法升空连续射击触发扩散。早柚群疗抵消沙龙耗血，也能协助供能。",
+      "tip": "伊法以精通和等级提高扩散收益。早柚需能按轮治疗，芙宁娜才能持续叠气氛值。",
+      "actions": [
+        "升空射击，保持水雷双扩散",
+        "后台补雷，爆发引导敌人并维持感电",
+        "荒性战技配爆发，维持水附着和增伤",
+        "短滚产球，开爆发给全队回血"
+      ],
+      "source": "https://keqingmains.com/q/ifa-quickguide/"
+    },
+    {
+      "name": "绫华冻结 · 平藏速切",
+      "members": [
+        "shikanoinheizou",
+        "kamisatoayaka",
+        "shenhe",
+        "sangonomiyakokomi"
+      ],
+      "focus": "shikanoinheizou",
+      "plan": "心海放水母，申鹤给冰翎，平藏扩冰后快速交出战技，再把冻结与冰翎窗口留给绫华爆发。",
+      "tip": "平藏在这队的职责是风套减抗和短时战技输出。绫华的爆发要朝冻结或不易位移的目标释放。",
+      "actions": [
+        "快速扩冰减抗，打完战技让出场地",
+        "冲刺附冰后开爆发，把切割留在目标身上",
+        "在绫华爆发前提供冰翎和冰抗削减",
+        "放水母冻结敌人并治疗，留意水母覆盖范围"
+      ],
+      "source": "https://keqingmains.com/q/heizou-quickguide/"
+    },
+    {
+      "name": "魈下落 · 风主充能",
+      "members": [
+        "xiao",
+        "traveler-anemo",
+        "bennett",
+        "zhongli"
+      ],
+      "focus": "traveler-anemo",
+      "plan": "钟离先开盾，班尼特开领域，风主用战技产球后立刻切魈接球开大。魈在领域内连续下落。",
+      "tip": "风主可带西风剑，有六命时爆发命中还可降风抗。对小怪留意龙卷的推离方向。",
+      "actions": [
+        "接风微粒开大，在班尼特领域里下落",
+        "用战技给魈送球，朝墙或重敌放龙卷",
+        "开大提供治疗与攻击，避免领域偏离目标",
+        "长按战技开盾，用贴身减抗保护下落输出"
+      ],
+      "source": "https://aurumgg.com/genshin/builds/10000005-anemo/"
+    },
+    {
+      "name": "奈芙尔月绽放 · 莉奈娅保生存",
+      "members": [
+        "linnea",
+        "nefer",
+        "lauma",
+        "columbina"
+      ],
+      "focus": "linnea",
+      "plan": "哥伦比娅与菈乌玛准备水草反应，奈芙尔消费草露打强化重击。莉奈娅占生存位，主要任务是群疗与后台补伤。",
+      "tip": "草露消耗时机跟奈芙尔的强化重击对齐。莉奈娅需要按轮群疗时，为她留足充能。",
+      "actions": [
+        "点按战技安置伙伴，需要治疗时开爆发",
+        "积攒草露，战技后接强化重击",
+        "维持草附着，开爆发增幅月绽放",
+        "后台施水并开领域，让月反应持续"
+      ],
+      "source": "https://keqingmains.com/q/linnea-quickguide/"
+    },
+    {
+      "name": "流浪者对群 · 三风聚怪",
+      "members": [
+        "venti",
+        "wanderer",
+        "faruzan",
+        "thoma"
+      ],
+      "focus": "venti",
+      "plan": "托马开盾，珐露珊给风伤增益，温迪聚起轻敌。流浪者升空后用普攻同时驱动托马和攻击风眼中的目标。",
+      "tip": "托马护盾需要普攻续层。三风能缓解珐露珊的充能压力，六命前仍要预留蓄力产球时间。",
+      "actions": [
+        "风眼放在能卷住敌人的位置",
+        "升空后以普攻追打被聚起的轻敌",
+        "开爆发给两名风输出增伤减抗",
+        "开盾和爆发，让流浪者用普攻叠盾"
+      ],
+      "source": "https://keqingmains.com/q/venti-quickguide/"
+    },
+    {
+      "name": "法尔伽双雷 · 双风扩雷",
+      "members": [
+        "varka",
+        "jahoda",
+        "fischl",
+        "lisa"
+      ],
+      "focus": "varka",
+      "plan": "奥兹与丽莎的灯持续挂雷，雅珂达短战技产球并治疗。法尔伽在双风双雷编成内同时打风、雷伤害。",
+      "tip": "丽莎单轮爆发吃充能。使用讨龙时让丽莎直接切到法尔伽，并尽量把目标留在蔷薇雷光内。",
+      "actions": [
+        "在雷附着与队友增益期间强化普攻",
+        "战技能提前结束，爆发补治疗",
+        "留奥兹在场，保证法尔伽站场时有雷",
+        "爆发持续挂雷，并借固有天赋降低防御"
+      ],
+      "source": "https://keqingmains.com/q/varka-quickguide/"
+    },
+    {
+      "name": "娜维娅与雷电将军 · 双核速切",
+      "members": [
+        "raidenshogun",
+        "navia",
+        "kujousara",
+        "xilonen"
+      ],
+      "focus": "raidenshogun",
+      "plan": "雷电将军先开战技供雷，希诺宁和裟罗铺增益。娜维娅拾结晶打铳枪，再把空档交给雷电将军开大。",
+      "tip": "娜维娅可以分两次短上场。裟罗的攻击增益持续较短，优先对准本轮准备爆发的角色。",
+      "actions": [
+        "战技协同挂雷，轮到自己开大回能",
+        "拾取结晶攒弹片，用短战技窗口爆发",
+        "用天狗咒雷给下一位输出加攻",
+        "战技后普攻打满夜魂，激活对应减抗"
+      ],
+      "source": "https://keqingmains.com/q/raiden-quickguide/"
+    },
+    {
+      "name": "桑多涅射线 · 三冰星超导",
+      "members": [
+        "sandrone",
+        "yaemiko",
+        "qiqi",
+        "escoffier"
+      ],
+      "focus": "sandrone",
+      "plan": "八重布置杀生樱，七七与爱可菲提供冰附着、治疗和后台伤害，桑多涅留场打重击射线。",
+      "tip": "这队含雷，爱可菲的水冰减抗按实际水冰人数结算。七七用战技承担治疗，可把充能资源让给输出。",
+      "actions": [
+        "借后台持续冰雷，留场打强化重击",
+        "提前布置三座杀生樱作为雷源",
+        "开战技贴近敌人，治疗站场角色",
+        "安置料理机关，用爆发应对群体掉血"
+      ],
+      "source": "https://keqingmains.com/q/sandrone-quickguide/"
+    },
+    {
+      "name": "那维莱特正蒸发 · 燃烧供火",
+      "members": [
+        "emilie",
+        "neuvillette",
+        "xiangling",
+        "citlali"
+      ],
+      "focus": "emilie",
+      "plan": "艾梅莉埃和香菱维持燃烧，茜特菈莉提供护盾与水抗削减。那维莱特在持续火附着上打重击水柱。",
+      "tip": "香菱是单火，优先保证充能。开水柱前看目标的元素附着，火底消失时先让后台补火。",
+      "actions": [
+        "放柔灯之匣，在持续燃烧时提升后台输出",
+        "吸收源水之滴，把水柱扫过带火目标",
+        "开旋火轮并靠近重击目标持续挂火",
+        "先开盾，利用冻结或融化触发辅助效果"
+      ],
+      "source": "https://keqingmains.com/q/emilie-quickguide/"
+    },
+    {
+      "name": "嘉明下落蒸发 · 盾辅烟绯",
+      "members": [
+        "xianyun",
+        "gaming",
+        "yelan",
+        "yanfei"
+      ],
+      "focus": "xianyun",
+      "plan": "夜兰开爆发，烟绯开盾，闲云提升下落攻击。嘉明每次两段下落之间穿插普攻，让水箭重新挂水。",
+      "tip": "烟绯需要四命才能用爆发造盾，优先生命和充能。嘉明要保留足够血量让猊兽协助刷新战技。",
+      "actions": [
+        "治疗并开爆发，提高嘉明下落伤害",
+        "接回猊兽刷新战技，下落之间插普攻",
+        "开爆发，用普攻触发的水箭维持水底",
+        "四命开爆发造盾，带讨龙时对位切人"
+      ],
+      "source": "https://keqingmains.com/q/xianyun-quickguide/"
+    },
+    {
+      "name": "甘雨纯冰 · 埃洛伊供球",
+      "members": [
+        "ganyu",
+        "shenhe",
+        "kaedeharakazuha",
+        "aloy"
+      ],
+      "focus": "aloy",
+      "plan": "申鹤先给冰翎，万叶扩冰，埃洛伊速切施放技能产球。甘雨利用减抗和冰伤增益打霜华矢。",
+      "tip": "适合冰元素能正常造成伤害、难以冻结的敌人。这队缺少常驻治疗，瞄准时留意攻击预兆。",
+      "actions": [
+        "开爆发后打二段蓄力，维持冰附着",
+        "在冰输出上场前发放冰翎并开领域",
+        "扩散冰元素，聚怪并降低冰抗",
+        "用战技产球，爆发打完立即让位"
+      ],
+      "source": "https://keqingmains.com/q/aloy-quickguide/"
+    },
+    {
+      "name": "菲林斯月感电 · 坎蒂丝挂水",
+      "members": [
+        "candace",
+        "flins",
+        "ineffa",
+        "sucrose"
+      ],
+      "focus": "candace",
+      "plan": "伊涅芙布盾挂雷，坎蒂丝以战技、爆发和切人水波维持水附着。砂糖扩雷，再让菲林斯打短爆发。",
+      "tip": "坎蒂丝主要提供水和套装增益。她的普攻增伤不计入月感电，本人爆发充能要优先满足。",
+      "actions": [
+        "按轮开爆发，利用换人水波补水",
+        "在强化状态用短爆发集中输出",
+        "布盾和辅助机，后台参与月感电",
+        "扩雷减抗并分享精通，之后交回站场"
+      ],
+      "source": "https://keqingmains.com/q/candace-quickguide/"
+    },
+    {
+      "name": "兹白月结晶 · 双水护盾",
+      "members": [
+        "illuga",
+        "zibai",
+        "aino",
+        "dahlia"
+      ],
+      "focus": "illuga",
+      "plan": "爱诺开水炮，塔利雅上盾，叶洛亚开爆发增幅。兹白持续普攻积攒资源，在窗口内打强化战技。",
+      "tip": "塔利雅侧重护盾与攻速，爱诺承担主要持续挂水。确保两人的充能可以跟上兹白的轮次。",
+      "actions": [
+        "在兹白开打前开爆发，增幅岩伤与月结晶",
+        "用普攻蓄积资源，再施放强化战技",
+        "让水炮持续命中主目标",
+        "给前台套盾，并以攻速辅助普攻"
+      ],
+      "source": "https://keqingmains.com/q/illuga-quickguide/"
+    },
+    {
+      "name": "瑞希站场 · 双风双冰星扩散",
+      "members": [
+        "yumemizukimizuki",
+        "odette",
+        "traveler-cryo",
+        "lanyan"
+      ],
+      "focus": "yumemizukimizuki",
+      "plan": "奥黛塔和冰主先挂冰，蓝砚开盾。瑞希随后进入梦浮状态贴着目标移动，把持续冰附着转成星扩散。",
+      "tip": "瑞希主要靠精通提高扩散。蓝砚的盾留给梦浮窗口，冰主负责后台时缩短自己的站场段。",
+      "actions": [
+        "保持梦浮并贴近敌人，持续触发扩散",
+        "部署舞伴，维持后台冰和星烁增幅",
+        "战技布置辉域后退场，持续提供冰附着",
+        "给瑞希护盾，必要时扩冰刷新风套"
+      ],
+      "source": "https://keqingmains.com/q/mizuki-quickguide/"
+    },
+    {
+      "name": "莱欧斯利冻结 · 枫丹双水",
+      "members": [
+        "sigewinne",
+        "wriothesley",
+        "furina",
+        "lynette"
+      ],
+      "focus": "sigewinne",
+      "plan": "芙宁娜开沙龙和爆发，希格雯群疗叠气氛值。琳妮特扩冰后换莱欧斯利打普攻和强化重击。",
+      "tip": "面对不能冻结的敌人，仍可保留双水增伤和治疗。给芙宁娜留足能量以覆盖每次站场。",
+      "actions": [
+        "用弹跳水疗包群疗，帮助沙龙持续输出",
+        "战技后打普攻，按强化状态接重击",
+        "维持荒性沙龙，用全队血量变化叠增伤",
+        "以风套扩冰，爆发嘲讽协助定住敌群"
+      ],
+      "source": "https://keqingmains.com/q/sigewinne-quickguide/"
+    },
+    {
+      "name": "一斗纯岩 · 岩主供球",
+      "members": [
+        "aratakiitto",
+        "traveler-geo",
+        "gorou",
+        "zhongli"
+      ],
+      "focus": "aratakiitto",
+      "plan": "钟离与岩主先布置岩造物，五郎铺防御增益，一斗吃到增益后开爆发，交替普攻攒层和重击耗层。",
+      "tip": "四岩队能量较集中。岩主的荒星放在目标侧面，避免把怪顶高影响一斗近战。",
+      "actions": [
+        "攒乱神之怪力，开大连续打荒泷逆袈裟",
+        "用战技产岩球，命座解锁后在圈内加暴击",
+        "开领域为岩输出提供防御与岩伤加成",
+        "长按战技保盾，岩脊和造物共鸣"
+      ],
+      "source": "https://keqingmains.com/q/itto-quickguide/"
+    },
+    {
+      "name": "提纳里与赛索斯 · 双核激化",
+      "members": [
+        "sethos",
+        "fischl",
+        "tighnari",
+        "baizhu"
+      ],
+      "focus": "sethos",
+      "plan": "菲谢尔和白术维持原激化。提纳里把三发快蓄打完后让位，赛索斯用他留下的空档输出。",
+      "tip": "两名弓手都可短时站场。给赛索斯留够能量，提纳里则优先精通和双暴。",
+      "actions": [
+        "利用提纳里退场后的窗口射二段蓄力箭",
+        "续奥兹，补雷伤并帮赛索斯回能",
+        "施放战技后连打三发快蓄，穿插爆发",
+        "提供治疗和抗打断，让两名弓手安全瞄准"
+      ],
+      "source": "https://keqingmains.com/q/sethos-quickguide/"
+    },
+    {
+      "name": "达达利亚感电 · 雷主北斗",
+      "members": [
+        "tartaglia",
+        "traveler-electro",
+        "beidou",
+        "bennett"
+      ],
+      "focus": "traveler-electro",
+      "plan": "先布置北斗的爆发，雷主用勾玉帮她回能。达达利亚开近战，以连击不断触发北斗的弹射闪雷。",
+      "tip": "北斗对两名以上敌人收益明显。达达利亚及时退出近战，让战技冷却能对上下轮爆发。",
+      "actions": [
+        "在北斗爆发持续期间近战普攻接重击",
+        "把勾玉留给北斗，爆发补雷",
+        "在班尼特领域里开爆发，靠弹射对群",
+        "先开大加攻，治疗达达利亚的近战窗口"
+      ],
+      "source": "https://aurumgg.com/genshin/builds/10000005-electro/"
+    },
+    {
+      "name": "基尼奇燃烧 · 玛薇卡后台",
+      "members": [
+        "mavuika",
+        "kinich",
+        "iansan",
+        "emilie"
+      ],
+      "focus": "mavuika",
+      "plan": "玛薇卡点按战技挂火，艾梅莉埃放灯，伊安珊开秤。基尼奇绕敌移动，一边积夜魂一边维持伊安珊的增攻。",
+      "tip": "尽量让敌人持续燃烧，以加快基尼奇积点和艾梅莉埃升灯。玛薇卡爆发可放在两段站场之间。",
+      "actions": [
+        "以火环挂火，在空档用爆发补一击",
+        "绕敌索敌，进入死角后打贯鳞炮",
+        "提供攻击增益，靠基尼奇位移维持效果",
+        "让柔灯之匣覆盖燃烧中的目标"
+      ],
+      "source": "https://keqingmains.com/q/mavuika-quickguide/"
+    },
+    {
+      "name": "胡桃蒸发 · 安柏风套队",
+      "members": [
+        "hutao",
+        "amber",
+        "xingqiu",
+        "kaedeharakazuha"
+      ],
+      "focus": "amber",
+      "plan": "安柏先施火，万叶扩火，行秋铺水，胡桃最后进场普攻接重击蒸发。安柏在这里是短时挂火位。",
+      "tip": "需要护盾时这队容错较低。安柏可带终末嗟叹之诗触发团队增益，万叶需实际扩到火。",
+      "actions": [
+        "在战技窗口稳定打普攻接重击",
+        "用密集火雨建立火附着，给万叶扩火",
+        "维持剑雨和抗打断，及时补水",
+        "在行秋覆盖火底前先完成扩火减抗"
+      ],
+      "source": "https://keqingmains.com/q/amber-quickguide/"
+    },
+    {
+      "name": "芭芭拉前台 · 绮良良丰穰绽放",
+      "members": [
+        "barbara",
+        "nilou",
+        "kirara",
+        "traveler-dendro"
+      ],
+      "focus": "kirara",
+      "plan": "妮露开启金杯，草主开灯，绮良良给盾，芭芭拉贴身普攻和水环产核。盾和群疗一起处理草核自伤。",
+      "tip": "全队保持水草。芭芭拉能承受自伤后再堆精通，草主优先确保莲光幻变每轮可用。",
+      "actions": [
+        "近身普攻挂水，开战技时普攻兼顾群疗",
+        "先完成战技舞步制造丰穰之核",
+        "开盾挡草核自伤，短时补草后让位",
+        "开爆发维持范围草附着，及时给莲灯染水"
+      ],
+      "source": "https://aurumgg.com/genshin/builds/10000061/"
+    },
+    {
+      "name": "迪卢克蒸发下落 · 闲云登龙",
+      "members": [
+        "diluc",
+        "furina",
+        "bennett",
+        "xianyun"
+      ],
+      "focus": "diluc",
+      "plan": "芙宁娜与闲云先开爆发，班尼特布领域，迪卢克带着火附魔高跳下落。适合想围绕高倍率下落攻击养迪卢克的玩家。",
+      "tip": "班尼特六命可供火附魔，低命时靠迪卢克自己的爆发。闲云需要每轮开大才能连续高跳。",
+      "actions": [
+        "保持火附魔，在治疗领域内连续打下落蒸发",
+        "沙龙挂水，开爆发叠气氛值",
+        "布置加攻领域，六命可直接给迪卢克附火",
+        "爆发给高跳和下落加成，同时为沙龙群疗"
+      ],
+      "source": "https://aurumgg.com/genshin/builds/10000016/"
+    },
+    {
+      "name": "冰系速切 · 凯亚罗莎莉亚双爆发",
+      "members": [
+        "rosaria",
+        "kaeya",
+        "jean",
+        "aloy"
+      ],
+      "focus": "aloy",
+      "plan": "埃洛伊先产冰微粒，琴扩冰，凯亚的环绕冰锥与罗莎莉亚的冰枪同时输出。技能转好就换人补一轮。",
+      "tip": "队伍没有水位，靠纯冰直伤。琴带翠绿之影，优先保证减抗与治疗，冰系队友可以相互接球。",
+      "actions": [
+        "保留爆发冰枪并分享暴击率",
+        "靠近敌人使环绕冰锥持续命中",
+        "扩冰降低冰抗，开大群疗",
+        "战技给冰队供球，短爆发补伤后退场"
+      ],
+      "source": "https://keqingmains.com/q/aloy-quickguide/"
+    },
+    {
+      "name": "薇斯纳星扩散 · 双风增幅",
+      "members": [
+        "faruzan",
+        "vesna",
+        "odette",
+        "vodyanitsa"
+      ],
+      "focus": "faruzan",
+      "plan": "奥黛塔留下舞伴，沃雅妮莎短时施放战技，珐露珊开大后让薇斯纳在持续冰附着上打翔风剑。",
+      "tip": "珐露珊六命前更吃充能，可用西风弓并预留蓄力产球。她的风伤加成主要服务薇斯纳的风伤部分。",
+      "actions": [
+        "给薇斯纳减风抗并提供风伤加成",
+        "在敌人带冰时留场普攻积剑气",
+        "两段战技布置舞伴，持续供冰",
+        "短战技提供团队增益与生存"
+      ],
+      "source": "https://aurumgg.com/genshin/builds/10000076/"
+    },
+    {
+      "name": "菲米尼冰伤 · 闲云下落",
+      "members": [
+        "freminet",
+        "xianyun",
+        "chongyun",
+        "escoffier"
+      ],
+      "focus": "freminet",
+      "plan": "重云铺冰附魔领域，爱可菲放料理机关，闲云开大。菲米尼在领域内高跳下落，用冰附魔打直伤。",
+      "tip": "用冰伤杯和双暴配装。重云的附魔可能先到期，圈外或附魔结束时切回补技能。",
+      "actions": [
+        "利用大剑下落倍率，在冰附魔内起跳",
+        "爆发给下落增益，先扩冰降低冰抗",
+        "保持领域覆盖落点并提供冰附魔",
+        "机关持续补伤，爆发给全队治疗"
+      ],
+      "source": "https://keqingmains.com/q/freminet-quickguide/"
+    },
+    {
+      "name": "克洛琳德超载 · 迪希雅抗打断",
+      "members": [
+        "dehya",
+        "clorinde",
+        "kujousara",
+        "chevreuse"
+      ],
+      "focus": "dehya",
+      "plan": "迪希雅布火场，夏沃蕾触发超载增益，裟罗给攻击，克洛琳德接手场上连击。",
+      "tip": "保持全队火雷。迪希雅通常只需开战技，省出的站场时间留给克洛琳德。",
+      "actions": [
+        "布置净焰剑狱，提供火附着和抗打断",
+        "在增益窗口用夜巡普攻与穿刺循环",
+        "在主输出入场前给攻击，六命进一步增雷暴伤",
+        "先打超载再发射超量装药弹头"
+      ],
+      "source": "https://keqingmains.com/q/dehya-quickguide/"
+    },
+    {
+      "name": "优菈物理 · 夏洛蒂群疗",
+      "members": [
+        "charlotte",
+        "eula",
+        "raidenshogun",
+        "shenhe"
+      ],
+      "focus": "charlotte",
+      "plan": "雷电将军先挂雷，申鹤与夏洛蒂放技能，优菈随后开爆发积层。光降之剑落下后换雷电将军回能。",
+      "tip": "申鹤爆发同时降低冰抗与物抗。夏洛蒂优先保证爆发可用，若带讨龙要直接切优菈。",
+      "actions": [
+        "爆发群疗，把冰微粒或讨龙增益交给优菈",
+        "把光降之剑的结算留在减抗窗口内",
+        "开战技触发超导，优菈退场后用爆发回能",
+        "用爆发领域减物抗并补冰"
+      ],
+      "source": "https://keqingmains.com/q/charlotte-quickguide/"
+    },
+    {
+      "name": "可莉纯火 · 辛焱护盾",
+      "members": [
+        "xinyan",
+        "klee",
+        "xiangling",
+        "bennett"
+      ],
+      "focus": "xinyan",
+      "plan": "辛焱先开盾让可莉安全倾泻普攻、重击与炸弹，香菱在班尼特领域内开启旋火轮。",
+      "tip": "敌人持续带火时适合纯火直伤。辛焱堆防御提高盾量，班尼特产生的火微粒优先给香菱。",
+      "actions": [
+        "用战技或命座解锁后的爆发刷新护盾",
+        "靠近敌人打重击与战技，躲开击退后的空打",
+        "在班尼特圈内开旋火轮，并让轮子持续碰到目标",
+        "开大加攻，短战技为香菱供球"
+      ],
+      "source": "https://keqingmains.com/xinyan/"
+    },
+    {
+      "name": "恰斯卡多色弹 · 水火雷",
+      "members": [
+        "chasca",
+        "durin",
+        "ineffa",
+        "mona"
+      ],
+      "focus": "mona",
+      "plan": "伊涅芙布盾，杜林留下后台火，莫娜挂水并施加星异。恰斯卡升空蓄满多色弹，对同一目标打蒸发、超载等反应。",
+      "tip": "三名队友各带一种可转化元素。莫娜爆发最后开，让短暂的星异覆盖第一轮重击。",
+      "actions": [
+        "蓄满元素弹再释放，集中攻击带附着的目标",
+        "提供后台火，选择与队伍元素反应配合的形态",
+        "给空中恰斯卡套盾并提供后台雷",
+        "挂水后开爆发，把星异留给第一轮射击"
+      ],
+      "source": "https://keqingmains.com/q/mona-quickguide/"
+    },
+    {
+      "name": "刻晴超载 · 夜魂后台",
+      "members": [
+        "keqing",
+        "chevreuse",
+        "mavuika",
+        "ororon"
+      ],
+      "focus": "keqing",
+      "plan": "欧洛伦与玛薇卡相互提供夜魂协作，夏沃蕾启动减抗。刻晴短爆发接雷附魔普重击，轮间能快速切出。",
+      "tip": "火雷队打轻敌容易击退，适合重敌或靠墙战斗。玛薇卡作为后台位可点按战技后立即退场。",
+      "actions": [
+        "短爆发接附魔斩击，追击被击退的目标",
+        "触发超载后长按战技给团队加攻",
+        "火环持续触发超载，空档打爆发首击",
+        "以后台雷伤参与超载，补充夜魂协作"
+      ],
+      "source": "https://keqingmains.com/q/keqing-quickguide/"
+    },
+    {
+      "name": "艾尔海森纯激化 · 双草双雷",
+      "members": [
+        "collei",
+        "yaemiko",
+        "alhaitham",
+        "kukishinobu"
+      ],
+      "focus": "collei",
+      "plan": "八重铺好杀生樱，久岐忍开环，柯莱补草与产球。艾尔海森站场维持琢光镜，让投射攻击持续打蔓激化。",
+      "tip": "没有水位时不产草原核。久岐忍可侧重治疗，艾尔海森和八重以精通、双暴兼顾直伤与激化。",
+      "actions": [
+        "短战技和爆发补伤，给艾尔海森留草微粒",
+        "提前布置杀生樱，避免打断三镜窗口",
+        "分开用战技和重击补镜，保持投射攻击",
+        "靠雷环维持激化并保护近战站场"
+      ],
+      "source": "https://keqingmains.com/q/collei-quickguide/"
+    },
+    {
+      "name": "凝光十二秒速切 · 三岩箭羽增攻",
+      "members": [
+        "ningguang",
+        "kujousara",
+        "albedo",
+        "zhongli"
+      ],
+      "focus": "ningguang",
+      "plan": "钟离与阿贝多放好岩造物，裟罗给攻击后切凝光穿屏开大。下一轮优先回凝光，后台造物到期再补。",
+      "tip": "凝光二命可利用屏碎重置战技。留出屏障生成空间，避免与已有岩造物挤在一起。",
+      "actions": [
+        "穿过璇玑屏吃岩伤加成，再用爆发和重击",
+        "在凝光爆发前触发天狗咒雷加攻",
+        "把阳华放在不易被首领破坏的位置",
+        "保盾减抗，岩脊配合其他造物共鸣"
+      ],
+      "source": "https://keqingmains.com/q/ningguang-quickguide/"
+    },
+    {
+      "name": "卡维站场 · 普通绽放",
+      "members": [
+        "kaveh",
+        "xingqiu",
+        "sangonomiyakokomi",
+        "nahida"
+      ],
+      "focus": "kaveh",
+      "plan": "纳西妲维持草底，行秋和心海频繁产核。卡维开爆发后站场普攻，用战技提前引爆附近草原核。",
+      "tip": "这是普通绽放。心海可以在治疗够用后换精通，行秋仍需优先满足爆发循环。",
+      "actions": [
+        "开大后持续普攻挂草，用战技引爆草核",
+        "开剑雨持续挂水，给近战前台减伤",
+        "用水母产核并承担团队治疗",
+        "给整波敌人上标记，维持足够草附着"
+      ],
+      "source": "https://keqingmains.com/q/kaveh-quickguide/"
+    },
+    {
+      "name": "诺艾尔月结晶 · 岩主爱诺",
+      "members": [
+        "linnea",
+        "noelle",
+        "aino",
+        "traveler-geo"
+      ],
+      "focus": "linnea",
+      "plan": "莉奈娅开启月结晶并放伙伴，爱诺开水炮，岩主给球。诺艾尔在场开大普攻并治疗全队。",
+      "tip": "爱诺是唯一水位，要保证爆发覆盖。岩主一命可在爆发岩嶂内提供暴击率。",
+      "actions": [
+        "放伙伴打后台伤害，需要时补群疗",
+        "站场打岩附魔普攻，开盾治疗",
+        "用水炮维持水元素并触发月结晶",
+        "战技产球，爆发围出诺艾尔的输出范围"
+      ],
+      "source": "https://keqingmains.com/q/linnea-quickguide/"
+    },
+    {
+      "name": "阿蕾奇诺融化 · 尼可护航",
+      "members": [
+        "arlecchino",
+        "citlali",
+        "nicole",
+        "sucrose"
+      ],
+      "focus": "arlecchino",
+      "plan": "阿蕾奇诺先给血偿勒令，辅助准备期间等待印记成熟。茜特菈莉挂冰，砂糖扩散，阿蕾奇诺收印后打火伤融化。",
+      "tip": "阿蕾奇诺战斗内靠自己的爆发回血。冰附着有限，把附魔普攻和辅助增益的开头几秒对齐。",
+      "actions": [
+        "战技先手，重击收印后用普攻输出",
+        "维持冰附着并提供减火抗与护盾",
+        "给站场手加攻，护盾覆盖普攻窗口",
+        "扩火降低火抗并分享精通"
+      ],
+      "source": "https://keqingmains.com/q/arlecchino-quickguide/"
+    },
+    {
+      "name": "绫人甘雨双范围 · 温迪冻结",
+      "members": [
+        "kamisatoayato",
+        "ganyu",
+        "diona",
+        "venti"
+      ],
+      "focus": "kamisatoayato",
+      "plan": "甘雨和绫人都把爆发放在风眼落点，迪奥娜开盾供冰。轻敌被聚在一起时，冰棱和水花的范围伤害可同时命中。",
+      "tip": "面向能被聚集和冻结的多目标。温迪开爆发前先站好距离，让绫人的瞬水剑够到风眼。",
+      "actions": [
+        "先放范围爆发，再开战技连续打瞬水剑",
+        "爆发对准风眼，在停手期用蓄力箭补冰",
+        "开盾并给甘雨送冰微粒",
+        "聚拢轻敌，让两个范围爆发集中命中"
+      ],
+      "source": "https://keqingmains.com/q/ayato-quickguide/"
+    },
+    {
+      "name": "丝柯克普攻 · 水冰攻速",
+      "members": [
+        "skirk",
+        "vodyanitsa",
+        "rosaria",
+        "dahlia"
+      ],
+      "focus": "skirk",
+      "plan": "沃雅妮莎短战技，罗莎莉亚爆发分享暴击率，塔利雅给护盾与攻速。丝柯克留场打一整段强化普攻。",
+      "tip": "全队维持水冰。罗莎莉亚的暴击分享和双冰共鸣都要算进实战暴击率，避免溢出。",
+      "actions": [
+        "点按战技进入强化普攻状态",
+        "用战技为水冰输出提供增益",
+        "爆发施加冰附着并分享暴击率",
+        "开盾护住站场段，给丝柯克攻速"
+      ],
+      "source": "https://keqingmains.com/q/skirk-quickguide/"
+    },
+    {
+      "name": "公子烈绽放 · 托马点核",
+      "members": [
+        "tartaglia",
+        "thoma",
+        "traveler-dendro",
+        "diona"
+      ],
+      "focus": "tartaglia",
+      "plan": "草主布莲灯后先用水碰灯，再让托马开大。达达利亚近战普攻持续造核并驱动炽火崩破。",
+      "tip": "托马需兼顾充能和精通。迪奥娜提供额外生存，六命在满足血量条件时还能给前台精通。",
+      "actions": [
+        "先让水接触莲灯，随后近战造核",
+        "开爆发，靠前台普通攻击打火波触发烈绽放",
+        "提供范围草附着，先让莲灯完成水转化",
+        "给近战开盾，爆发治疗抵消草核自伤"
+      ],
+      "source": "https://keqingmains.com/q/tartaglia-quickguide/"
+    },
+    {
+      "name": "玛拉妮蒸发 · 蓝砚风套盾",
+      "members": [
+        "lanyan",
+        "mualani",
+        "xiangling",
+        "candace"
+      ],
+      "focus": "lanyan",
+      "plan": "坎蒂丝辅助普通攻击，蓝砚先扩水，香菱持续挂火。玛拉妮冲浪攒层，在敌人带火时打鲨鱼撕咬。",
+      "tip": "撕咬属于普通攻击伤害，能吃坎蒂丝的增益。坎蒂丝六命有额外挂水，需要观察火底。",
+      "actions": [
+        "短上场扩水并给玛拉妮套盾",
+        "攒满浪势，确认火附着再咬",
+        "保证旋火轮循环并贴近主目标",
+        "用爆发强化元素普攻并提供双水共鸣"
+      ],
+      "source": "https://keqingmains.com/q/lan-yan-quickguide/"
+    },
+    {
+      "name": "绫人烈绽放 · 火主引爆",
+      "members": [
+        "kamisatoayato",
+        "traveler-pyro",
+        "lauma",
+        "baizhu"
+      ],
+      "focus": "kamisatoayato",
+      "plan": "菈乌玛与白术先铺草，绫人站场快速挂水，火主以后台火触发烈绽放。白术承担近距离草核自伤。",
+      "tip": "触发种子的是火主，优先等级和精通。绫人继续用水伤直伤配装，并在火主有效范围内战斗。",
+      "actions": [
+        "普攻动作造核，让后台火及时命中",
+        "用后台战技点燃草原核，堆精通",
+        "维持草附着，辅助与绽放相关的伤害",
+        "用战技与爆发治疗，减轻近身引爆压力"
+      ],
+      "source": "https://keqingmains.com/q/ayato-quickguide/"
+    },
+    {
+      "name": "宵宫蒸发 · 希格雯双水",
+      "members": [
+        "sigewinne",
+        "furina",
+        "yoimiya",
+        "yunjin"
+      ],
+      "focus": "sigewinne",
+      "plan": "芙宁娜和希格雯先放后台技能，云堇开大。宵宫在战技内打完整普攻段，让末段大倍率箭吃到蒸发。",
+      "tip": "希格雯同时补水和群疗。队伍主要靠治疗保生存，优先选择有安全站桩窗口的目标。",
+      "actions": [
+        "补水并群疗以叠气氛值",
+        "荒性沙龙挂水，开爆发强化整轮伤害",
+        "开战技后尽量打完普攻连段",
+        "爆发给高频普攻增加基础伤害"
+      ],
+      "source": "https://keqingmains.com/q/sigewinne-quickguide/"
+    },
+    {
+      "name": "娜维娅月结晶 · 三岩速切",
+      "members": [
+        "illuga",
+        "navia",
+        "columbina",
+        "chiori"
+      ],
+      "focus": "illuga",
+      "plan": "哥伦比娅在后台施水，叶洛亚开增益，千织放人偶。娜维娅接场积弹片，用铳枪打短窗口爆发。",
+      "tip": "这队缺专职盾奶，哥伦比娅可考虑试作金珀。没有队友岩造物时，零命千织按一只人偶计算。",
+      "actions": [
+        "开爆发增幅岩伤，西风武器帮助回能",
+        "积弹片后开铳枪，利用附魔普攻填空",
+        "后台挂水并开启月结晶体系",
+        "战技安置人偶，再切给娜维娅"
+      ],
+      "source": "https://keqingmains.com/q/illuga-quickguide/"
+    },
+    {
+      "name": "赛诺星超导 · 冰主七七",
+      "members": [
+        "cyno",
+        "traveler-cryo",
+        "qiqi",
+        "alyosha"
+      ],
+      "focus": "alyosha",
+      "plan": "冰主先布辉域，七七与阿罗夏交出脱手技能，赛诺开大追击真眼。冰雷持续反应，省下奥黛塔的队伍位置。",
+      "tip": "赛诺可按后台持续时间提前结束站场。阿罗夏兼补雷和增幅，七七让贴身输出更稳。",
+      "actions": [
+        "开大后按真眼提示穿插战技",
+        "放辉域持续挂冰，尽快交回场地",
+        "布寒病鬼差，靠近敌人补冰和治疗",
+        "提供持续雷、治疗与星超导增益"
+      ],
+      "source": "https://keqingmains.com/q/alyosha-quickguide/"
+    },
+    {
+      "name": "玛拉妮速切蒸发 · 莫娜星异",
+      "members": [
+        "mualani",
+        "mavuika",
+        "prune",
+        "mona"
+      ],
+      "focus": "mona",
+      "plan": "莫娜先给水附着让布伦妮扩水，玛薇卡再挂火。把莫娜星异留给玛拉妮的高层撕咬和爆发。",
+      "tip": "莫娜需按轮开大，可优先充能武器。水附着过多时，等玛薇卡火环重新命中再咬。",
+      "actions": [
+        "把高层撕咬对准有火附着和星异的目标",
+        "火环维持蒸发，轮间可用爆发补伤",
+        "扩水并为水输出提供团队增益",
+        "战技铺水，爆发放在主输出窗口前"
+      ],
+      "source": "https://keqingmains.com/q/mona-quickguide/"
+    },
+    {
+      "name": "心海站场 · 月感电弹射",
+      "members": [
+        "ineffa",
+        "sangonomiyakokomi",
+        "beidou",
+        "lynette"
+      ],
+      "focus": "ineffa",
+      "plan": "伊涅芙布盾，北斗开爆发，琳妮特扩水雷。心海开大普攻既能挂水，也能驱动北斗闪雷并群疗。",
+      "tip": "适合两个以上相邻敌人。伊涅芙和北斗同为雷系仍应按轮检查北斗能量。",
+      "actions": [
+        "开盾部署辅助机，开启月感电",
+        "站场普攻触发闪雷并维持水附着",
+        "弹反产球，爆发对近邻敌人弹射",
+        "扩散降低对应元素抗性，嘲讽协助聚敌"
+      ],
+      "source": "https://keqingmains.com/q/ineffa-quickguide/"
+    },
+    {
+      "name": "瓦雷莎直伤下落 · 双减抗",
+      "members": [
+        "varesa",
+        "ororon",
+        "xilonen",
+        "kaedeharakazuha"
+      ],
+      "focus": "varesa",
+      "plan": "希诺宁与万叶分别激活辅助效果，欧洛伦提供后台雷。瓦雷莎用突进连下落，打出激情状态的爆发。",
+      "tip": "万叶需要实际扩雷才能增幅雷伤。希诺宁需在战技后打满夜魂点，才会激活采样减抗。",
+      "actions": [
+        "连续突进与下落，衔接强化爆发",
+        "后台补雷与夜魂伤害，帮助触发扩雷",
+        "战技接普攻激活雷采样，按需治疗",
+        "聚敌扩雷，把风套减抗留给下落窗口"
+      ],
+      "source": "https://keqingmains.com/q/varesa-quickguide/"
+    },
+    {
+      "name": "林尼纯火 · 魔导护盾",
+      "members": [
+        "lyney",
+        "durin",
+        "nicole",
+        "chiori"
+      ],
+      "focus": "chiori",
+      "plan": "杜林挂火，尼可开盾，千织放人偶后让林尼连续蓄力。敌人保持火附着时，林尼能发挥纯火被动。",
+      "tip": "队内没有可持续生成的岩造物，零命千织按一只人偶估算。林尼优先保住蓄力瞄准时间。",
+      "actions": [
+        "叠隐具余数再用战技引爆，盾内完成蓄力",
+        "以后台火维持火附着并补伤",
+        "开盾保护瞄准，增攻击力",
+        "放人偶后退场，以后台岩伤填充输出"
+      ],
+      "source": "https://keqingmains.com/q/chiori-quickguide/"
+    },
+    {
+      "name": "那维莱特超绽放 · 绮良良护航",
+      "members": [
+        "neuvillette",
+        "raidenshogun",
+        "nahida",
+        "kirara"
+      ],
+      "focus": "neuvillette",
+      "plan": "雷电将军开战技，纳西妲标记，绮良良先给盾。那维莱特水柱持续造核，雷电将军以协同雷击触发超绽放。",
+      "tip": "雷电将军改为精通触发位，通常只开战技。绮良良的盾可保护零命那维莱特的引导。",
+      "actions": [
+        "用源水之滴快速开水柱，持续挂水",
+        "堆精通与等级，后台协同雷击引爆草核",
+        "每波标记，维持草附着",
+        "开盾抗打断，替站场手挡近身伤害"
+      ],
+      "source": "https://keqingmains.com/q/neuvillette-quickguide/"
+    },
+    {
+      "name": "洛恩双冰双岩 · 直伤速切",
+      "members": [
+        "lohen",
+        "escoffier",
+        "albedo",
+        "xilonen"
+      ],
+      "focus": "lohen",
+      "plan": "阿贝多放阳华，希诺宁激活采样，爱可菲部署料理机关，洛恩留场输出。对自带水附着的敌人还可顺带冻结。",
+      "tip": "双岩占两个位置，爱可菲只按实际冰水人数提供减抗。希诺宁可带绘卷，通过冰结晶增益。",
+      "actions": [
+        "用持续冰伤填满后台技能的覆盖时间",
+        "放料理机关并用爆发提供群疗",
+        "先放阳华，再以后台岩花协同输出",
+        "先打冰结晶，战技后普攻激活采样"
+      ],
+      "source": "https://keqingmains.com/q/lohen-quickguide/"
+    },
+    {
+      "name": "诺艾尔三岩 · 哥伦比娅月结晶",
+      "members": [
+        "columbina",
+        "noelle",
+        "kachina",
+        "gorou"
+      ],
+      "focus": "columbina",
+      "plan": "哥伦比娅施水，卡齐娜放转转，五郎开增益，诺艾尔站场普攻触发月结晶，同时用盾和治疗稳住全队。",
+      "tip": "诺艾尔本身产球有限，卡齐娜和五郎可带西风。把岩微粒交给诺艾尔，先解决爆发空档。",
+      "actions": [
+        "战技挂水，在后台维持月反应",
+        "开大后站场横扫，兼顾群疗",
+        "布置转转产岩球，绘卷辅助岩输出",
+        "以三岩编成提供防御和岩伤增益"
+      ],
+      "source": "https://keqingmains.com/q/columbina-quickguide/"
+    },
+    {
+      "name": "瑶瑶水附魔 · 妮露丰穰绽放",
+      "members": [
+        "candace",
+        "nilou",
+        "yaoyao",
+        "lauma"
+      ],
+      "focus": "candace",
+      "plan": "妮露开金杯、菈乌玛施草，坎蒂丝开大给近战水附魔。瑶瑶爆发内留场穿插水普攻，一边产核一边群疗。",
+      "tip": "瑶瑶在爆发中跑跳也能触发萝卜，兼顾普攻与治疗。兼顾精通时仍要先撑住草核自伤。",
+      "actions": [
+        "用爆发给瑶瑶水附魔，切人时补水",
+        "完成舞步使草原核转为丰穰之核",
+        "爆发内穿插普攻、跑跳，站场群疗",
+        "维持草附着，用爆发增幅绽放"
+      ],
+      "source": "https://keqingmains.com/q/candace-quickguide/"
+    },
+    {
+      "name": "基尼奇燃烧 · 迪希雅护航",
+      "members": [
+        "dehya",
+        "kinich",
+        "iansan",
+        "emilie"
+      ],
+      "focus": "dehya",
+      "plan": "艾梅莉埃放灯，迪希雅布火场，伊安珊开秤。基尼奇绕敌滑行，在持续燃烧时攒夜魂打贯鳞炮。",
+      "tip": "迪希雅可把资源放在生存与技能覆盖，减少爆发占场。基尼奇的移动有利于维持伊安珊增益。",
+      "actions": [
+        "布火场并提供抗打断，使基尼奇顺利转圈",
+        "转入死角积点，瞄准目标打贯鳞炮",
+        "提供移动相关攻击增益并补治疗",
+        "让柔灯之匣追着主要燃烧目标输出"
+      ],
+      "source": "https://keqingmains.com/q/dehya-quickguide/"
+    },
+    {
+      "name": "恰斯卡四色 · 低成本融蒸",
+      "members": [
+        "chasca",
+        "layla",
+        "barbara",
+        "bennett"
+      ],
+      "focus": "chasca",
+      "plan": "莱依拉开盾，芭芭拉补水，班尼特给攻击。恰斯卡装入冰水火三类元素弹，一轮射击可连续触发不同反应。",
+      "tip": "芭芭拉的水环需要近身，远距离时往往以融化为主。班尼特领域的位置要方便恰斯卡锁定目标。",
+      "actions": [
+        "升空蓄满弹匣，集中锁定主要敌人",
+        "开盾护住蓄力，飞星补冰附着",
+        "回血并用近身水环挂水",
+        "开爆发增攻，先铺领域再升空"
+      ],
+      "source": "https://keqingmains.com/q/chasca-quickguide/"
+    },
+    {
+      "name": "菲米尼冰伤战技 · 四星冻结",
+      "members": [
+        "freminet",
+        "aino",
+        "kaeya",
+        "sayu"
+      ],
+      "focus": "freminet",
+      "plan": "爱诺开水炮，凯亚提供冰微粒，早柚扩冰。菲米尼快速释放低压力阶的元素战技，侧重冰伤。",
+      "tip": "走冰伤杯。早柚使用翠绿之影，冰伤打法应缩短蓄压时间，物理四阶打法则需要更多普攻。",
+      "actions": [
+        "快速接第二段战技，优先打低压力阶冰伤",
+        "水炮制造冻结机会，适时开新一轮爆发",
+        "短战技产冰微粒，爆发持续补冰",
+        "先扩冰减抗，爆发负责治疗"
+      ],
+      "source": "https://keqingmains.com/q/freminet-quickguide/"
+    },
+    {
+      "name": "菲林斯月感电 · 四星支援",
+      "members": [
+        "flins",
+        "kukishinobu",
+        "aino",
+        "shikanoinheizou"
+      ],
+      "focus": "flins",
+      "plan": "久岐忍开雷环，爱诺架水炮，平藏上场扩雷。菲林斯接手使用强化战技和短爆发打月感电。",
+      "tip": "平藏带讨龙时应直接切菲林斯。久岐忍提供雷微粒和治疗，爱诺需优先满足爆发循环。",
+      "actions": [
+        "在强化状态使用低耗能爆发",
+        "用雷环补雷与治疗，帮助前台回能",
+        "保持水炮覆盖，给月感电供水",
+        "扩雷触发风套，再切菲林斯接讨龙"
+      ],
+      "source": "https://keqingmains.com/q/flins-quickguide/"
+    },
+    {
+      "name": "桑多涅星超导 · 四星三辅",
+      "members": [
+        "sandrone",
+        "alyosha",
+        "charlotte",
+        "sucrose"
+      ],
+      "focus": "sandrone",
+      "plan": "夏洛蒂挂冰，阿罗夏提供后台雷与星超导增益，砂糖扩散冰雷。桑多涅在覆盖窗口内连续打射线。",
+      "tip": "夏洛蒂可按治疗需求分配充能，砂糖堆精通。适合没有奥黛塔、仍想用桑多涅站场的阵容。",
+      "actions": [
+        "留场重击，让射线连续命中同一目标",
+        "布雷和治疗，维持星超导增益",
+        "用战技标记补冰，爆发抬起全队血线",
+        "扩冰雷降抗并分享精通"
+      ],
+      "source": "https://keqingmains.com/q/sandrone-quickguide/"
+    },
+    {
+      "name": "刻晴激化 · 布伦妮风辅",
+      "members": [
+        "prune",
+        "fischl",
+        "keqing",
+        "kirara"
+      ],
+      "focus": "prune",
+      "plan": "绮良良上盾挂草，菲谢尔留奥兹，布伦妮扩雷后换刻晴连击。用两种风技能分段续辅助效果。",
+      "tip": "草位负责维持激化。布伦妮携翠绿之影，注意先留下可扩散的雷附着，再刷新减抗。",
+      "actions": [
+        "分开安排战技与爆发，补扩雷和团队增益",
+        "用战技和爆发交替续奥兹",
+        "附魔普重击与爆发穿插，频繁触发激化",
+        "开盾挂草，给刻晴近战抗打断"
+      ],
+      "source": "https://keqingmains.com/q/prune-quickguide/"
+    },
+    {
+      "name": "胡桃蒸发 · 托马平藏减抗",
+      "members": [
+        "shikanoinheizou",
+        "hutao",
+        "thoma",
+        "yelan"
+      ],
+      "focus": "shikanoinheizou",
+      "plan": "托马先给目标施火，平藏扩火，夜兰开爆发后由胡桃触发蒸发。普攻既能叠盾也能驱动水箭。",
+      "tip": "夜兰是唯一水位，托马火波可能消耗水底。重击前穿插普攻，观察目标水附着再连击。",
+      "actions": [
+        "先扩火利用风套，短战技打完即退场",
+        "开战技后用普攻连重击驱动协同",
+        "战技与爆发给盾，让普攻不断续层",
+        "爆发提供后台水并强化当前站场手"
+      ],
+      "source": "https://keqingmains.com/q/heizou-quickguide/"
+    },
+    {
+      "name": "阿蕾奇诺普攻 · 双岩云堇",
+      "members": [
+        "yunjin",
+        "arlecchino",
+        "bennett",
+        "kachina"
+      ],
+      "focus": "yunjin",
+      "plan": "阿蕾奇诺先给印记，卡齐娜触发火结晶，班尼特和云堇依次开大。阿蕾奇诺收印后用连续普攻吃加成。",
+      "tip": "云堇需要按轮开爆发，优先保证充能再堆防御。班尼特负责加攻，阿蕾奇诺在战斗中靠自身爆发回血。",
+      "actions": [
+        "开爆发强化阿蕾奇诺的普攻",
+        "重击收印后接连续普攻，保留自疗手段",
+        "铺领域给攻击，别让目标离开圈内",
+        "用转转触发火结晶与绘卷增益"
+      ],
+      "source": "https://keqingmains.com/q/yunjin-quickguide/"
+    },
+    {
+      "name": "魈下落 · 蓝砚盾与讨龙",
+      "members": [
+        "lanyan",
+        "xiao",
+        "xianyun",
+        "furina"
+      ],
+      "focus": "lanyan",
+      "plan": "芙宁娜开沙龙，闲云群疗并开下落增益，蓝砚套盾后直接切魈。魈在盾最稳的前半段集中下落。",
+      "tip": "蓝砚的盾和讨龙覆盖短于魈的整轮爆发。后半段根据敌人动作调整落点。",
+      "actions": [
+        "套盾后直接切魈传递讨龙",
+        "接增益开大，跳高下落并避开后段重击",
+        "爆发治疗全队并增强下落攻击",
+        "以沙龙耗血配合闲云群疗叠气氛值"
+      ],
+      "source": "https://keqingmains.com/q/lan-yan-quickguide/"
+    },
+    {
+      "name": "绫华对群冻结 · 温迪夏洛蒂",
+      "members": [
+        "charlotte",
+        "kamisatoayaka",
+        "venti",
+        "furina"
+      ],
+      "focus": "charlotte",
+      "plan": "先挂冰让温迪扩冰并聚敌，芙宁娜召沙龙，夏洛蒂开爆发群疗。绫华把霜灭对准风眼。",
+      "tip": "优先选能冻结、能聚拢的敌群。夏洛蒂单次群疗对芙宁娜叠层很有价值，确保大招每轮可用。",
+      "actions": [
+        "群疗叠气氛值，给绫华送冰微粒",
+        "冲刺附冰后贴近风眼开爆发",
+        "扩冰聚敌，让霜灭持续命中",
+        "荒性沙龙持续挂水，爆发增幅冰水输出"
+      ],
+      "source": "https://keqingmains.com/q/charlotte-quickguide/"
+    },
+    {
+      "name": "那维莱特双水 · 莱依拉护盾",
+      "members": [
+        "layla",
+        "neuvillette",
+        "furina",
+        "jean"
+      ],
+      "focus": "layla",
+      "plan": "芙宁娜开爆发和沙龙，琴扩水并群疗，莱依拉套盾。那维莱特吸收源水之滴后可稳定引导水柱。",
+      "tip": "零命那维莱特尤其受益于护盾。双水会占用一个不同水反应的席位，以芙宁娜增益和稳定输出补偿。",
+      "actions": [
+        "开盾覆盖水柱，飞星协助冻结",
+        "吸收水滴连续重击，利用自身血量变化叠层",
+        "维持沙龙与爆发，让全队血量变化转为增伤",
+        "用翠绿之影扩水，爆发群疗"
+      ],
+      "source": "https://keqingmains.com/q/layla-quickguide/"
+    },
+    {
+      "name": "流浪者三风 · 伊法短上场",
+      "members": [
+        "wanderer",
+        "faruzan",
+        "ifa",
+        "bennett"
+      ],
+      "focus": "ifa",
+      "plan": "珐露珊开大、班尼特铺领域后，伊法短暂升空攻击再主动结束。流浪者接手整段站场。",
+      "tip": "伊法可带讨龙，短上场后直接切流浪者。三风产球缓解珐露珊充能，六命前仍需注意接球。",
+      "actions": [
+        "在领域内升空普攻，利用双重增攻",
+        "爆发减风抗，必要时蓄力产风球",
+        "战技后少量普攻，主动结束并把增益交给流浪者",
+        "开领域提供攻击与治疗"
+      ],
+      "source": "https://keqingmains.com/q/ifa-quickguide/"
+    },
+    {
+      "name": "莱欧斯利普攻 · 四星冻结",
+      "members": [
+        "wriothesley",
+        "xingqiu",
+        "mika",
+        "lynette"
+      ],
+      "focus": "wriothesley",
+      "plan": "行秋架剑雨，琳妮特扩冰，米卡开战技加攻速。莱欧斯利站场用普攻持续驱动水剑，穿插强化重击。",
+      "tip": "米卡在这里主要贡献攻速与治疗。行秋的减伤和抗打断让莱欧斯利更容易打完整套拳。",
+      "actions": [
+        "开战技打普攻，根据血量衔接重击",
+        "以剑雨挂水冻结、协同输出",
+        "开战技提攻速，爆发治疗前台",
+        "先扩冰减抗，爆发嘲讽协助控制"
+      ],
+      "source": "https://keqingmains.com/q/wriothesley-quickguide/"
+    },
+    {
+      "name": "艾尔海森对群激化 · 北斗弹射",
+      "members": [
+        "alhaitham",
+        "beidou",
+        "fischl",
+        "baizhu"
+      ],
+      "focus": "alhaitham",
+      "plan": "白术先给生存，菲谢尔放奥兹，北斗开爆发。艾尔海森用普攻驱动闪雷，对两三个相邻目标同时打蔓激化和弹射。",
+      "tip": "北斗对单会损失弹射收益。可拆分艾尔海森站场，在两段之间补奥兹和北斗能量。",
+      "actions": [
+        "用镜投射和普攻打蔓激化，空档切出补后台",
+        "弹反产球，开爆发让普攻触发闪雷",
+        "提供后台雷与微粒，帮助北斗续大",
+        "挂草治疗，并提供短时抗打断"
+      ],
+      "source": "https://keqingmains.com/q/alhaitham-quickguide/"
+    },
+    {
+      "name": "法尔伽双雷 · 早柚治疗",
+      "members": [
+        "varka",
+        "sayu",
+        "fischl",
+        "lisa"
+      ],
+      "focus": "varka",
+      "plan": "菲谢尔留奥兹，丽莎放持续雷场，早柚短滚扩雷。法尔伽利用双风双雷的编成强化开场输出。",
+      "tip": "丽莎带讨龙时最后登场再切法尔伽。早柚以充能和治疗为先，无需长时间滚动。",
+      "actions": [
+        "让强化攻击主要落在丽莎爆发覆盖区",
+        "短按或提前结束滚动，开大治疗",
+        "奥兹持续补雷，下轮用爆发重新召唤",
+        "爆发挂雷减防，把增益给法尔伽"
+      ],
+      "source": "https://keqingmains.com/q/varka-quickguide/"
+    },
+    {
+      "name": "优菈物理爆发 · 七七群疗",
+      "members": [
+        "qiqi",
+        "eula",
+        "furina",
+        "raidenshogun"
+      ],
+      "focus": "qiqi",
+      "plan": "雷电将军开战技挂雷，芙宁娜开沙龙与爆发，七七抬起血线。优菈趁超导和气氛值窗口打光降之剑。",
+      "tip": "七七可配祭礼剑改善战技空档。优菈和雷电将军分段站场，雷电将军帮助队伍回能。",
+      "actions": [
+        "战技治疗，必要时用普攻给全队回血叠层",
+        "开大后叠光降之剑，等结算再切人",
+        "开沙龙与爆发，借七七的治疗维持增伤",
+        "战技供雷触发超导，空档开大回能"
+      ],
+      "source": "https://keqingmains.com/q/qiqi-quickguide/"
+    },
+    {
+      "name": "甘雨冻结 · 莫娜琴双辅",
+      "members": [
+        "ganyu",
+        "aloy",
+        "mona",
+        "jean"
+      ],
+      "focus": "jean",
+      "plan": "埃洛伊先给冰微粒，琴扩冰，莫娜挂水并施加星异。甘雨在冻结窗口中开爆发和蓄力射击。",
+      "tip": "琴负责风套减抗与治疗。莫娜后台挂水时间短，把最重要的霜华矢集中在她施放技能之后。",
+      "actions": [
+        "开范围爆发，利用冻结空档瞄准二段蓄力",
+        "快速放战技为甘雨供球，爆发补伤",
+        "开爆发与战技冻结敌人并施加星异",
+        "扩冰减抗，用爆发承担群疗"
+      ],
+      "source": "https://aurumgg.com/genshin/builds/10000003/"
+    },
+    {
+      "name": "林尼蓄力 · 四命烟绯护盾",
+      "members": [
+        "lyney",
+        "bennett",
+        "kaedeharakazuha",
+        "yanfei"
+      ],
+      "focus": "yanfei",
+      "plan": "班尼特挂火，万叶扩火，烟绯开爆发后直接切林尼。林尼在盾内安心蓄力，最后用战技结算隐具余数。",
+      "tip": "烟绯要四命才能当盾辅，优先充能和生命。可用试作金珀缓解循环，或在能量够时用讨龙。",
+      "actions": [
+        "护盾期间蓄力输出，收尾引爆余数",
+        "提供加攻与治疗，短战技给烟绯送球",
+        "扩火减抗并聚拢敌人",
+        "四命开爆发造盾，用生命和充能配装"
+      ],
+      "source": "https://keqingmains.com/q/yanfei-quickguide/"
+    },
+    {
+      "name": "菲米尼物理 · 芙夜双水",
+      "members": [
+        "freminet",
+        "furina",
+        "yelan",
+        "dori"
+      ],
+      "focus": "freminet",
+      "plan": "芙宁娜和夜兰铺好后台水，多莉连线供雷。菲米尼用普攻驱动水箭，攒到四阶后施放高压粉碎。",
+      "tip": "多莉六命短暂站场普攻可群疗，为芙宁娜叠层。低命治疗覆盖较窄，优先保证爆发可用。",
+      "actions": [
+        "用普攻叠压，打四阶物理战技并触发碎冰",
+        "沙龙持续挂水，爆发提升直伤",
+        "协同水箭随菲米尼普攻发射",
+        "用灯灵给菲米尼回能、治疗和超导所需雷附着"
+      ],
+      "source": "https://keqingmains.com/q/freminet-quickguide/"
+    },
+    {
+      "name": "安柏蓄力点核 · 冰草烈绽放",
+      "members": [
+        "collei",
+        "amber",
+        "sangonomiyakokomi",
+        "rosaria"
+      ],
+      "focus": "collei",
+      "plan": "心海和柯莱制造草核，罗莎莉亚用冰减少燃烧干扰。安柏从安全距离朝草核放蓄力火箭，手动触发烈绽放。",
+      "tip": "这套让安柏堆等级和精通。水母冷却影响产核速度，心海可用祭礼残章改善覆盖。",
+      "actions": [
+        "放战技与爆发维持范围草附着",
+        "瞄准聚集的草原核放火箭，引爆后再等新核",
+        "留水母持续产核并治疗，按需补普攻",
+        "用冰枪补冰、偶尔冻结，抑制过量火附着"
+      ],
+      "source": "https://keqingmains.com/q/collei-quickguide/"
+    },
+    {
+      "name": "宵宫普攻 · 塔利雅攻速盾",
+      "members": [
+        "dahlia",
+        "yoimiya",
+        "yelan",
+        "bennett"
+      ],
+      "focus": "dahlia",
+      "plan": "班尼特铺领域，夜兰开爆发，塔利雅给护盾与攻速。宵宫在水箭覆盖时打完整套普攻。",
+      "tip": "后台挂水主要依靠夜兰。塔利雅的职责是降低被打断的风险，给他留够爆发充能。",
+      "actions": [
+        "套盾提速，保护宵宫的完整普攻连段",
+        "开战技后尽量打完第五段普攻",
+        "开爆发，用协同水箭为蒸发铺水",
+        "提供加攻和治疗，给宵宫留好射击位置"
+      ],
+      "source": "https://keqingmains.com/q/dahlia-quickguide/"
+    },
+    {
+      "name": "奈芙尔月绽放 · 雅珂达治疗",
+      "members": [
+        "jahoda",
+        "nefer",
+        "xingqiu",
+        "lauma"
+      ],
+      "focus": "jahoda",
+      "plan": "菈乌玛铺草，行秋提供水源，雅珂达治疗。奈芙尔在普攻触发水剑后衔接强化重击，利用草露输出。",
+      "tip": "雅珂达六命时增益更完整，低命可缩短战技站场，只承担治疗。行秋的水剑要靠普通攻击动作触发。",
+      "actions": [
+        "以群疗保住站场手，低命可尽快让位",
+        "维持草露，穿插普攻触发水剑再接重击",
+        "开爆发供水并给近战抗打断",
+        "战技与爆发协助维持草底和月绽放增益"
+      ],
+      "source": "https://keqingmains.com/q/jahoda-quickguide/"
+    },
+    {
+      "name": "娜维娅双岩 · 凝光速切",
+      "members": [
+        "ningguang",
+        "navia",
+        "bennett",
+        "furina"
+      ],
+      "focus": "ningguang",
+      "plan": "芙宁娜留下沙龙，班尼特开大，凝光放屏产球并补短爆发。娜维娅穿屏拾弹片，用战技集中输出。",
+      "tip": "全队回血主要靠班尼特轮流治疗前台。凝光可用试作金珀辅助群疗，帮助芙宁娜叠气氛值。",
+      "actions": [
+        "放屏产球，短爆发后把主要场地交给娜维娅",
+        "穿过屏障取得岩伤加成，攒弹片开铳枪",
+        "开大加攻，根据掉血情况轮流换人治疗",
+        "沙龙挂水供结晶，开爆发增幅两名岩输出"
+      ],
+      "source": "https://keqingmains.com/q/ningguang-quickguide/"
+    },
+    {
+      "name": "嘉明融化下落 · 移动双攻辅",
+      "members": [
+        "iansan",
+        "gaming",
+        "bennett",
+        "citlali"
+      ],
+      "focus": "iansan",
+      "plan": "班尼特加攻，茜特菈莉开盾挂冰，伊安珊开秤。嘉明起跳和追猊兽的位移帮助维持伊安珊增益。",
+      "tip": "每次下落前观察冰附着。火附着过强时稍等后台补冰，把融化留给战技下落。",
+      "actions": [
+        "在嘉明起跳前开爆发，让位移维持攻击增益",
+        "追上猊兽刷新战技，对冰底目标下落",
+        "开领域加攻回血，保障嘉明触发刷新",
+        "盾与后台冰保护连续下落，辅助减火抗"
+      ],
+      "source": "https://keqingmains.com/q/iansan-quickguide/"
+    },
+    {
+      "name": "一斗三岩 · 辛焱护盾",
+      "members": [
+        "xinyan",
+        "aratakiitto",
+        "albedo",
+        "gorou"
+      ],
+      "focus": "xinyan",
+      "plan": "阿贝多放阳华，五郎开启三岩增益，辛焱给盾。一斗在盾内打爆发重击，护盾同时帮助维持双岩共鸣。",
+      "tip": "这里用辛焱补防御位，可堆防御提高盾量。尽量让一斗在五郎增益生效后再开大。",
+      "actions": [
+        "在主输出登场前开盾，优先盾量",
+        "开大积累怪力，以荒泷逆袈裟消耗层数",
+        "后台阳华补岩伤并提供微粒",
+        "以三岩条件提供完整防御与岩伤增益"
+      ],
+      "source": "https://keqingmains.com/xinyan/"
+    },
+    {
+      "name": "绫华冻结 · 水主短时挂水",
+      "members": [
+        "kamisatoayaka",
+        "kaedeharakazuha",
+        "traveler-hydro",
+        "diona"
+      ],
+      "focus": "traveler-hydro",
+      "plan": "迪奥娜先供冰，万叶聚敌并扩冰，水主短时施放水技能。绫华趁冻结开爆发，将霜灭留在同一目标身上。",
+      "tip": "水主爆发会向前移动，适合靠墙或密集目标。绫华开大前应确认敌人的位置已稳定。",
+      "actions": [
+        "冲刺附冰，趁冻结或硬直释放霜灭",
+        "把敌人聚到水技能与霜灭的交汇处",
+        "短时施水冻结，放完技能即退场",
+        "给盾和冰微粒，爆发治疗"
+      ],
+      "source": "https://aurumgg.com/genshin/builds/10000005-hydro/"
+    },
+    {
+      "name": "烟绯蒸发 · 双水生存",
+      "members": [
+        "sigewinne",
+        "xingqiu",
+        "yanfei",
+        "sucrose"
+      ],
+      "focus": "sigewinne",
+      "plan": "行秋和希格雯先给水，砂糖扩散并分享精通。烟绯以普攻维持水剑、积丹火印，再用重击蒸发。",
+      "tip": "烟绯用火伤、双暴的输出配装。希格雯提供治疗，砂糖因此可专注精通与风套。",
+      "actions": [
+        "水疗包群疗并补充水附着",
+        "开剑雨持续挂水，保护烟绯站场",
+        "用普攻积印、驱动水剑，再用重击消耗",
+        "扩散火元素时减火抗，分享精通增强蒸发"
+      ],
+      "source": "https://keqingmains.com/q/sigewinne-quickguide/"
+    },
+    {
+      "name": "兹白月结晶 · 岩主行秋",
+      "members": [
+        "illuga",
+        "zibai",
+        "xingqiu",
+        "traveler-geo"
+      ],
+      "focus": "illuga",
+      "plan": "行秋开剑雨，岩主产球并围出场地，叶洛亚提供爆发增益。兹白普攻驱动剑雨，随后打强化战技。",
+      "tip": "没有专职群疗，可依靠行秋减伤、小量回复与结晶护盾。岩主的岩嶂尽量覆盖兹白站位。",
+      "actions": [
+        "开爆发增幅兹白，适时西风产球",
+        "用普攻挂水并积资源，再用强化战技输出",
+        "提供持续水、减伤和抗打断",
+        "补岩微粒，利用一命爆发领域分享暴击率"
+      ],
+      "source": "https://keqingmains.com/q/illuga-quickguide/"
+    },
+    {
+      "name": "伊法驾驶 · 雅珂达双风月感电",
+      "members": [
+        "jahoda",
+        "ineffa",
+        "furina",
+        "ifa"
+      ],
+      "focus": "jahoda",
+      "plan": "伊涅芙与芙宁娜先挂水雷，雅珂达群疗叠气氛值，伊法升空持续扩散。适合兼顾群体反应与治疗。",
+      "tip": "伊涅芙使队伍能够打月感电。雅珂达先保证治疗爆发，伊法用精通提高扩散收益。",
+      "actions": [
+        "治疗全队给芙宁娜叠层，战技补后台输出",
+        "部署护盾和辅助机，触发月感电",
+        "开沙龙和爆发，提供水与直伤增益",
+        "站场射击并扩散水雷，保持目标在攻击区内"
+      ],
+      "source": "https://keqingmains.com/q/jahoda-quickguide/"
+    },
+    {
+      "name": "莱欧斯利燃融 · 火主后台",
+      "members": [
+        "traveler-pyro",
+        "wriothesley",
+        "nahida",
+        "bennett"
+      ],
+      "focus": "traveler-pyro",
+      "plan": "纳西妲标记后由班尼特和火主点燃，莱欧斯利在燃烧目标上打冰拳融化。火主的后台火结束后可以提前整理下一轮。",
+      "tip": "莱欧斯利根据附着穿插强化重击。火主应优先保证循环，纳西妲换波后及时重新标记。",
+      "actions": [
+        "用战技后台补火，帮助维持燃烧",
+        "留在班尼特圈内打冰普攻和强化重击",
+        "标记目标，开领域分享精通",
+        "点燃草附着，提供前台攻击和治疗"
+      ],
+      "source": "https://keqingmains.com/q/pyro-traveler-quickguide/"
+    },
+    {
+      "name": "克洛琳德感电 · 温迪聚怪",
+      "members": [
+        "clorinde",
+        "lisa",
+        "venti",
+        "furina"
+      ],
+      "focus": "lisa",
+      "plan": "丽莎放蔷薇雷光，芙宁娜给水，温迪把轻敌集中进雷场，再让克洛琳德站场射击与穿刺。",
+      "tip": "更适合可聚拢的小怪。队内群疗有限，丽莎可考虑试作金珀，留意芙宁娜消耗后的全队血量。",
+      "actions": [
+        "靠射击与穿刺命中风眼附近目标，并利用自身回血",
+        "爆发持续挂雷、减防，可带金珀补群疗",
+        "聚集敌人并触发翠绿之影减抗",
+        "沙龙供水制造感电，按队伍血量安排爆发"
+      ],
+      "source": "https://aurumgg.com/genshin/builds/10000006/"
+    },
+    {
+      "name": "一斗月结晶 · 三岩双月",
+      "members": [
+        "illuga",
+        "aratakiitto",
+        "columbina",
+        "linnea"
+      ],
+      "focus": "illuga",
+      "plan": "哥伦比娅后台施水，莉奈娅放伙伴，叶洛亚开爆发。让一斗打岩附魔重击，同时引发月结晶。",
+      "tip": "以月结晶和莉奈娅的治疗维持岩队输出环境。给一斗留够充能，确保爆发窗口能与叶洛亚重合。",
+      "actions": [
+        "把月结晶与岩伤增益留给一斗的重击窗口",
+        "开大攒层后连续重击，持续施加岩元素",
+        "提供后台水与月反应领域",
+        "后台岩伤与群疗，保障一斗连续站场"
+      ],
+      "source": "https://keqingmains.com/q/illuga-quickguide/"
+    },
+    {
+      "name": "公子蒸发 · 风主替位",
+      "members": [
+        "tartaglia",
+        "xiangling",
+        "bennett",
+        "traveler-anemo"
+      ],
+      "focus": "traveler-anemo",
+      "plan": "达达利亚先挂水，风主扩散，班尼特给香菱加攻。香菱在圈内开旋火轮，再切达达利亚近战维持水底。",
+      "tip": "风主龙卷会推轻敌，靠墙打或只用短战技更稳。班尼特的火微粒要让香菱接到。",
+      "actions": [
+        "先手挂水，再近战让旋火轮反复蒸发",
+        "吃到加攻后开爆发，跟紧主目标",
+        "产球给香菱，开领域治疗及加攻",
+        "短战技扩散目标元素，谨慎选择龙卷方向"
+      ],
+      "source": "https://aurumgg.com/genshin/builds/10000005-anemo/"
+    },
+    {
+      "name": "洛恩站场 · 丝柯克速切爆发",
+      "members": [
+        "lohen",
+        "escoffier",
+        "furina",
+        "skirk"
+      ],
+      "focus": "lohen",
+      "plan": "爱可菲与芙宁娜先铺后台，洛恩持续站场施冰。丝柯克短上场打爆发后让位，避免两名冰输出争抢同一窗口。",
+      "tip": "四人都是水冰角色，可发挥爱可菲完整减抗。丝柯克在这里走速切爆发路线，配装需兼顾爆发伤害。",
+      "actions": [
+        "承担较长站场段，利用连续冰附着输出",
+        "安置料理机关，开爆发群疗并维持减抗",
+        "水沙龙与群疗配合叠气氛值",
+        "走速切爆发，集中出伤后交回场地"
+      ],
+      "source": "https://keqingmains.com/q/lohen-quickguide/"
+    },
+    {
+      "name": "胡桃蒸发 · 安柏砂糖双扩散",
+      "members": [
+        "hutao",
+        "amber",
+        "yelan",
+        "sucrose"
+      ],
+      "focus": "amber",
+      "plan": "夜兰先挂水开大，安柏的火雨制造扩火机会，砂糖扩散后切胡桃。胡桃在水箭覆盖时普攻衔接重击。",
+      "tip": "安柏可带终末嗟叹之诗。队内没有护盾或稳定治疗，适合熟悉闪避与体力管理的玩家。",
+      "actions": [
+        "贴身普重击触发蒸发，保留体力应对来袭",
+        "短爆发挂火，帮助砂糖扩火",
+        "先放水元素技能，爆发供胡桃持续蒸发",
+        "在火雨与水剑之间扩散，给胡桃减抗和精通"
+      ],
+      "source": "https://keqingmains.com/q/amber-quickguide/"
+    },
+    {
+      "name": "刻晴提纳里 · 激化双核速切",
+      "members": [
+        "keqing",
+        "fischl",
+        "tighnari",
+        "kaedeharakazuha"
+      ],
+      "focus": "tighnari",
+      "plan": "提纳里用战技和三发快蓄打一段，刻晴用战技、爆发和短连击接另一段。菲谢尔保持奥兹，万叶扩雷。",
+      "tip": "四人都偏进攻，适合熟悉敌人动作时使用。利用提纳里的嘲讽与刻晴爆发无敌帧渡过压力段。",
+      "actions": [
+        "用战技与爆发填提纳里快蓄后的空档",
+        "持续召奥兹，让两个站场手都能触发协同",
+        "开战技嘲讽，打三发快速蓄力并及时退场",
+        "扩雷和聚敌，提升刻晴与奥兹的雷伤"
+      ],
+      "source": "https://aurumgg.com/genshin/builds/10000069/"
+    },
+    {
+      "name": "兹白月结晶 · 凝光金珀",
+      "members": [
+        "illuga",
+        "zibai",
+        "aino",
+        "ningguang"
+      ],
+      "focus": "illuga",
+      "plan": "爱诺开水炮，凝光放璇玑屏，叶洛亚开增益。兹白穿屏进场，打普攻和强化战技。",
+      "tip": "凝光可带试作金珀，每轮短爆发兼顾回血。队伍血量稳定时再考虑输出武器。",
+      "actions": [
+        "给兹白提供岩与月结晶的爆发增益",
+        "穿屏吃岩伤，普攻积资源后打强化战技",
+        "爆发持续挂水，尽量让水炮覆盖主目标",
+        "用屏和爆发提供微粒与金珀回复"
+      ],
+      "source": "https://keqingmains.com/q/illuga-quickguide/"
+    },
+    {
+      "name": "宵宫双雷 · 超载烟花",
+      "members": [
+        "yoimiya",
+        "traveler-electro",
+        "beidou",
+        "bennett"
+      ],
+      "focus": "traveler-electro",
+      "plan": "北斗在班尼特圈内开爆发，雷主开爆发补雷与回能。宵宫以普通攻击同时驱动两位雷后台。",
+      "tip": "超载会推轻敌，弓手能在一定距离外追击。雷主把勾玉留给北斗，优先保证弹射闪雷覆盖。",
+      "actions": [
+        "开战技后用整段普攻驱动两位雷后台",
+        "产勾玉供能，用爆发随普攻协同落雷",
+        "弹反产球，开大后在后台弹射",
+        "给宵宫加攻治疗，让北斗爆发吃到增益"
+      ],
+      "source": "https://aurumgg.com/genshin/builds/10000005-electro/"
+    },
+    {
+      "name": "阿蕾奇诺超载 · 菲谢尔双攻辅",
+      "members": [
+        "arlecchino",
+        "fischl",
+        "bennett",
+        "chevreuse"
+      ],
+      "focus": "arlecchino",
+      "plan": "阿蕾奇诺先挂印记，菲谢尔召奥兹，夏沃蕾与班尼特准备增益。阿蕾奇诺收印后用普攻压制重敌。",
+      "tip": "保持全队火雷以激活夏沃蕾减抗。阿蕾奇诺以自身爆发回血，班尼特与夏沃蕾主要为她提供攻击增益。",
+      "actions": [
+        "先挂印等待成熟，收印后打火附魔普攻",
+        "放奥兹持续挂雷，轮换技能保证覆盖",
+        "铺领域加攻，站位对准输出目标",
+        "打出超载后，长按发射超量装药弹头"
+      ],
+      "source": "https://keqingmains.com/q/arlecchino-quickguide/"
+    },
+    {
+      "name": "雷泽精通 · 彩虹烈绽放",
+      "members": [
+        "nahida",
+        "xingqiu",
+        "bennett",
+        "razor"
+      ],
+      "focus": "nahida",
+      "plan": "班尼特六命给雷泽普攻附火，雷泽的狼魂同时打雷。行秋、纳西妲造核，让雷泽兼触发烈绽放、超绽放和超载。",
+      "tip": "需要班尼特六命。雷泽改堆等级与精通，并保证爆发循环。这与物理普攻配装差别很大。",
+      "actions": [
+        "标记全部敌人，开领域给前台精通",
+        "持续挂水造核，用剑雨保护近战动作",
+        "六命领域供火附魔，尽量把目标留在圈内",
+        "开大站在圈内普攻，用火雷共同触发反应"
+      ],
+      "source": "https://keqingmains.com/q/nahida-quickguide/"
+    },
+    {
+      "name": "卡维单草 · 三水丰穰绽放",
+      "members": [
+        "kaveh",
+        "nilou",
+        "yelan",
+        "furina"
+      ],
+      "focus": "kaveh",
+      "plan": "妮露开金杯，夜兰和芙宁娜布置后台水。卡维开大用草附魔普攻，在持续水底上生成自己的丰穰之核。",
+      "tip": "卡维是唯一草位，先满足爆发充能再堆精通。其天赋可为自己回血，队友掉血时需另行照顾。",
+      "actions": [
+        "靠草附魔普攻产核，利用自身天赋承受草核伤害",
+        "开启金杯的丰馈，提高丰穰之核伤害",
+        "协同水箭维持水底并补单体伤害",
+        "用沙龙维持水附着，视队友血量切换形态"
+      ],
+      "source": "https://keqingmains.com/q/kaveh-quickguide/"
+    },
+    {
+      "name": "可莉精通 · 烈绽放点核",
+      "members": [
+        "nahida",
+        "xingqiu",
+        "klee",
+        "kirara"
+      ],
+      "focus": "nahida",
+      "plan": "纳西妲和行秋先造草核，绮良良开盾。可莉用范围普攻或重击引爆草核，看到敌人持续燃烧时先补水再点火。",
+      "tip": "可莉在这套玩法里重视等级和精通。绮良良的草盾适合吸收烈绽放自伤。",
+      "actions": [
+        "保持标记与草附着，开领域给可莉精通",
+        "靠前台普攻触发水剑，持续造核",
+        "控制火攻击频率，草核聚集后再引爆",
+        "给站场手开草盾并补充草附着"
+      ],
+      "source": "https://keqingmains.com/q/nahida-quickguide/"
+    },
+    {
+      "name": "瑞希感电 · 双水风驱动",
+      "members": [
+        "aino",
+        "yumemizukimizuki",
+        "furina",
+        "ororon"
+      ],
+      "focus": "aino",
+      "plan": "爱诺和芙宁娜提供脱手水，欧洛伦补雷，瑞希开梦浮留场扩散。水炮和沙龙都不要求前台普攻。",
+      "tip": "此队借爱诺补水和辅助套装效果。瑞希看血量拾取点心，芙宁娜按实际治疗量利用气氛值。",
+      "actions": [
+        "在主输出区放置水炮，开完爆发即退场",
+        "开梦浮贴近目标，靠移动维持扩散",
+        "用沙龙后台挂水并开启增伤",
+        "后台补雷与夜魂伤害，维持感电"
+      ],
+      "source": "https://keqingmains.com/q/aino-quickguide/"
+    },
+    {
+      "name": "迪卢克融化 · 凯亚染冰",
+      "members": [
+        "diluc",
+        "kaeya",
+        "kaedeharakazuha",
+        "bennett"
+      ],
+      "focus": "diluc",
+      "plan": "凯亚的冰锥配合万叶染冰补充冰底，班尼特给攻击。迪卢克把战技和普攻分段打出，尽量挑带冰时融化。",
+      "tip": "万叶爆发容易优先染火，先处理冰染，再进入班尼特领域。打乱附着时稍停一拍补冰。",
+      "actions": [
+        "观察冰附着再交火伤战技，分段衔接普攻",
+        "让冰锥贴近敌人持续挂冰",
+        "优先安排冰染与扩散，聚敌后切主输出",
+        "提供加攻和治疗，留心领域带来的自身火附着"
+      ],
+      "source": "https://keqingmains.com/q/diluc-quickguide/"
+    },
+    {
+      "name": "凯亚冻结 · 四星风主",
+      "members": [
+        "diona",
+        "kaeya",
+        "xingqiu",
+        "traveler-anemo"
+      ],
+      "focus": "diona",
+      "plan": "行秋开水剑，迪奥娜给盾，风主扩冰，凯亚以环绕冰锥贴敌作战。普通攻击持续带出水剑，适合控制群怪。",
+      "tip": "选能冻结的对象，龙卷尽量朝墙释放。双冰供球有助凯亚维持爆发。",
+      "actions": [
+        "给凯亚供冰微粒，兼顾护盾与治疗",
+        "靠近目标用冰锥，普攻驱动行秋",
+        "持续挂水并提供抗打断与减伤",
+        "用战技扩冰降抗，控制龙卷的推离方向"
+      ],
+      "source": "https://keqingmains.com/q/diona-quickguide/"
+    },
+    {
+      "name": "赛索斯月感电 · 双水雷辅助",
+      "members": [
+        "ineffa",
+        "furina",
+        "sethos",
+        "jean"
+      ],
+      "focus": "ineffa",
+      "plan": "伊涅芙给盾与精通，芙宁娜挂水，琴群疗，赛索斯在站场期间触发月感电。护盾让蓄力瞄准更稳定。",
+      "tip": "赛索斯的蓄力与开大都需要能量，按当前能量选择窗口。琴优先保证每轮爆发给芙宁娜叠层。",
+      "actions": [
+        "开盾、挂雷并提供精通增益",
+        "召沙龙施水，爆发提升队伍直伤",
+        "选择快蓄力或爆发普攻，利用护盾安全射击",
+        "扩水雷减抗并用群疗叠气氛值"
+      ],
+      "source": "https://keqingmains.com/q/ineffa-quickguide/"
+    },
+    {
+      "name": "水主双水 · 香菱后台蒸发",
+      "members": [
+        "traveler-hydro",
+        "furina",
+        "xiangling",
+        "bennett"
+      ],
+      "focus": "traveler-hydro",
+      "plan": "芙宁娜和水主共同提供水附着，班尼特开领域，香菱在圈内开旋火轮。水主近距离输出时让旋火轮持续碰敌。",
+      "tip": "班尼特的火微粒优先给香菱。芙宁娜与水主都有血量变化，轮换治疗有助增加气氛值。",
+      "actions": [
+        "靠战技施水并输出，注意水流射程和站位",
+        "沙龙挂水并通过爆发提高直伤",
+        "在班尼特圈内开大，利用水底蒸发",
+        "给香菱供球并照顾前台血量"
+      ],
+      "source": "https://keqingmains.com/q/hydro-traveler-quickguide/"
+    },
+    {
+      "name": "提纳里蔓激化 · 伊涅芙盾",
+      "members": [
+        "ineffa",
+        "tighnari",
+        "nahida",
+        "yaemiko"
+      ],
+      "focus": "ineffa",
+      "plan": "纳西妲标记、八重放樱，伊涅芙开盾，再让提纳里集中打三发快蓄。双雷位一边维持原激化一边补伤。",
+      "tip": "这支队没有水位，主要打激化。伊涅芙的价值在护盾、精通和后台雷伤。",
+      "actions": [
+        "为提纳里提供瞄准保护和精通",
+        "战技后连续三次快蓄，穿插爆发再切人",
+        "维持草标记并分享精通",
+        "布置杀生樱，持续触发超激化"
+      ],
+      "source": "https://keqingmains.com/q/ineffa-quickguide/"
+    },
+    {
+      "name": "罗莎莉亚燃融 · 重云速切",
+      "members": [
+        "nahida",
+        "rosaria",
+        "bennett",
+        "chongyun"
+      ],
+      "focus": "nahida",
+      "plan": "纳西妲标记后由班尼特点燃，罗莎莉亚在领域里开冰枪。重云把爆发冰刃留给火附着，班尼特回场短战技续火。",
+      "tip": "需要让火能持续附着。罗莎莉亚、重云可以在充能满足后用精通和双暴提高融化伤害。",
+      "actions": [
+        "维持草标记，协助燃烧并提供精通",
+        "站在班尼特圈里施放爆发，后台打融化",
+        "短战技多次补火并为全队治疗加攻",
+        "开战技与爆发，挑带火目标打多段融化"
+      ],
+      "source": "https://keqingmains.com/q/nahida-quickguide/"
+    },
+    {
+      "name": "芭芭拉驾驶 · 温迪感电聚怪",
+      "members": [
+        "venti",
+        "fischl",
+        "beidou",
+        "barbara"
+      ],
+      "focus": "venti",
+      "plan": "奥兹与北斗爆发铺好后，温迪把轻敌卷在一起。芭芭拉开战技留场普攻，驱动北斗并持续群疗。",
+      "tip": "适合可聚起的多目标，北斗尤其受益于敌人之间的弹射。菲谢尔产球支撑北斗循环。",
+      "actions": [
+        "把风眼放在芭芭拉射程内，扩散水雷",
+        "留奥兹在场，协助北斗回能",
+        "开爆发，利用远程普攻触发闪雷",
+        "前台普攻挂水、触发闪雷并群疗"
+      ],
+      "source": "https://keqingmains.com/q/venti-quickguide/"
+    },
+    {
+      "name": "赛诺激绽 · 夜兰单水",
+      "members": [
+        "yelan",
+        "nahida",
+        "baizhu",
+        "cyno"
+      ],
+      "focus": "yelan",
+      "plan": "纳西妲上标记，夜兰开水箭，白术提供生存，赛诺开大普攻。水箭产核与原激化穿插，兼顾雷直伤和超绽放。",
+      "tip": "夜兰单水时充能要求较高。换波后若新敌人没有纳西妲标记，视剩余时间提前结束赛诺站场。",
+      "actions": [
+        "确保爆发按轮开启，依靠赛诺普攻协同",
+        "开领域分享精通，换波补标记",
+        "开治疗与护盾，接续草附着",
+        "在爆发状态普攻，按真眼提示施放战技"
+      ],
+      "source": "https://keqingmains.com/q/yelan-quickguide/"
+    },
+    {
+      "name": "可莉直伤 · 尼可双火护盾",
+      "members": [
+        "nicole",
+        "klee",
+        "furina",
+        "xilonen"
+      ],
+      "focus": "nicole",
+      "plan": "尼可开盾增攻，希诺宁激活采样并治疗，芙宁娜铺沙龙。可莉在保护下以重击与炸弹持续输出。",
+      "tip": "依靠希诺宁治疗给芙宁娜叠层。可莉挂火频率高，配装以火伤直伤为主，不要求每次重击都蒸发。",
+      "actions": [
+        "开盾增攻，为可莉创造站桩时间",
+        "用普攻接重击，拾取爆裂火花减少体力消耗",
+        "荒性沙龙挂水和补伤，爆发增幅全队",
+        "通过战技普攻激活采样，爆发回血"
+      ],
+      "source": "https://keqingmains.com/q/nicole-quickguide/"
+    },
+    {
+      "name": "瑞希月感电 · 双月后台",
+      "members": [
+        "yumemizukimizuki",
+        "ineffa",
+        "columbina",
+        "xilonen"
+      ],
+      "focus": "yumemizukimizuki",
+      "plan": "哥伦比娅与伊涅芙留水雷，希诺宁激活采样，瑞希在场持续扩散。月感电与扩散可同时作用于敌群。",
+      "tip": "优先满足瑞希的精通与两名后台的循环。希诺宁提供水雷减抗，瑞希可使用翠绿之影。",
+      "actions": [
+        "梦浮期间贴近带水雷的目标",
+        "开盾并维持雷辅助机，参与月感电",
+        "施水开领域，提供后台月反应",
+        "战技接普攻激活水雷采样，按需开大治疗"
+      ],
+      "source": "https://keqingmains.com/q/mizuki-quickguide/"
+    },
+    {
+      "name": "迪卢克双岩蒸发 · 阿贝多钟离",
+      "members": [
+        "diluc",
+        "xingqiu",
+        "albedo",
+        "zhongli"
+      ],
+      "focus": "diluc",
+      "plan": "钟离开盾、阿贝多放阳华，行秋开剑雨。迪卢克穿插普攻与三段战技，让水剑不断补水。",
+      "tip": "双岩与护盾提高稳定性。迪卢克仍需要普攻触发行秋，不能只连放三段战技。",
+      "actions": [
+        "爆发附火，普攻穿插战技打蒸发",
+        "用剑雨维持水底，兼顾减伤",
+        "阳华补伤，爆发可为队伍分享精通",
+        "开盾减抗，为近战提供稳定输出环境"
+      ],
+      "source": "https://keqingmains.com/q/diluc-quickguide/"
+    },
+    {
+      "name": "法尔伽双火 · 温迪杜林",
+      "members": [
+        "venti",
+        "varka",
+        "durin",
+        "bennett"
+      ],
+      "focus": "venti",
+      "plan": "杜林持续挂火，温迪聚敌，班尼特开领域。法尔伽在双风双火的条件下用强化攻击同时打风火伤害。",
+      "tip": "温迪与杜林可激活魔导协同。温迪的风眼落点和班尼特领域尽量重叠，以免近战追不到目标。",
+      "actions": [
+        "聚敌并利用双风供能，维持后台伤害",
+        "对聚拢或大型目标打完整强化连段",
+        "以后台火伤和魔导协同支撑双火体系",
+        "布领域加攻，给杜林补火微粒"
+      ],
+      "source": "https://keqingmains.com/q/venti-quickguide/"
+    },
+    {
+      "name": "菲林斯月感电 · 菲谢尔替雷位",
+      "members": [
+        "columbina",
+        "fischl",
+        "flins",
+        "xilonen"
+      ],
+      "focus": "columbina",
+      "plan": "哥伦比娅供水，奥兹提供雷与微粒，希诺宁减水雷抗。菲林斯用强化技能与短爆发输出，腾出伊涅芙给另一队。",
+      "tip": "站场缺少护盾，希诺宁负责治疗。菲林斯优先平衡短爆发能量，菲谢尔保持奥兹覆盖。",
+      "actions": [
+        "维持后台水与月反应领域",
+        "交替用战技、爆发续奥兹并供能",
+        "留场打强化战技和低耗能爆发",
+        "激活水雷采样并针对血线开大"
+      ],
+      "source": "https://keqingmains.com/q/columbina-quickguide/"
+    },
+    {
+      "name": "奈芙尔月绽放 · 爱诺单水",
+      "members": [
+        "nefer",
+        "aino",
+        "nahida",
+        "kukishinobu"
+      ],
+      "focus": "nefer",
+      "plan": "选择爱诺作水位与满辉队友，纳西妲标记，久岐忍保护近战手。奈芙尔依靠草露和强化重击输出。",
+      "tip": "爱诺独自挂水时，爆发位置和充能优先。队伍以奈芙尔的月绽放为核心，久岐忍首先保障生存。",
+      "actions": [
+        "在水炮覆盖区内攒草露并释放强化重击",
+        "每轮开水炮，瞄准下一段输出位置",
+        "标记目标、开领域分享精通",
+        "雷环治疗贴身站场者，按掉血情况选择生命或精通"
+      ],
+      "source": "https://keqingmains.com/q/nefer-quickguide/"
+    },
+    {
+      "name": "基尼奇烈绽放 · 夜兰托马",
+      "members": [
+        "yelan",
+        "kinich",
+        "bennett",
+        "thoma"
+      ],
+      "focus": "yelan",
+      "plan": "夜兰供水、托马跟随普攻打火波，基尼奇站场使草核不断生成和引爆。与纯燃烧相比，更适合多个近邻敌人。",
+      "tip": "托马作为烈绽放触发者要堆等级、精通并保证爆发。夜兰是单水，优先让她按轮开大。",
+      "actions": [
+        "开爆发协同挂水，在后台补单体伤害",
+        "绕敌射击，利用燃烧或烈绽放积点开炮",
+        "开大加攻并给托马补火球",
+        "战技开盾、爆发出火波，靠精通放大草核伤害"
+      ],
+      "source": "https://keqingmains.com/q/yelan-quickguide/"
+    },
+    {
+      "name": "流浪者风驱动 · 四星感电",
+      "members": [
+        "wanderer",
+        "fischl",
+        "beidou",
+        "xingqiu"
+      ],
+      "focus": "wanderer",
+      "plan": "行秋、北斗与菲谢尔全员部署后台，再让流浪者升空普攻。他主要负责触发三套协同并扩散水雷。",
+      "tip": "可按队伍伤害分布选择风伤输出或翠绿之影。北斗与行秋叠加的抗打断有助空中普攻。",
+      "actions": [
+        "升空以普攻驱动水剑与闪雷",
+        "召奥兹补雷，帮助北斗回能",
+        "开爆发，利用多目标弹射",
+        "开剑雨供水与减伤，避免爆发断档"
+      ],
+      "source": "https://keqingmains.com/q/wanderer-quickguide/"
+    },
+    {
+      "name": "嘉明蒸发 · 莫娜尼可",
+      "members": [
+        "gaming",
+        "furina",
+        "mona",
+        "nicole"
+      ],
+      "focus": "gaming",
+      "plan": "芙宁娜持续挂水，莫娜补水并开星异，尼可给盾加攻。嘉明在星异生效时打强化下落。",
+      "tip": "尼可与莫娜组成魔导搭档。缺少全队群疗时要留心芙宁娜耗血，优先保障嘉明能刷新战技。",
+      "actions": [
+        "追猊兽刷新战技，把高倍率下落对准水底",
+        "维持沙龙与爆发，用嘉明血量变化叠层",
+        "星异留给嘉明首段下落，并给芙宁娜补水球",
+        "开盾与攻击增益，让嘉明不易被打断"
+      ],
+      "source": "https://keqingmains.com/q/gaming-quickguide/"
+    },
+    {
+      "name": "恰斯卡双核蒸发 · 玛薇卡后台",
+      "members": [
+        "mavuika",
+        "chasca",
+        "furina",
+        "xilonen"
+      ],
+      "focus": "mavuika",
+      "plan": "玛薇卡点按战技，芙宁娜留水，希诺宁提供减抗与治疗。恰斯卡在空中蓄弹打混色直伤和蒸发。",
+      "tip": "希诺宁是岩位，恰斯卡的元素弹配置与三种可转化元素队不同。她能消耗夜魂帮助玛薇卡积战意。",
+      "actions": [
+        "点按放火环，战意足时在空档用爆发首击",
+        "升空蓄弹，对有附着的敌人集中射击",
+        "沙龙供水，用爆发提高队伍直伤",
+        "战技接普攻消耗夜魂，激活采样并治疗"
+      ],
+      "source": "https://keqingmains.com/q/mavuika-quickguide/"
+    },
+    {
+      "name": "艾尔海森超绽放 · 雷电后台",
+      "members": [
+        "raidenshogun",
+        "alhaitham",
+        "xingqiu",
+        "yaoyao"
+      ],
+      "focus": "raidenshogun",
+      "plan": "雷电将军开战技，行秋架剑雨，瑶瑶给治疗。艾尔海森维持普攻与琢光镜，前台造核，后台雷击引爆。",
+      "tip": "雷电将军升等级、堆精通，艾尔海森仍走草伤双暴。瑶瑶需要群疗时才延长自己的站场时间。",
+      "actions": [
+        "只需维持战技协同，以精通触发超绽放",
+        "普攻驱动水剑，错开技能与重击补镜",
+        "爆发持续挂水并给近战抗打断",
+        "战技补草治疗，血线低时开大群疗"
+      ],
+      "source": "https://keqingmains.com/q/raiden-quickguide/"
+    },
+    {
+      "name": "雷泽魔导超载 · 杜林菲谢尔",
+      "members": [
+        "durin",
+        "razor",
+        "fischl",
+        "chevreuse"
+      ],
+      "focus": "durin",
+      "plan": "杜林转白化并设后台火，菲谢尔放奥兹，夏沃蕾触发超载。雷泽开爆发站场，以普攻和狼魂持续攻雷。",
+      "tip": "保持火雷编成以激活夏沃蕾。这里让杜林辅助雷火输出，雷泽的装备应按实际雷伤与普攻占比选。",
+      "actions": [
+        "白化爆发维持火附着，配合超载减抗",
+        "开爆发连普攻，维持狼魂协同",
+        "持续供雷与奥兹伤害，配合魔导队友",
+        "超载后长按强化战技，给雷火角色增益"
+      ],
+      "source": "https://keqingmains.com/q/durin-quickguide/"
+    },
+    {
+      "name": "多莉回能 · 双雷激化速切",
+      "members": [
+        "fischl",
+        "nahida",
+        "dori",
+        "kaedeharakazuha"
+      ],
+      "focus": "dori",
+      "plan": "纳西妲标记，菲谢尔留奥兹，万叶扩雷，多莉用灯灵连线供能与治疗。短技能穿插让雷附着保持活跃。",
+      "tip": "万叶要先找到可扩散的雷附着。低命多莉以充能与治疗为主，六命才有战技后短时附雷普攻。",
+      "actions": [
+        "保证奥兹覆盖，靠激化和天赋协同补伤",
+        "维持原激化的草底与精通分享",
+        "用灯灵连线治疗回能，六命可短打附雷普攻",
+        "扩雷减抗并聚怪，方便灯灵连线命中"
+      ],
+      "source": "https://aurumgg.com/genshin/builds/10000068/"
+    },
+    {
+      "name": "克洛琳德激化 · 双雷减抗",
+      "members": [
+        "nahida",
+        "clorinde",
+        "fischl",
+        "xilonen"
+      ],
+      "focus": "nahida",
+      "plan": "纳西妲标记、菲谢尔放奥兹，希诺宁激活雷采样。克洛琳德站场高频施雷，带动奥兹的天赋落雷。",
+      "tip": "双雷和草底适合打激化。希诺宁在两名雷系队友条件下能激活采样并治疗。",
+      "actions": [
+        "每波重新标记，开大分享精通",
+        "射击与穿刺交替，让雷附着不断触发激化",
+        "用奥兹配合前台的高频雷反应",
+        "战技接普攻触发减雷抗，爆发按需治疗"
+      ],
+      "source": "https://keqingmains.com/q/nahida-quickguide/"
+    },
+    {
+      "name": "薇斯纳星扩散 · 七七砂糖",
+      "members": [
+        "odette",
+        "vesna",
+        "qiqi",
+        "sucrose"
+      ],
+      "focus": "odette",
+      "plan": "奥黛塔舞伴和七七给持续冰附着，砂糖扩冰分享精通。薇斯纳在冰底目标旁站场，打出连续星扩散。",
+      "tip": "七七的冰环跟随前台，靠近敌人更稳定。砂糖优先精通，薇斯纳的直伤仍需按自身机制配置。",
+      "actions": [
+        "放舞伴并用接续战技，维持星烁支持",
+        "在冰附着目标前持续普攻攒剑气",
+        "开战技提供近身冰与治疗",
+        "扩冰、分享精通并聚拢能移动的敌人"
+      ],
+      "source": "https://aurumgg.com/genshin/builds/10000150/"
+    },
+    {
+      "name": "卡维驾驭丰穰之核 · 菈乌玛",
+      "members": [
+        "lauma",
+        "nilou",
+        "xingqiu",
+        "kaveh"
+      ],
+      "focus": "lauma",
+      "plan": "妮露先开金杯，菈乌玛提供绽放增幅，行秋开爆发，卡维开大站场普攻。水剑不断产核，卡维可主动引爆。",
+      "tip": "全员水草。卡维需要按轮开大，行秋要靠普攻驱动。自疗主要作用于卡维本人。",
+      "actions": [
+        "开战技与爆发，增幅草核相关伤害",
+        "战技舞步开启丰穰之核体系",
+        "以脱手水剑持续供水并保护前台",
+        "草附魔普攻造核，用战技适时引爆"
+      ],
+      "source": "https://keqingmains.com/q/lauma-quickguide/"
+    },
+    {
+      "name": "魈下落 · 三风班尼特",
+      "members": [
+        "xianyun",
+        "xiao",
+        "faruzan",
+        "bennett"
+      ],
+      "focus": "xianyun",
+      "plan": "珐露珊减风抗，闲云开爆发赋予下落增益，班尼特铺攻击领域。魈接风微粒开大，在圈内连续高空下落。",
+      "tip": "没有盾时注意腾空落地之间的受击风险。珐露珊六命前优先充能，三风互相产球能减轻压力。",
+      "actions": [
+        "开爆发提升魈的下落伤害并治疗",
+        "接球开大，保持落点在领域与目标附近",
+        "爆发覆盖魈的站场段，六命前适时蓄力供球",
+        "在魈开大前铺领域，提高攻击力"
+      ],
+      "source": "https://keqingmains.com/q/xianyun-quickguide/"
+    },
+    {
+      "name": "桑多涅星超导 · 水系治疗增幅",
+      "members": [
+        "vodyanitsa",
+        "sandrone",
+        "odette",
+        "alyosha"
+      ],
+      "focus": "vodyanitsa",
+      "plan": "奥黛塔挂冰，阿罗夏提供后台雷，沃雅妮莎用短技能辅助冰输出。桑多涅在冰雷覆盖时集中打射线。",
+      "tip": "阿罗夏是主要雷源，确保其后台覆盖。沃雅妮莎侧重增益与治疗，缩短她的站场可多留一段主输出窗口。",
+      "actions": [
+        "短战技辅助冰系输出并提供生存",
+        "吃到增益后留场打强化重击射线",
+        "连续战技留下舞伴，稳定挂冰",
+        "后台附雷、治疗，持续触发星超导"
+      ],
+      "source": "https://keqingmains.com/q/vodyanitsa-quickguide/"
+    },
+    {
+      "name": "林尼超载 · 雷电后台",
+      "members": [
+        "raidenshogun",
+        "lyney",
+        "bennett",
+        "chevreuse"
+      ],
+      "focus": "raidenshogun",
+      "plan": "雷电将军先开战技，夏沃蕾触发超载，班尼特铺圈。林尼对带火目标蓄力，协同雷击在后台补超载。",
+      "tip": "雷电将军的出场可缩短为只补战技。林尼蓄力怕打断，优先选不容易被超载击飞的重敌。",
+      "actions": [
+        "维持战技协同补雷，有空档再开大回能",
+        "蓄力瞄准时注意敌人动作，蓄力叠余数后放战技",
+        "治疗并加攻，将领域放在安全瞄准点",
+        "先触发超载，再用强化战技给火雷增益"
+      ],
+      "source": "https://keqingmains.com/q/raiden-quickguide/"
+    },
+    {
+      "name": "薇斯纳星扩散 · 冰主双冰",
+      "members": [
+        "vesna",
+        "odette",
+        "traveler-cryo",
+        "faruzan"
+      ],
+      "focus": "vesna",
+      "plan": "冰主与奥黛塔交错布置冰技能，珐露珊开爆发后让薇斯纳留场。双冰后台有利于连续触发星扩散。",
+      "tip": "缺少专职治疗，更适合可控的战斗。珐露珊优先满足能量，冰主按后台辅助准备辉域。",
+      "actions": [
+        "持续普攻积剑气，把翔风剑打在带冰目标上",
+        "提前布置舞伴，站场窗口中保持冰附着",
+        "战技铺辉域后退场，以后台施冰为主",
+        "开爆发减风抗，提高前台风伤部分"
+      ],
+      "source": "https://aurumgg.com/genshin/builds/10000143/"
+    },
+    {
+      "name": "米提亚站场 · 迪奥娜砂糖",
+      "members": [
+        "mitya",
+        "diona",
+        "sucrose",
+        "valeriy"
+      ],
+      "focus": "mitya",
+      "plan": "迪奥娜代替限定冰后台，瓦列里开盾并打特殊重击，砂糖扩散。米提亚长按战技，集中消耗递变信标。",
+      "tip": "这队有双盾，价值在迪奥娜的冰与治疗、瓦列里的雷系增益。迪奥娜的爆发位置尽量覆盖主目标。",
+      "actions": [
+        "长按进入站场形态，攒信标后用重击消耗",
+        "开盾并用爆发持续挂冰、治疗",
+        "扩冰雷减抗，分享精通",
+        "战技攒势能，以特殊重击提供攻斥指令"
+      ],
+      "source": "https://www.icy-veins.com/genshin-impact/mitya-team-guide"
+    },
+    {
+      "name": "赛诺站场 · 米提亚后台星超导",
+      "members": [
+        "mitya",
+        "cyno",
+        "odette",
+        "yaemiko"
+      ],
+      "focus": "mitya",
+      "plan": "米提亚点按战技留后台，八重布樱，奥黛塔开舞伴。赛诺最后开爆发，让信标和星超导伤害伴随长轴普攻。",
+      "tip": "队伍偏进攻，生存依赖走位。米提亚采用后台配装和点按形态，把长按重击的站场时间留给赛诺。",
+      "actions": [
+        "点按战技在后台供雷并提供精通增益",
+        "开大普攻，在真眼窗口交战技",
+        "舞伴持续挂冰并增幅星烁反应",
+        "提前放好杀生樱，换轮时补充"
+      ],
+      "source": "https://www.icy-veins.com/genshin-impact/mitya-team-guide"
+    },
+    {
+      "name": "桑多涅射线 · 米提亚八重双雷",
+      "members": [
+        "mitya",
+        "sandrone",
+        "odette",
+        "yaemiko"
+      ],
+      "focus": "mitya",
+      "plan": "米提亚布置后台，八重召三樱，奥黛塔留下舞伴，再由桑多涅连续发射重击。适合想用双雷后台放大星超导的账号。",
+      "tip": "这队没有专职盾奶，适合熟悉敌人攻击时选用。米提亚点按战技，桑多涅承担站场。",
+      "actions": [
+        "点按战技，利用后台信标参与星超导",
+        "在冰雷附着与增益窗口内长时间打射线",
+        "两段战技部署舞伴，维持后台冰",
+        "三座杀生樱持续挂雷，空档可爆发再重置"
+      ],
+      "source": "https://www.icy-veins.com/genshin-impact/mitya-team-guide"
+    },
+    {
+      "name": "米提亚三雷 · 冰主挂冰",
+      "members": [
+        "valeriy",
+        "mitya",
+        "traveler-cryo",
+        "yaemiko"
+      ],
+      "focus": "valeriy",
+      "plan": "冰主提供辉域与后台冰，八重挂雷，瓦列里攒势能打特殊重击。米提亚长按战技留场，用重击打满信标。",
+      "tip": "冰主在这里选后台路线。瓦列里的护盾与增益要留给米提亚的重击段，避免过早消耗持续时间。",
+      "actions": [
+        "放盾并用特殊重击增幅雷系站场手",
+        "长按切入站场形态，爆发补信标再重击",
+        "布置辉域，交出场地并持续供冰",
+        "放杀生樱作稳定雷源，轮间再刷新"
+      ],
+      "source": "https://aurumgg.com/genshin/builds/10000137/"
+    },
+    {
+      "name": "胡桃蒸发下落 · 双水闲云",
+      "members": [
+        "hutao",
+        "furina",
+        "yelan",
+        "xianyun"
+      ],
+      "focus": "yelan",
+      "plan": "芙宁娜与夜兰部署后台水，闲云开大。胡桃重击后跳跃接下落，中间穿插普攻触发夜兰水箭。",
+      "tip": "闲云治疗会改变胡桃的半血状态，队伍通过芙宁娜增伤和下落加成获益。用猎人套时核对暴击率。",
+      "actions": [
+        "战技后用普攻接重击，跳跃取消接下落",
+        "沙龙配合群疗叠气氛值并后台挂水",
+        "开爆发，借普攻动作提供协同水伤",
+        "开大提供高跳、下落加成和全队治疗"
+      ],
+      "source": "https://keqingmains.com/q/yelan-quickguide/"
+    },
+    {
+      "name": "诺艾尔双水 · 直伤与群疗",
+      "members": [
+        "noelle",
+        "furina",
+        "yelan",
+        "xilonen"
+      ],
+      "focus": "noelle",
+      "plan": "芙宁娜和夜兰部署水后台，希诺宁激活采样，诺艾尔开大打岩普攻。每次命中同时驱动水箭并为全队回血。",
+      "tip": "诺艾尔需要爆发才能长时间岩输出。夜兰只由普攻动作触发，侧重普攻连段而非长时间旋转重击。",
+      "actions": [
+        "开盾开大，用普攻给全队回血",
+        "沙龙耗血与诺艾尔群疗配合叠层",
+        "用爆发协同水箭补单体输出",
+        "双水条件下激活采样并减岩、水抗"
+      ],
+      "source": "https://keqingmains.com/q/noelle-quickguide/"
+    },
+    {
+      "name": "那维莱特三反应 · 奥兹护盾队",
+      "members": [
+        "neuvillette",
+        "fischl",
+        "kaedeharakazuha",
+        "zhongli"
+      ],
+      "focus": "neuvillette",
+      "plan": "菲谢尔布雷、万叶扩水、钟离制造水结晶，配合感电为那维莱特积累不同水反应层数，再打重击水柱。",
+      "tip": "适合零命那维莱特。尽量对有水附着的目标扩散或结晶，钟离开盾要覆盖水柱引导期。",
+      "actions": [
+        "利用不同水反应叠天赋，吸水滴开重击",
+        "持续挂雷触发感电，提供后台伤害",
+        "先完成扩水并聚敌，提高水柱覆盖",
+        "开盾抗打断，利用岩伤制造水结晶"
+      ],
+      "source": "https://keqingmains.com/q/neuvillette-quickguide/"
+    },
+    {
+      "name": "雷电将军集中爆发 · 雷九万班",
+      "members": [
+        "raidenshogun",
+        "kujousara",
+        "kaedeharakazuha",
+        "bennett"
+      ],
+      "focus": "raidenshogun",
+      "plan": "先挂雷让万叶扩雷，班尼特铺领域，裟罗最后给攻击。雷电将军在增益重叠时拔刀，打完站场段替全队回能。",
+      "tip": "九条裟罗六命可额外提高雷伤暴击伤害。班尼特与裟罗的覆盖较短，预备动作放在拔刀前。",
+      "actions": [
+        "先开战技，最后开大打首刀与后续连段",
+        "把天狗咒雷和爆发留给雷电将军入场前",
+        "扩雷减抗，尽量把敌人集中在领域内",
+        "开领域提高攻击并治疗，确保拔刀在圈内"
+      ],
+      "source": "https://keqingmains.com/q/raiden-quickguide/"
+    },
+    {
+      "name": "达达利亚武装 · 北斗菲谢尔",
+      "members": [
+        "tartaglia",
+        "beidou",
+        "fischl",
+        "bennett"
+      ],
+      "focus": "tartaglia",
+      "plan": "班尼特开大，北斗在圈内启动爆发，菲谢尔留奥兹。达达利亚切近战以高频普攻触发闪雷和感电。",
+      "tip": "两名或以上邻近敌人最容易发挥北斗。公子近战持续时间要能在下一轮北斗开大时转好。",
+      "actions": [
+        "近战普攻接重击，按后台窗口主动结束战技",
+        "在班尼特圈内开大，利用弹射打多目标",
+        "续奥兹给北斗供能，维持后台雷伤",
+        "提供治疗和攻击，帮北斗爆发锁定增益"
+      ],
+      "source": "https://keqingmains.com/q/tartaglia-quickguide/"
+    },
+    {
+      "name": "绫华冻结爆发 · 爱可菲申鹤",
+      "members": [
+        "kamisatoayaka",
+        "shenhe",
+        "furina",
+        "escoffier"
+      ],
+      "focus": "kamisatoayaka",
+      "plan": "芙宁娜挂水，爱可菲留机关，申鹤给冰翎，绫华冲刺附冰后开爆发。四人水冰让爱可菲吃满队伍减抗条件。",
+      "tip": "爱可菲要能按轮治疗，以应对沙龙耗血。绫华优先保证霜灭每轮可用，对不能冻结的敌人选硬直期开大。",
+      "actions": [
+        "开大锁定冻结目标，在冰翎窗口打完霜灭",
+        "在绫华输出前发放冰翎并布减抗领域",
+        "持续挂水冻结，靠群疗叠增伤",
+        "放料理机关，爆发群疗并配合水冰减抗"
+      ],
+      "source": "https://keqingmains.com/q/ayaka-quickguide/"
+    },
+    {
+      "name": "砂糖驾驶 · 四星国家队",
+      "members": [
+        "sucrose",
+        "xingqiu",
+        "xiangling",
+        "bennett"
+      ],
+      "focus": "xingqiu",
+      "plan": "班尼特给香菱增攻，香菱在圈内开旋火轮，行秋开剑雨。砂糖站场普攻扩散并驱动水剑，让旋火轮反复蒸发。",
+      "tip": "香菱往往最缺能量，班尼特短战技后切她接球。砂糖优先翠绿之影四件套和精通。",
+      "actions": [
+        "站场普攻与战技扩散，用普攻带出水剑",
+        "剑雨挂水、减伤，为香菱保留水底",
+        "在加攻领域里开大，让旋火轮持续命中",
+        "开大加攻，轮间多次短战技给香菱送球"
+      ],
+      "source": "https://keqingmains.com/q/xingqiu-quickguide/"
+    },
+    {
+      "name": "卡维站场 · 草主久岐忍超绽放",
+      "members": [
+        "kaveh",
+        "xingqiu",
+        "kukishinobu",
+        "traveler-dendro"
+      ],
+      "focus": "kaveh",
+      "plan": "草主开莲灯，行秋开剑雨，久岐忍开环。卡维用草附魔普攻产核，由久岐忍贴身引爆。",
+      "tip": "超绽放取决于久岐忍等级和精通。卡维别在雷环命中前频繁用战技主动引爆整批草核。",
+      "actions": [
+        "以站场草普攻驱动剑雨，控制主动引爆时机",
+        "持续挂水并保护近战动作",
+        "以高等级高精通雷环引爆草核并治疗",
+        "爆发提供范围草与双草共鸣，先保证充能"
+      ],
+      "source": "https://keqingmains.com/q/kaveh-quickguide/"
+    },
+    {
+      "name": "甘雨燃烧融化 · 迪希雅抗打断",
+      "members": [
+        "ganyu",
+        "dehya",
+        "nahida",
+        "bennett"
+      ],
+      "focus": "ganyu",
+      "plan": "纳西妲标记，班尼特点燃，迪希雅开火场。甘雨借抗打断持续蓄力，让霜华矢与绽发命中带火目标。",
+      "tip": "燃烧火底取决于技能续接。甘雨的爆发可能消耗额外火附着，蓄力融化不稳时优先保住霜华矢。",
+      "actions": [
+        "在火底上打二段蓄力与绽发",
+        "提供后台火和抗打断，保护瞄准",
+        "维持草标记，开领域分享精通",
+        "给燃烧续火，开加攻领域并治疗"
+      ],
+      "source": "https://keqingmains.com/q/ganyu-quickguide/"
+    },
+    {
+      "name": "妮露丰穰绽放 · 免费队友",
+      "members": [
+        "nilou",
+        "barbara",
+        "traveler-dendro",
+        "collei"
+      ],
+      "focus": "nilou",
+      "plan": "妮露完成水环舞步，草主与柯莱先后铺草，芭芭拉贴身开战技、普攻挂水。敌人聚在一起时丰穰之核能同时覆盖多个目标。",
+      "tip": "全员水草。芭芭拉需兼顾治疗与精通，两名草系优先保证爆发覆盖，不必把两个范围技能同时交空。",
+      "actions": [
+        "开启金杯，堆生命提高丰穰之核伤害",
+        "贴敌挂水产核，普攻群疗并按需开大",
+        "开莲灯维持长时草底，让水先接触莲灯",
+        "用战技和爆发补上草主覆盖空档"
+      ],
+      "source": "https://keqingmains.com/q/nilou-quickguide/"
+    },
+    {
+      "name": "莱欧斯利融蒸 · 香菱芙宁娜",
+      "members": [
+        "wriothesley",
+        "xiangling",
+        "bennett",
+        "furina"
+      ],
+      "focus": "wriothesley",
+      "plan": "班尼特给香菱加攻，芙宁娜放沙龙，莱欧斯利站场打冰拳。根据当时的附着，会出现冰融化与火蒸发交替。",
+      "tip": "香菱仍要优先保证爆发充能。前台站在班尼特领域里便于扛住耗血，并维持芙宁娜增伤。",
+      "actions": [
+        "在领域内打冰普攻和强化重击，抓火底融化",
+        "开旋火轮持续挂火，空档找班尼特接球",
+        "开大加攻治疗，短战技给香菱产球",
+        "用沙龙制造水附着与血量变化，开大增伤"
+      ],
+      "source": "https://keqingmains.com/q/wriothesley-quickguide/"
+    },
+    {
+      "name": "诺艾尔磐岩驾驶 · 三水后台",
+      "members": [
+        "noelle",
+        "xingqiu",
+        "yelan",
+        "furina"
+      ],
+      "focus": "yelan",
+      "plan": "三名水后台先准备，诺艾尔开盾开大，用普攻同时驱动行秋和夜兰。她既提供群疗，也能捡水结晶协助三水输出。",
+      "tip": "驾驶路线可选悠古的磐岩四件套，由穿套装的诺艾尔自己捡水晶片。单岩时优先处理充能。",
+      "actions": [
+        "普攻群疗、驱动水箭，并亲自拾水晶片",
+        "开剑雨持续输出与减伤",
+        "与行秋互相补水微粒，爆发协同攻击",
+        "荒性沙龙耗血，由诺艾尔群疗快速叠层"
+      ],
+      "source": "https://keqingmains.com/q/yelan-quickguide/"
+    },
+    {
+      "name": "瓦雷莎强化下落 · 闲云芙宁娜",
+      "members": [
+        "varesa",
+        "iansan",
+        "furina",
+        "xianyun"
+      ],
+      "focus": "varesa",
+      "plan": "芙宁娜开沙龙，闲云群疗并给下落加成，伊安珊开秤。瓦雷莎借突进与下落持续移动，在增益窗口打强化爆发。",
+      "tip": "队伍用水风辅助强化下落直伤，伊安珊的增益依靠前台移动维持。闲云与芙宁娜都要按轮开大。",
+      "actions": [
+        "突进、重击与下落衔接，触发激情状态",
+        "在瓦雷莎登场前开爆发，提高移动阶段攻击",
+        "沙龙与群疗配合叠层，给下落伤害增幅",
+        "群疗并开启下落增益，入场前可先扩雷"
+      ],
+      "source": "https://keqingmains.com/q/varesa-quickguide/"
+    },
+    {
+      "name": "绫人站场 · 双雷超绽放",
+      "members": [
+        "kamisatoayato",
+        "kukishinobu",
+        "nahida",
+        "fischl"
+      ],
+      "focus": "kamisatoayato",
+      "plan": "纳西妲标记，久岐忍开雷环，菲谢尔召奥兹。绫人站场打瞬水剑持续造核，雷环在近处触发超绽放。",
+      "tip": "久岐忍重等级和精通。绫人与菲谢尔侧重各自的元素直伤和双暴。优先让绫人在草核附近站场。",
+      "actions": [
+        "用瞬水剑挂水，战技空档刷新后台",
+        "贴近草核用雷环引爆，兼顾治疗",
+        "维持标记，换波立即补草",
+        "奥兹补单体雷伤，不占绫人站场时间"
+      ],
+      "source": "https://keqingmains.com/q/ayato-quickguide/"
+    },
+    {
+      "name": "流浪者攻速 · 米卡三辅",
+      "members": [
+        "mika",
+        "wanderer",
+        "faruzan",
+        "bennett"
+      ],
+      "focus": "mika",
+      "plan": "米卡用战技提攻速，珐露珊开爆发，班尼特铺圈。流浪者升空后侧重普攻连段，吃到攻速与风伤双重增益。",
+      "tip": "米卡的物伤增益对风伤帮助有限，这里取攻速和治疗。珐露珊如果未到六命，优先堆充能。",
+      "actions": [
+        "在流浪者起飞前开战技提速，按需治疗",
+        "在领域内升空，以强化普攻发挥攻速收益",
+        "爆发覆盖空中输出，风套之外优先充能",
+        "提供高额攻击与治疗，领域放在安全位置"
+      ],
+      "source": "https://keqingmains.com/q/mika-quickguide/"
+    }
+  ]
 };

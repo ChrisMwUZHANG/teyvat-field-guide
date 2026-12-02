@@ -40,7 +40,8 @@ class SyncTests(unittest.TestCase):
         new["id"], new["name"] = "sync-fixture", "导入测试角色"
         build = new["builds"][0]
         team = [new["name"] if name == "芙宁娜" else name for name in build["team"]]
-        pack = (new, [team], {}, {}, {})
+        alternative = [new["name"], "香菱", "行秋", "班尼特"]
+        pack = (new, [team, team[::-1], alternative, alternative[::-1], [new["name"], "未实装测试队友", *team[-2:]]], {}, {}, {})
         missing_teammate = (copy.deepcopy(new), [[new["name"], "未实装测试队友", *team[-2:]]], {}, {}, {})
         versions = {c["id"]: c["version"] for c in data["characters"] if not c["id"].startswith("traveler-")}
         versions[new["id"]] = new["version"]
@@ -60,6 +61,7 @@ class SyncTests(unittest.TestCase):
             sync.run()
             self.assertEqual(len(data["characters"]), initial_count + 1)
             self.assertEqual(data["characters"][0]["builds"][0]["team"], team)
+            self.assertEqual(data["characters"][0]["builds"][0]["teamAlternatives"], [alternative])
             self.assertEqual(collect.call_count, 3)
             write.assert_called_once()
 

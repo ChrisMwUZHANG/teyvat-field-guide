@@ -4,6 +4,7 @@
   const $ = (id) => document.getElementById(id);
   const charactersById = new Map(atlas.characters.map((c) => [c.id, c]));
   const charactersByName = new Map(atlas.characters.map((c) => [c.name, c]));
+  const lineupsByKey = new Map((atlas.lineups || []).map((entry) => [lineupKey(entry.members), entry]));
   const colors = {
     '火': ['pyro', '223,116,90', '255,194,165'],
     '水': ['hydro', '86,153,206', '168,214,248'],
@@ -243,7 +244,7 @@
   function resetFilters() { setParams({ q:null, e:null, r:null, w:null, p:null }); }
   function navigate(savedOnly) {
     limit = pageSize;
-    setParams({ f:savedOnly ? '1' : null, q:null, e:null, r:null, w:null, p:null, c:null, b:null, t:null });
+    setParams({ f:savedOnly ? '1' : null, q:null, e:null, r:null, w:null, p:null, c:null, b:null, t:null, l:null });
     window.scrollTo(0,0);
   }
 
@@ -251,25 +252,29 @@
     if (!charactersById.has(id)) return;
     if (!$('detail-dialog').open) lastTrigger = trigger || document.activeElement;
     const depth = history.state?.atlasSession === sessionId ? history.state.depth || 0 : 0;
-    setParams({ c:id, b:buildIndex || null, t:null }, depth + 1);
+    setParams({ c:id, b:buildIndex || null, t:null, l:null }, depth + 1);
   }
   function closeGuide() {
     if (history.state?.atlasSession === sessionId && history.state.depth > 0) history.go(-history.state.depth);
-    else setParams({ c:null, b:null, t:null });
+    else setParams({ c:null, b:null, t:null, l:null });
   }
   function guideState(params) {
     const c = charactersById.get(params.get('c'));
     if (!c) return null;
-    const index = Number(params.get('b'));
+    const lineup = params.get('l');
+    const match = lineupsByKey.get(lineup);
+    const teamGuide = match?.members.includes(c.id) ? match : null;
+    const paired = teamGuide ? c.builds.findIndex((b) => b.lineupKeys?.includes(lineup)) : -1;
+    const index = paired >= 0 ? paired : Number(params.get('b'));
     const i = Number.isInteger(index) && index >= 0 && index < c.builds.length ? index : 0;
     const tab = tabs.some(([id]) => id === params.get('t')) ? params.get('t') : 'build';
-    return { c, b:c.builds[i], i, tab };
+    return { c, b:c.builds[i], i, tab, lineup, teamGuide };
   }
   function headerForGuide(c, i) {
     const releaseDate = c.released ? '<a class="release-date" href="' + html(c.releaseSource || atlas.meta.releaseSource) +
       '" target="_blank" rel="noopener" title="查看上线日期来源">上线 ' + releaseTime(c.released) + '</a>' : '';
     const buildPicker = c.builds.length > 1
-      ? '<div class="build-options" role="group" aria-label="选择玩法">' + c.builds.map((b, n) =>
+      ? '<div class="build-options" role="group" aria-label="选择配装方案">' + c.builds.map((b, n) =>
         '<button type="button" data-play="' + n + '" aria-pressed="' + (n === i) + '">' + html(b.name) + '</button>').join('') + '</div>'
       : '<strong class="single-play">' + html(c.builds[0].name) + '</strong>';
     return '<header class="detail-banner" style="' + theme(c.element) + '">' +
@@ -278,7 +283,7 @@
       '<div class="detail-identity">' + stars(c.rarity) + '<h2 id="guide-name">' + html(c.name) + '</h2>' +
       '<p>' + elementImage(c.element) + html(c.element === '共鸣' ? '元素随旅行者' : c.element + '元素') +
       '<i>·</i>' + html(c.weapon) + '<i>·</i>' + html(c.region) + '</p>' + releaseDate + '</div>' + favoriteButton(c, true) + '</header>' +
-      '<div class="play-row"><span class="detail-muted">玩法</span>' + buildPicker + '</div>' +
+      '<div class="play-row"><span class="detail-muted">配装方案</span>' + buildPicker + '</div>' +
       '<div class="detail-tabs" role="tablist" aria-label="角色档案分类">' + tabs.map(([id, title, symbol, shortTitle]) =>
         '<button type="button" role="tab" id="tab-' + id + '" data-tab="' + id + '" aria-label="' + title + '" aria-controls="guide-panel">' +
         icon(symbol) + '<span class="tab-full">' + title + '</span><span class="tab-short">' + shortTitle + '</span></button>'
@@ -331,21 +336,77 @@
       }).join('') + '</section>').join('') + '</div><div class="guide-note">' + icon('sword') +
       '<div><strong>武器怎么选</strong><p>' + html(b.weaponNote) + '</p></div></div>';
   }
-  function teamPanel(c, b) {
-    return sectionTitle('推荐玩法') + '<div class="play-intro"><strong>' + html(b.name) + '</strong><p>' + html(b.play.summary) + '</p></div>' +
-      sectionTitle('四人阵容', '点按队友查看配装') + '<div class="team-grid">' + b.team.map((name) => {
-      const mate = charactersByName.get(name);
+  function teamGrid(c, members) {
+    const names = members.map((id) => charactersById.get(id).name);
+    const key = lineupKey(members);
+    return sectionTitle('四人阵容', '点按队友查看配装') + '<div class="team-grid">' + members.map((id) => {
+      const mate = charactersById.get(id);
+      const name = mate.name;
       const here = mate.id === c.id;
-      const overlaps = mate.builds.map((plan) => plan.team.filter((member) => member !== name && b.team.includes(member)).length);
-      const mateBuild = overlaps.indexOf(Math.max(...overlaps));
+      const overlaps = mate.builds.map((plan) => plan.team.filter((member) => member !== name && names.includes(member)).length);
+      const paired = mate.builds.findIndex((plan) => plan.lineupKeys?.includes(key));
+      const mateBuild = paired >= 0 ? paired : overlaps.indexOf(Math.max(...overlaps));
       const tag = here ? 'div' : 'button';
       const control = here ? '' : ' type="button" data-teammate="' + mate.id + '" data-mate-build="' + mateBuild + '" aria-label="查看队友' + html(name) + '的配装"';
       return '<' + tag + control + ' class="team-mate' + (here ? ' current' : '') + '" style="' + theme(mate.element) + '"><span class="team-portrait">' +
         '<img src="' + portrait(mate) + '" alt=""><span class="team-element">' + elementImage(mate.element) + '</span></span>' +
         '<strong>' + html(name) + '</strong><span class="team-desc">' + (here ? '当前角色' : mate.element + ' · ' + mate.weapon) + '</span></' + tag + '>';
-    }).join('') + '</div><div class="guide-note">' + icon('users') + '<div><strong>队伍配合</strong><p>' + html(b.teamNote) + '</p></div></div>' +
-      (b.play.steps.length ? sectionTitle('操作顺序') + '<ol class="rotation">' + b.play.steps.map((step) =>
-        '<li><span>' + html(step) + '</span></li>').join('') + '</ol>' : '');
+    }).join('') + '</div>';
+  }
+  function lineupKey(members) { return [...members].sort().join('.'); }
+  function lineupChoices(c) {
+    const builds = c.builds.map((b, i) => ({
+      id:'build-' + i, name:b.name, members:b.team.map((name) => charactersByName.get(name).id), build:b
+    }));
+    const seen = new Set(builds.map((choice) => lineupKey(choice.members)));
+    const extra = [];
+    for (const [id, entry] of lineupsByKey) {
+      if (!entry.members.includes(c.id)) continue;
+      if (seen.has(id)) continue;
+      extra.push({ ...entry, id });
+      seen.add(id);
+    }
+    function relevance(entry) {
+      return (entry.name.includes(c.name) ? 2 : 0) + (entry.focus === c.id ? 1 : 0);
+    }
+    extra.sort((a, b) => relevance(b) - relevance(a));
+    for (const b of c.builds) {
+      for (const team of b.teamAlternatives || []) {
+        const members = team.map((name) => charactersByName.get(name).id);
+        const id = lineupKey(members);
+        if (seen.has(id)) continue;
+        extra.push({ id, members, name:team.filter((name) => name !== c.name).join('、'), source:b.sources?.team || c.source });
+        seen.add(id);
+      }
+    }
+    return builds.concat(extra);
+  }
+  function teamPanel(c, i, lineup) {
+    const choices = lineupChoices(c);
+    const selected = choices.find((item) => item.id === lineup && !item.build) || choices[i];
+    const picker = '<div class="lineup-picker"><label for="lineup-choice">玩法与阵容<span>共 ' + choices.length +
+      ' 套</span></label><div class="lineup-select">' + icon('users') + '<select id="lineup-choice">' + choices.map((item) =>
+      '<option value="' + html(item.id) + '"' + (item === selected ? ' selected' : '') + '>' + html(item.name) + '</option>'
+      ).join('') + '</select>' + icon('chevron') + '</div></div>';
+    const grid = teamGrid(c, selected.members);
+    if (selected.build) {
+      const b = selected.build;
+      return picker + '<div class="play-intro"><strong>推荐玩法</strong><p>' + html(b.play.summary) + '</p></div>' +
+        grid + '<div class="guide-note">' + icon('users') + '<div><strong>队伍配合</strong><p>' + html(b.teamNote) + '</p></div></div>' +
+        (b.play.steps.length ? sectionTitle('操作顺序') + '<ol class="rotation">' + b.play.steps.map((step) =>
+          '<li><span>' + html(step) + '</span></li>').join('') + '</ol>' : '') +
+        guideReference('资料版本 ' + (c.guideVersion || atlas.meta.baseline), b.sources?.team || c.source, '查看配队参考资料');
+    }
+    if (!selected.actions) return picker + grid + guideReference('来自角色攻略的四人示例', selected.source, '查看配队参考资料');
+    const own = selected.members.indexOf(c.id);
+    const others = selected.members.map((id, n) => n === own ? '' :
+      '<div><dt>' + html(charactersById.get(id).name) + '</dt><dd>' + html(selected.actions[n]) + '</dd></div>').join('');
+    return picker + '<div class="play-intro"><strong>队伍打法</strong><p>' + html(selected.plan) + '</p></div>' +
+      '<div class="lineup-role"><strong>' + html(c.name) + '怎么打</strong><p>' + html(selected.actions[own]) + '</p></div>' +
+      grid + '<div class="guide-note">' + icon('info') + '<div><strong>配装与循环</strong><p>' + html(selected.tip) + '</p></div></div>' +
+      sectionTitle('队友分工') + '<dl class="lineup-roles">' + others + '</dl>' +
+      guideReference(selected.adapted ? '依据元素机制搭配 · 大世界示例' : '配队整理于 ' + atlas.meta.lineupUpdated,
+        selected.source, selected.adapted ? '查看角色机制依据' : '查看配队参考资料');
   }
   function constellationPanel(c) {
     if (!c.cons.length) return sectionTitle('推荐命座') + '<p class="panel-intro">这份攻略尚未给出命座投入建议。</p>';
@@ -450,17 +511,21 @@
       button.tabIndex = selected ? 0 : -1;
     });
     const panel = $('guide-panel');
-    const render = { build:() => buildPanel(b), panel:() => statsPanel(b), arms:() => weaponPanel(b), team:() => teamPanel(c,b), cons:() => constellationPanel(c), reruns:() => rerunPanel(c) };
+    const render = { build:() => buildPanel(b), panel:() => statsPanel(b), arms:() => weaponPanel(b), team:() => teamPanel(c,i,state.lineup), cons:() => constellationPanel(c), reruns:() => rerunPanel(c) };
     const reference = tab === 'reruns'
       ? guideReference('祈愿记录更新于 ' + atlas.wishes.updated, atlas.wishes.source, '查看历期祈愿')
       : guideReference('资料版本 ' + (c.guideVersion || atlas.meta.baseline), b.sources?.[tab] || (tab === 'cons' ? c.constellationSource : c.source),
         tab === 'cons' ? '查看命座参考资料' : '查看角色参考资料');
-    panel.innerHTML = render[tab]() + reference;
+    const gearContext = state.teamGuide && ['build', 'panel', 'arms'].includes(tab)
+      ? '<div class="lineup-gear"><strong>' + html(state.teamGuide.name) + '</strong><p>' + html(state.teamGuide.tip) +
+        '</p><span>下方配装基准 · ' + html(b.name) + '</span></div>' : '';
+    panel.innerHTML = gearContext + render[tab]() + (tab === 'team' ? '' : reference);
     panel.setAttribute('aria-labelledby','tab-' + tab);
     panel.scrollTop = 0;
     if (!dialog.open) dialog.showModal();
     if (rebuild) dialog.scrollTop = 0;
-    document.title = c.name + ' · ' + b.name + ' · 提瓦特档案馆';
+    const topic = tab === 'team' && state.teamGuide ? state.teamGuide.name : b.name;
+    document.title = c.name + ' · ' + topic + ' · 提瓦特档案馆';
   }
   function sync() {
     const params = route();
@@ -524,11 +589,18 @@
     const button = event.target.closest('button');
     if (!button) return;
     if (button.dataset.play !== undefined) {
-      setParams({ b:Number(button.dataset.play) || null });
+      setParams({ b:Number(button.dataset.play) || null, l:null });
       $('detail-inner').querySelector('[data-play="' + button.dataset.play + '"]')?.focus({preventScroll:true});
     } else if (button.dataset.tab) setParams({ t:button.dataset.tab === 'build' ? null : button.dataset.tab });
     else if (button.dataset.save) toggleSave(button.dataset.save);
     else if (button.dataset.teammate) openGuide(button.dataset.teammate, Number(button.dataset.mateBuild));
+  });
+  $('detail-dialog').addEventListener('change', (event) => {
+    if (event.target.id !== 'lineup-choice') return;
+    const choice = event.target.value;
+    if (choice.startsWith('build-')) setParams({ b:Number(choice.slice(6)) || null, l:null });
+    else setParams({ l:choice });
+    $('lineup-choice')?.focus({ preventScroll:true });
   });
   $('detail-dialog').addEventListener('keydown', (event) => {
     if (event.target.getAttribute('role') !== 'tab') return;

@@ -222,7 +222,8 @@ def team_options(raw_teams, avatars, own_name):
 
     teams = [[name(uid) for uid in row["members"]] for row in raw_teams]
     return need([team for team in teams if len(team) == len(set(team)) == 4 and
-                 all(team) and own_name in team], "尚无可核对的四人队伍")
+                 all(team) and own_name in team and sum(n.startswith("旅行者·") for n in team) <= 1],
+                "尚无可核对的四人队伍")
 
 
 def collect(key, version, data, now):
@@ -359,9 +360,16 @@ def run(replay=None):
         names = known_names | {pack[0]["name"] for pack in packs.values()}
         invalid = []
         for key, (char, teams, *_) in packs.items():
-            team = next((team for team in teams if set(team) <= names), None)
-            if team:
-                char["builds"][0]["team"] = team
+            complete = {}
+            for team in teams:
+                roster = frozenset(team)
+                if roster <= names:
+                    complete.setdefault(roster, team)
+            if complete:
+                first, *alternatives = complete.values()
+                build = char["builds"][0]
+                build["team"] = first
+                build["teamAlternatives"] = alternatives
             else:
                 invalid.append(key)
         if not invalid:
