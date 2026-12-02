@@ -147,13 +147,21 @@
   function stars(rarity) {
     return '<span class="stars" aria-label="' + rarity + '星">' + '★'.repeat(rarity) + '</span>';
   }
+  function releaseTime(value) {
+    const date = html(value);
+    return '<time datetime="' + date + '">' + date + '</time>';
+  }
   function card({ c, buildIndex }, priority) {
     const b = c.builds[buildIndex];
     const set = mainSets(b)[0];
     const art = c.art ? 'assets/art/' + c.art + '.webp' : portrait(c);
     const type = c.art ? '' : ' is-icon';
+    const dateId = 'card-date-' + c.id;
+    const dateRow = c.released ? '<span class="card-release" id="' + dateId + '"><span>上线日期</span> ' +
+      releaseTime(c.released) + '</span>' : '';
     return '<article class="card" data-id="' + c.id + '" style="' + theme(c.element) + '">' +
-      '<button class="card-open" type="button" data-open="' + c.id + '" data-build="' + buildIndex + '" aria-label="查看' + html(c.name + '的' + b.name + '配装') + '">' +
+      '<button class="card-open" type="button" data-open="' + c.id + '" data-build="' + buildIndex + '" aria-label="查看' + html(c.name + '的' + b.name + '配装') +
+      '"' + (dateRow ? ' aria-describedby="' + dateId + '"' : '') + '>' +
       '<span class="card-visual">' + elementImage(c.element, 'card-watermark') +
       '<img class="card-art' + type + '" src="' + art + '" alt="" loading="' + (priority ? 'eager' : 'lazy') + '" decoding="async">' +
       '<span class="element-medal" title="' + c.element + '">' + elementImage(c.element) + '</span>' +
@@ -161,7 +169,8 @@
       '<span class="card-body"><span class="card-meta"><span class="role">' + html(b.roles[0]) + '</span><span class="sep"></span><span>' +
       (c.element === '共鸣' ? '共鸣' : c.element) + ' · ' + c.weapon + '</span></span>' +
       '<span class="card-set">' + relicImage(set.name) + '<span>' + html(b.set) + '</span></span>' +
-      '<span class="card-key"><span class="key-label">关键词条</span><span class="key-value">' + html(b.key) + '</span></span></span></button>' + favoriteButton(c) + '</article>';
+      '<span class="card-key"><span class="key-label">关键词条</span><span class="key-value">' + html(b.key) + '</span></span>' +
+      dateRow + '</span></button>' + favoriteButton(c) + '</article>';
   }
   function drawCards() {
     const entries = matches.slice(0, limit);
@@ -258,8 +267,7 @@
   }
   function headerForGuide(c, i) {
     const releaseDate = c.released ? '<a class="release-date" href="' + html(c.releaseSource || atlas.meta.releaseSource) +
-      '" target="_blank" rel="noopener" title="查看上线日期来源">上线 <time datetime="' + html(c.released) + '">' +
-      html(c.released) + '</time></a>' : '';
+      '" target="_blank" rel="noopener" title="查看上线日期来源">上线 ' + releaseTime(c.released) + '</a>' : '';
     const buildPicker = c.builds.length > 1
       ? '<div class="build-options" role="group" aria-label="选择玩法">' + c.builds.map((b, n) =>
         '<button type="button" data-play="' + n + '" aria-pressed="' + (n === i) + '">' + html(b.name) + '</button>').join('') + '</div>'

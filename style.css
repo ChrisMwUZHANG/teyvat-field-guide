@@ -131,7 +131,7 @@ h2,h3,p{overflow-wrap:break-word}
 .card-name-block{position:absolute;z-index:2;left:15px;bottom:11px}
 .stars{color:#f2ce85;font-size:.77rem;line-height:1.3;letter-spacing:.1em;white-space:nowrap;text-shadow:0 1px 2px #654d3750}
 .card-name-block .card-name{display:block;font:700 1.55rem/1.25 var(--serif);letter-spacing:.035em;color:#fff9ee;margin:2px 0 0;text-shadow:0 2px 5px #1720318a}
-.card-body{width:100%;padding:11px 14px 14px;flex:1}
+.card-body{display:flex;flex-direction:column;width:100%;padding:11px 14px 14px;flex:1}
 .card-meta{display:flex;align-items:center;gap:7px;color:#c1cedb;line-height:1.4;font-size:.78rem}
 .card-meta .role{color:rgb(var(--pale));background:rgba(var(--rgb),.1);border:1px solid rgba(var(--rgb),.25);border-radius:4px;padding:1px 5px;white-space:nowrap}
 .card-meta .sep{height:11px;width:1px;background:#485364}
@@ -139,9 +139,11 @@ h2,h3,p{overflow-wrap:break-word}
 .card-set{align-items:center;margin:10px 0 0;color:#e0e5eb}
 .card-set img{width:21px;height:21px;object-fit:contain;margin-left:-2px}
 .card-set .icon{color:#bbb594}
-.card-key{margin:5px 0 0}
+.card-key{margin:5px 0 8px}
 .key-label{font-size:.76rem;color:#aebaca;white-space:nowrap}
 .key-value{color:var(--gold-light);font-weight:550}
+.card-release{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:2px 5px;margin-top:auto;padding-top:7px;border-top:1px solid var(--edge);color:var(--muted);font-size:.75rem;line-height:1.4}
+.card-release time{color:#d3dde6;font-variant-numeric:tabular-nums;white-space:nowrap}
 .empty{padding:48px 16px;text-align:center;background:#182231;border:1px dashed #425063;border-radius:12px;color:var(--muted)}
 .empty>.icon{width:30px;height:30px;color:var(--gold)}
 .empty h3{font:700 1.25rem var(--serif);margin:12px 0 8px;color:var(--text)}
