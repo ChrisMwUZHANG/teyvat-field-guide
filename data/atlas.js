@@ -1,4 +1,9 @@
 window.TEYVAT_ATLAS = {
+  "meta": {
+    "version": "7.2",
+    "updated": "2026-12-03",
+    "baseline": "7.2"
+  },
   "characters": [
     {
       "id": "furina",

@@ -1,0 +1,55 @@
+name: 检查新角色与攻略
+
+on:
+  schedule:
+    - cron: '17 12 * * *' # 20:17 Asia/Shanghai
+  workflow_dispatch:
+    inputs:
+      replay:
+        description: 可选：用已收录角色的英文 ID 演练导入
+        type: string
+        required: false
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: teyvat-guide-sync
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          ref: main
+      - name: 演练历史角色
+        if: github.event_name == 'workflow_dispatch' && inputs.replay != ''
+        env:
+          REPLAY: ${{ inputs.replay }}
+        run: python3 scripts/sync_guides.py --replay "$REPLAY"
+      - name: 检查实装角色与攻略
+        run: python3 scripts/sync_guides.py
+      - name: 校验并提交新增资料
+        run: |
+          python3 scripts/atlas_data.py
+          git add -- data/atlas.js assets/portraits assets/weapons assets/sets
+          if ! git diff --cached --quiet; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git commit -m "更新已实装角色的配装、面板与阵容"
+            git push origin HEAD:main
+          fi
+      - name: 将尚未上线的提交交给 Pages
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          revision=$(git rev-parse HEAD)
+          public=$(curl --silent --show-error --fail --location --max-time 25 "https://chrismwuzhang.github.io/teyvat-field-guide/revision.txt?ref=$revision" || true)
+          if [ "$public" != "$revision" ]; then
+            gh workflow run pages.yml --repo "$GITHUB_REPOSITORY" --ref main
+          fi

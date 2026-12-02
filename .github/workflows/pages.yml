@@ -1,0 +1,55 @@
+name: 发布角色图鉴
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: teyvat-production
+  cancel-in-progress: false
+
+jobs:
+  build:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    outputs:
+      current: ${{ steps.branch.outputs.current }}
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - name: 确认提交仍在 main 最新位置
+        id: branch
+        run: |
+          latest=$(git ls-remote --exit-code origin refs/heads/main | cut -f1)
+          if [ "$latest" = "$GITHUB_SHA" ]; then echo 'current=true' >> "$GITHUB_OUTPUT"; fi
+      - name: 校验网页与角色资料
+        if: steps.branch.outputs.current == 'true'
+        run: |
+          node --check app.js
+          python3 -m unittest discover -s scripts -p 'test_*.py'
+          python3 scripts/atlas_data.py
+          mkdir "$RUNNER_TEMP/site"
+          cp -R index.html app.js style.css data assets licenses "$RUNNER_TEMP/site/"
+          git rev-parse HEAD > "$RUNNER_TEMP/site/revision.txt"
+      - uses: actions/upload-pages-artifact@v5.0.0
+        if: steps.branch.outputs.current == 'true'
+        with:
+          path: ${{ runner.temp }}/site
+
+  deploy:
+    needs: build
+    if: needs.build.outputs.current == 'true'
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.pages.outputs.page_url }}
+    steps:
+      - name: 部署到公开网站
+        id: pages
+        uses: actions/deploy-pages@v5.0.1

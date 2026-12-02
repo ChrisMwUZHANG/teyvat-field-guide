@@ -91,6 +91,7 @@
   }
   const index = new Map(atlas.characters.map((c) => [c.id, c.builds.map((b) => searchable(c, b))]));
   const pinyin = new Intl.Collator('zh-CN-u-co-pinyin');
+  const versions = new Intl.Collator('en', { numeric: true });
   function filtered(params) {
     const element = params.get('e');
     const rarity = params.get('r');
@@ -114,7 +115,7 @@
       if (buildIndex >= 0) result.push({ c, buildIndex });
     }
     switch (params.get('s')) {
-      case 'new': result.sort((a, b) => Number(b.c.version) - Number(a.c.version) || b.c.rarity - a.c.rarity || pinyin.compare(a.c.name, b.c.name)); break;
+      case 'new': result.sort((a, b) => versions.compare(b.c.version, a.c.version) || b.c.rarity - a.c.rarity || pinyin.compare(a.c.name, b.c.name)); break;
       case 'name': result.sort((a, b) => pinyin.compare(a.c.name, b.c.name)); break;
       case 'rarity': result.sort((a, b) => b.c.rarity - a.c.rarity); break;
     }
@@ -129,7 +130,10 @@
   }
   function relicImage(name, slot = 'flower') {
     const set = atlas.sets[name];
-    return set ? '<img loading="lazy" src="assets/sets/' + set.key + '-' + slot + '.webp" alt="">' : icon('flower');
+    return set ? '<img loading="lazy" src="assets/sets/' + set.key + '-' + slot + '.' + (set.ext || 'webp') + '" alt="">' : icon('flower');
+  }
+  function portrait(c) {
+    return 'assets/portraits/' + c.portrait + '.' + (c.portraitExt || 'webp');
   }
   function favoriteButton(c, inDetail = false) {
     const marked = saved.has(c.id);
@@ -144,12 +148,12 @@
   function card({ c, buildIndex }, priority) {
     const b = c.builds[buildIndex];
     const set = mainSets(b)[0];
-    const art = c.art ? 'art/' + c.art : 'portraits/' + c.portrait;
+    const art = c.art ? 'assets/art/' + c.art + '.webp' : portrait(c);
     const type = c.art ? '' : ' is-icon';
     return '<article class="card" data-id="' + c.id + '" style="' + theme(c.element) + '">' +
       '<button class="card-open" type="button" data-open="' + c.id + '" data-build="' + buildIndex + '" aria-label="查看' + html(c.name + '的' + b.name + '配装') + '">' +
       '<span class="card-visual">' + elementImage(c.element, 'card-watermark') +
-      '<img class="card-art' + type + '" src="assets/' + art + '.webp" alt="" loading="' + (priority ? 'eager' : 'lazy') + '" decoding="async">' +
+      '<img class="card-art' + type + '" src="' + art + '" alt="" loading="' + (priority ? 'eager' : 'lazy') + '" decoding="async">' +
       '<span class="element-medal" title="' + c.element + '">' + elementImage(c.element) + '</span>' +
       '<span class="card-name-block">' + stars(c.rarity) + '<span class="card-name">' + html(c.name) + '</span></span></span>' +
       '<span class="card-body"><span class="card-meta"><span class="role">' + html(b.roles[0]) + '</span><span class="sep"></span><span>' +
@@ -255,7 +259,7 @@
       : '<strong class="single-play">' + html(c.builds[0].name) + '</strong>';
     return '<header class="detail-banner" style="' + theme(c.element) + '">' +
       '<button type="button" class="close-btn" data-close aria-label="关闭角色档案" autofocus>' + icon('close') + '</button>' +
-      '<div class="detail-portrait"><img src="assets/portraits/' + c.portrait + '.webp" alt=""></div>' +
+      '<div class="detail-portrait"><img src="' + portrait(c) + '" alt=""></div>' +
       '<div class="detail-identity">' + stars(c.rarity) + '<h2 id="guide-name">' + html(c.name) + '</h2>' +
       '<p>' + elementImage(c.element) + html(c.element === '共鸣' ? '元素随旅行者' : c.element + '元素') +
       '<i>·</i>' + html(c.weapon) + '<i>·</i>' + html(c.region) + '</p></div>' + favoriteButton(c, true) + '</header>' +
@@ -298,7 +302,7 @@
   }
   function statsPanel(b) {
     return keyCallout(b) + sectionTitle('毕业面板参考') +
-      '<p class="panel-intro">默认角色与武器 90 级，查看无临时增益的面板。特殊条件见下方说明。</p>' +
+      '<p class="panel-intro">' + html(b.panelBasis || '默认角色与武器 90 级，查看无临时增益的面板。特殊条件见下方说明。') + '</p>' +
       '<dl class="stat-grid">' + b.stats.map(([label, value]) => '<div><dt>' + html(label) + '</dt><dd>' + statValue(value) + '</dd></div>').join('') + '</dl>' +
       '<div class="guide-note">' + icon('info') + '<div><strong>面板适用条件</strong><p>' + html(b.note) + '</p></div></div>';
   }
@@ -307,7 +311,7 @@
       '<section class="weapon-column rarity-' + rarity + '">' + sectionTitle((rarity === 4 ? '四星' : '五星') + '武器') +
       b['weapon' + rarity].map((name) => {
         const w = atlas.weapons[name];
-        return '<div class="weapon-item"><div class="equip-frame"><img src="assets/weapons/' + w.key + '.webp" alt=""></div><div>' +
+        return '<div class="weapon-item"><div class="equip-frame"><img src="assets/weapons/' + w.key + '.' + (w.ext || 'webp') + '" alt=""></div><div>' +
           stars(rarity) + '<h4>' + html(name) + '</h4><span>副属性 · ' + html(w.stat) + '</span></div></div>';
       }).join('') + '</section>').join('') + '</div><div class="guide-note">' + icon('sword') +
       '<div><strong>武器怎么选</strong><p>' + html(b.weaponNote) + '</p></div></div>';
@@ -322,13 +326,14 @@
       const tag = here ? 'div' : 'button';
       const control = here ? '' : ' type="button" data-teammate="' + mate.id + '" data-mate-build="' + mateBuild + '" aria-label="查看队友' + html(name) + '的配装"';
       return '<' + tag + control + ' class="team-mate' + (here ? ' current' : '') + '" style="' + theme(mate.element) + '"><span class="team-portrait">' +
-        '<img src="assets/portraits/' + mate.portrait + '.webp" alt=""><span class="team-element">' + elementImage(mate.element) + '</span></span>' +
+        '<img src="' + portrait(mate) + '" alt=""><span class="team-element">' + elementImage(mate.element) + '</span></span>' +
         '<strong>' + html(name) + '</strong><span class="team-desc">' + (here ? '当前角色' : mate.element + ' · ' + mate.weapon) + '</span></' + tag + '>';
     }).join('') + '</div><div class="guide-note">' + icon('users') + '<div><strong>队伍配合</strong><p>' + html(b.teamNote) + '</p></div></div>' +
-      sectionTitle('操作顺序') + '<ol class="rotation">' + b.play.steps.map((step) =>
-        '<li><span>' + html(step) + '</span></li>').join('') + '</ol>';
+      (b.play.steps.length ? sectionTitle('操作顺序') + '<ol class="rotation">' + b.play.steps.map((step) =>
+        '<li><span>' + html(step) + '</span></li>').join('') + '</ol>' : '');
   }
   function constellationPanel(c) {
+    if (!c.cons.length) return sectionTitle('推荐命座') + '<p class="panel-intro">这份攻略尚未给出命座投入建议。</p>';
     const ordinals = ['零','一','二','三','四','五','六'];
     return sectionTitle('推荐命座') + '<ul class="constellations" style="' + theme(c.element) + '">' +
       c.cons.map((item) => {
@@ -367,9 +372,9 @@
     });
     const panel = $('guide-panel');
     const render = { build:() => buildPanel(b), panel:() => statsPanel(b), arms:() => weaponPanel(b), team:() => teamPanel(c,b), cons:() => constellationPanel(c) };
-    const sourceUrl = tab === 'cons' ? c.constellationSource : c.source;
+    const sourceUrl = b.sources?.[tab] || (tab === 'cons' ? c.constellationSource : c.source);
     const sourceLabel = tab === 'cons' ? '查看命座参考资料' : '查看角色参考资料';
-    panel.innerHTML = render[tab]() + '<div class="guide-source"><span>资料版本 7.2</span><a target="_blank" rel="noopener" href="' + html(sourceUrl) + '">' + icon('link') + sourceLabel + '</a></div>';
+    panel.innerHTML = render[tab]() + '<div class="guide-source"><span>资料版本 ' + html(c.guideVersion || atlas.meta.baseline) + '</span><a target="_blank" rel="noopener" href="' + html(sourceUrl) + '">' + icon('link') + sourceLabel + '</a></div>';
     panel.setAttribute('aria-labelledby','tab-' + tab);
     panel.scrollTop = 0;
     if (!dialog.open) dialog.showModal();
@@ -388,7 +393,12 @@
     renderGuide(guideState(params));
   }
 
-  $('hero-count').textContent = atlas.characters.length + ' 份角色档案';
+  $('hero-version').textContent = atlas.meta.version;
+  $('data-edition').textContent = '资料版本 ' + atlas.meta.version + ' · 更新于 ' + atlas.meta.updated.replaceAll('-', '.');
+  const travelers = atlas.characters.filter((c) => c.id.startsWith('traveler-')).length;
+  const total = atlas.characters.length;
+  $('hero-count').textContent = total + ' 份角色档案';
+  $('collection-scope').textContent = '已收录 ' + total + ' 份档案，含旅行者的 ' + travelers + ' 种元素形态。男女奇偶共用一份攻略。新角色实装且配装、面板和阵容资料齐全后加入图鉴。';
   $('elements').innerHTML = ['', '火','水','风','雷','草','冰','岩'].map((el) =>
     '<button type="button" class="element-btn" data-element="' + el + '" aria-label="' + (el ? el + '元素' : '全部元素') + '"' +
     (el ? ' style="' + theme(el) + '"' : '') + '>' + (el ? elementImage(el) + el : '全部') + '</button>').join('');

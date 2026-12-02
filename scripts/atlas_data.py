@@ -1,0 +1,104 @@
+"""Read and validate the exact data bundle used by the browser."""
+
+import json
+import re
+from datetime import date
+from pathlib import Path
+from urllib.parse import urlsplit
+
+ROOT = Path(__file__).resolve().parents[1]
+BUNDLE = ROOT / "data/atlas.js"
+PREFIX = "window.TEYVAT_ATLAS = "
+SLOTS = ("flower", "plume", "sands", "goblet", "circlet")
+ROLES = {"站场输出", "后台输出", "治疗", "护盾", "辅助"}
+ELEMENTS = {"风", "岩", "雷", "草", "水", "火", "冰", "共鸣"}
+WEAPONS = {"单手剑", "双手剑", "长柄武器", "弓", "法器"}
+
+
+def read_atlas():
+    text = BUNDLE.read_text(encoding="utf-8").strip()
+    if not text.startswith(PREFIX) or not text.endswith(";"):
+        raise ValueError("图鉴数据不是预期的 JSON 赋值")
+    return json.loads(text[len(PREFIX):-1])
+
+
+def write_atlas(data):
+    temp = BUNDLE.with_suffix(".tmp")
+    temp.write_text(PREFIX + json.dumps(data, ensure_ascii=False, indent=2) + ";\n", encoding="utf-8")
+    temp.replace(BUNDLE)
+
+
+def version_key(version):
+    if not re.fullmatch(r"\d+\.\d+", version):
+        raise ValueError(f"无效版本 {version}")
+    return tuple(map(int, version.split(".")))
+
+
+def validate(data, staging=None):
+    def require(test, message):
+        if not test:
+            raise ValueError(message)
+
+    def link(url):
+        parsed = urlsplit(url)
+        return parsed.scheme == "https" and bool(parsed.hostname)
+
+    def asset(directory, key, ext="webp"):
+        require(re.fullmatch(r"[\w-]+", key) and ext in {"png", "webp"}, f"无效素材名 {key}")
+        path = Path("assets") / directory / (key + "." + ext)
+        require((ROOT / path).is_file() or (staging and (staging / path).is_file()), f"缺少素材 {path}")
+
+    version_key(data["meta"]["version"])
+    date.fromisoformat(data["meta"]["updated"])
+    chars = data["characters"]
+    names = {c["name"] for c in chars}
+    require(chars and len(chars) == len(names) == len({c["id"] for c in chars}), "角色名称或 ID 重复")
+    for item in data["sets"].values():
+        for slot in SLOTS:
+            asset("sets", item["key"] + "-" + slot, item.get("ext", "webp"))
+    for item in data["weapons"].values():
+        asset("weapons", item["key"], item.get("ext", "webp"))
+    for c in chars:
+        tag = c["name"]
+        require(re.fullmatch(r"[a-z0-9-]+", c["id"]), f"{tag} ID 无效")
+        require(c["element"] in ELEMENTS and c["weapon"] in WEAPONS and c["rarity"] in (4, 5), tag)
+        require(c["builds"] and link(c["source"]) and link(c["constellationSource"]), f"{tag} 缺少玩法或来源")
+        if "releaseSource" in c:
+            require(link(c["releaseSource"]), f"{tag} 实装来源无效")
+        version_key(c["version"])
+        version_key(c.get("guideVersion", data["meta"]["baseline"]))
+        asset("portraits", c["portrait"], c.get("portraitExt", "webp"))
+        if c.get("art"):
+            asset("art", c["art"])
+        for build in c["builds"]:
+            require(set(build["roles"]) <= ROLES and build["roles"], f"{tag} 定位无效")
+            for field in ("name", "sands", "goblet", "circlet", "key", "priority", "note"):
+                require(isinstance(build[field], str) and build[field].strip(), f"{tag} 缺少 {field}")
+            pieces = []
+            for part in build["set"].split("+"):
+                choice = re.fullmatch(r"(.+?)\s+([24])件", part.strip())
+                require(choice and choice[1] in data["sets"], f"{tag} 套装无效 {part}")
+                pieces.append(int(choice[2]))
+            require(pieces in ([4], [2, 2]), f"{tag} 套装件数无效")
+            stats = build["stats"]
+            require(stats and all(len(s) == 2 and all(isinstance(x, str) and x.strip() for x in s) for s in stats)
+                    and any(re.search(r"\d", value) for _, value in stats), f"{tag} 面板无效")
+            team = build["team"]
+            require(len(team) == len(set(team)) == 4 and tag in team and set(team) <= names, f"{tag} 阵容无效 {team}")
+            for rank in (4, 5):
+                picks = build[f"weapon{rank}"]
+                require(picks and all(w in data["weapons"] and data["weapons"][w]["rarity"] == rank and
+                                      data["weapons"][w]["type"] == c["weapon"] for w in picks),
+                        f"{tag} {rank} 星武器不匹配")
+            require(isinstance(build["play"]["steps"], list) and build["play"]["summary"], f"{tag} 玩法说明无效")
+            require(all(link(url) for url in build.get("sources", {}).values()), f"{tag} 攻略来源无效")
+        for con in c["cons"]:
+            require((con["level"] is None or con["level"] in range(7)) and con["text"], f"{tag} 命座无效")
+            if con.get("icon"):
+                asset("cons", con["icon"])
+
+
+if __name__ == "__main__":
+    atlas = read_atlas()
+    validate(atlas)
+    print(f"通过校验：{len(atlas['characters'])} 份角色档案，{sum(len(c['builds']) for c in atlas['characters'])} 套玩法")

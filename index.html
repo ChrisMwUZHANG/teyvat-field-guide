@@ -55,7 +55,7 @@
         <p class="overline"><span></span><svg class="icon"><use href="#i-spark"/></svg><span lang="en">GENSHIN IMPACT</span></p>
         <h1 id="page-title">角色养成图鉴</h1>
         <p class="hero-summary">圣遗物词条、毕业面板、武器、配队与命座。</p>
-        <div class="hero-meta"><span class="version"><span class="version-gem"></span>版本 <b>7.2</b></span><span class="meta-rule"></span><span><svg class="icon"><use href="#i-layer"/></svg><span id="hero-count">全角色收录</span></span></div>
+        <div class="hero-meta"><span class="version"><span class="version-gem"></span>版本 <b id="hero-version"></b></span><span class="meta-rule"></span><span><svg class="icon"><use href="#i-layer"/></svg><span id="hero-count">全角色收录</span></span></div>
       </div>
       <button type="button" class="featured-link" id="featured-open" aria-label="查看温迪的配装"><img src="assets/elements/anemo.png" width="20" height="20" alt="">风色诗人 <b>温迪</b></button>
       <i class="hero-corner corner-tl" aria-hidden="true"></i><i class="hero-corner corner-br" aria-hidden="true"></i>
@@ -89,16 +89,16 @@
       <div class="load-row" id="load-row" hidden><button type="button" id="load-more" class="secondary-btn">查看更多角色</button><span id="page-count"></span></div>
     </section>
   </main>
-  <footer class="wrap footer"><span class="footer-brand"><svg class="icon"><use href="#i-compass"/></svg>提瓦特档案馆</span><span>资料版本 7.2 <i>·</i> 更新于 2026.12.03</span><button type="button" id="footer-info">资料来源</button></footer>
+  <footer class="wrap footer"><span class="footer-brand"><svg class="icon"><use href="#i-compass"/></svg>提瓦特档案馆</span><span id="data-edition"></span><button type="button" id="footer-info">资料来源</button></footer>
   <dialog id="detail-dialog" class="dialog guide-dialog" aria-labelledby="guide-name"><div id="detail-inner"></div></dialog>
   <dialog id="info-dialog" class="dialog info-dialog" aria-labelledby="info-title">
     <div class="info-content">
       <button type="button" class="close-btn" id="about-close" aria-label="关闭图鉴说明"><svg class="icon"><use href="#i-close"/></svg></button>
       <p class="dialog-overline" lang="en">TEYVAT ARCHIVE</p><h2 id="info-title">图鉴说明</h2>
-      <div class="info-block"><h3>收录范围</h3><p>截至 2026 年 12 月 3 日的 7.2 版本。收录 122 位常规角色、旅行者的七种元素形态，以及男女奇偶共用的一份大世界攻略，共 130 份档案。</p></div>
+      <div class="info-block"><h3>收录范围</h3><p id="collection-scope"></p></div>
       <div class="info-block"><h3>怎样看毕业面板</h3><p>以角色和武器 90 级、五星圣遗物 +20 为基准，四星套装按 +16。默认查看单人、非战斗、无临时增益的面板。队伍共鸣、武器层数、套装触发效果等特殊条件写在对应玩法里。</p><p>区间是这套玩法的培养参考。先达到关键词条和循环需要的充能，再按武器分配其余词条。各项上限可分别参考。「双暴」指暴击率和暴击伤害。</p></div>
       <div class="info-block"><h3>资料来源</h3><p>角色实装情况依据版本公告，基础资料与道具名称参考游戏数据库。配装参考攻略与技能机制整理，具体参考链接见各角色档案。</p>
-      <div class="source-links"><a href="https://ys.mihoyo.com/main/news/detail/167205" target="_blank" rel="noopener">原神官方 7.2 公告</a><a href="https://github.com/theBowja/genshin-db" target="_blank" rel="noopener">Genshin DB</a><a href="https://keqingmains.com/" target="_blank" rel="noopener">KQM 角色攻略</a></div></div>
+      <div class="source-links"><a href="https://ys.mihoyo.com/main/news" target="_blank" rel="noopener">原神官方公告</a><a href="https://github.com/theBowja/genshin-db" target="_blank" rel="noopener">Genshin DB</a><a href="https://keqingmains.com/" target="_blank" rel="noopener">KQM 角色攻略</a><a href="https://aurumgg.com/genshin/builds/" target="_blank" rel="noopener">Aurum 配装资料</a></div></div>
       <div class="credit">角色及装备图像版权归米哈游 / HoYoverse 所有。<a href="https://hdqwalls.com/wallpaper/3440x1440/moon-over-monstadt-genshin-impact-5k" target="_blank" rel="noopener">蒙德风景图源</a></div>
     </div>
   </dialog>
