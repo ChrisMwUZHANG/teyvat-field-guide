@@ -2,6 +2,8 @@
 
 [打开在线图鉴](https://chrismwuzhang.github.io/teyvat-field-guide/)
 
+角色图鉴和收藏默认先列五星，再列四星。同星级按首次可获取的日期从早到晚排列，同一天上线的角色按中文名拼音排列。也可切换为最新上线优先。角色详情中的上线日期可点开查看来源。
+
 按元素、星级、武器和定位筛选角色，也可以搜索角色别名、圣遗物、武器或词条。首页显示当前收录数量、资料版本和最近一次内容更新日期。
 
 每套玩法包含圣遗物主副词条、毕业面板、四星与五星武器及四人配队。有实测资料的角色也提供操作顺序和命座建议。毕业面板的等级、武器和增益条件见对应玩法。
@@ -14,7 +16,7 @@
 
 ## 按需更新新角色
 
-需要更新时，在对话中说“更新图鉴”即可。手动启动后，更新程序比对 Genshin DB 的角色名单与已开始的角色祈愿，非祈愿角色也可通过角色百科的实装记录确认。中文装备名、类型和星级取自游戏数据，配装、带条件的面板目标和四人阵容来自对应角色的实装后攻略。每份档案可查看参考链接。[Genshin DB](https://github.com/theBowja/genshin-db) · [祈愿日历](https://github.com/MadeBaruna/paimon-moe/blob/main/src/data/banners.js) · [Aurum 攻略](https://aurumgg.com/genshin/builds/)
+需要更新时，在对话中说“更新图鉴”即可。手动启动后，更新程序比对 Genshin DB 的角色名单，优先按角色正式可获取的日期判断实装情况，缺少这项记录时参考已开启的角色祈愿。中文装备名、类型和星级取自游戏数据，配装、带条件的面板目标和四人阵容来自对应角色的实装后攻略。每份档案可查看参考链接。[角色实装日期](https://genshin-impact.fandom.com/wiki/Character/List) · [Genshin DB](https://github.com/theBowja/genshin-db) · [祈愿日历](https://github.com/MadeBaruna/paimon-moe/blob/main/src/data/banners.js) · [Aurum 攻略](https://aurumgg.com/genshin/builds/)
 
 资料齐全后，更新任务向 `main` 提交图鉴资料与素材，并触发网站发布。缺少面板、队友或必要装备时，运行摘要列出原因，等下次手动更新时再核对。相同资料仅提交一次。每次成功部署都可通过网站的 `revision.txt` 核对提交版本。[查看更新记录](https://github.com/ChrisMwUZHANG/teyvat-field-guide/actions/workflows/sync.yml) · [查看发布记录](https://github.com/ChrisMwUZHANG/teyvat-field-guide/actions/workflows/pages.yml)
 

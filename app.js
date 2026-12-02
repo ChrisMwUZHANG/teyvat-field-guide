@@ -91,8 +91,7 @@
   }
   const index = new Map(atlas.characters.map((c) => [c.id, c.builds.map((b) => searchable(c, b))]));
   const pinyin = new Intl.Collator('zh-CN-u-co-pinyin');
-  const versions = new Intl.Collator('en', { numeric: true });
-  function filtered(params) {
+  function filtered(params, sortOrder) {
     const element = params.get('e');
     const rarity = params.get('r');
     const weapon = params.get('w');
@@ -114,12 +113,14 @@
       });
       if (buildIndex >= 0) result.push({ c, buildIndex });
     }
-    switch (params.get('s')) {
-      case 'new': result.sort((a, b) => versions.compare(b.c.version, a.c.version) || b.c.rarity - a.c.rarity || pinyin.compare(a.c.name, b.c.name)); break;
-      case 'name': result.sort((a, b) => pinyin.compare(a.c.name, b.c.name)); break;
-      case 'rarity': result.sort((a, b) => b.c.rarity - a.c.rarity); break;
-    }
-    return result;
+    return result.sort(({ c: a }, { c: b }) => {
+      if (a.rarity !== b.rarity) return b.rarity - a.rarity;
+      if (sortOrder !== 'name') {
+        const byDate = (a.released || '').localeCompare(b.released || '');
+        if (byDate) return sortOrder === 'new' ? -byDate : byDate;
+      }
+      return pinyin.compare(a.name, b.name);
+    });
   }
   function mainSets(b) {
     return b.set.split('+').map((value) => {
@@ -183,14 +184,16 @@
     if ($('search').value !== query) $('search').value = query;
     $('clear-query').hidden = !query;
     for (const [id, key] of [['rarity','r'],['weapon','w'],['role','p']]) $(id).value = params.get(key) || '';
-    $('sort').value = params.get('s') || 'atlas';
+    const requestedSort = params.get('s');
+    const sortOrder = ['new', 'name'].includes(requestedSort) ? requestedSort : 'atlas';
+    $('sort').value = sortOrder;
     $('reset').disabled = !active;
     $('elements').querySelectorAll('button').forEach((button) => {
       const selected = button.dataset.element === (params.get('e') || '');
       button.classList.toggle('selected', selected);
       button.setAttribute('aria-pressed', String(selected));
     });
-    matches = filtered(params);
+    matches = filtered(params, sortOrder);
     $('result-count').textContent = matches.length + ' 份';
     updateBookmarksNav();
     drawCards();
@@ -253,6 +256,9 @@
     return { c, b:c.builds[i], i, tab };
   }
   function headerForGuide(c, i) {
+    const releaseDate = c.released ? '<a class="release-date" href="' + html(c.releaseSource || atlas.meta.releaseSource) +
+      '" target="_blank" rel="noopener" title="查看上线日期来源">上线 <time datetime="' + html(c.released) + '">' +
+      html(c.released) + '</time></a>' : '';
     const buildPicker = c.builds.length > 1
       ? '<div class="build-options" role="group" aria-label="选择玩法">' + c.builds.map((b, n) =>
         '<button type="button" data-play="' + n + '" aria-pressed="' + (n === i) + '">' + html(b.name) + '</button>').join('') + '</div>'
@@ -262,7 +268,7 @@
       '<div class="detail-portrait"><img src="' + portrait(c) + '" alt=""></div>' +
       '<div class="detail-identity">' + stars(c.rarity) + '<h2 id="guide-name">' + html(c.name) + '</h2>' +
       '<p>' + elementImage(c.element) + html(c.element === '共鸣' ? '元素随旅行者' : c.element + '元素') +
-      '<i>·</i>' + html(c.weapon) + '<i>·</i>' + html(c.region) + '</p></div>' + favoriteButton(c, true) + '</header>' +
+      '<i>·</i>' + html(c.weapon) + '<i>·</i>' + html(c.region) + '</p>' + releaseDate + '</div>' + favoriteButton(c, true) + '</header>' +
       '<div class="play-row"><span class="detail-muted">玩法</span>' + buildPicker + '</div>' +
       '<div class="detail-tabs" role="tablist" aria-label="配装分类">' + tabs.map(([id, title, symbol, shortTitle]) =>
         '<button type="button" role="tab" id="tab-' + id + '" data-tab="' + id + '" aria-label="' + title + '" aria-controls="guide-panel">' +

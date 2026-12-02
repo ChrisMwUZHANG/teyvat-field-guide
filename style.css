@@ -192,6 +192,8 @@ body:has(dialog[open]){overflow:hidden}
 .detail-identity p{display:flex;align-items:center;flex-wrap:wrap;gap:7px;color:#d7e1e9;font-size:.82rem;margin:0}
 .detail-identity p img,.detail-identity p .icon{width:17px;height:17px;object-fit:contain}
 .detail-identity i{color:#98a8b9;font-style:normal}
+.detail-identity .release-date{display:inline-block;margin-top:3px;font-size:.74rem;color:#b5c5d2;font-variant-numeric:tabular-nums}
+.detail-identity .release-date:hover,.detail-identity .release-date:focus-visible{color:var(--gold);text-decoration:underline}
 .bookmark-detail{display:inline-flex;align-items:center;gap:5px;position:absolute;bottom:14px;right:16px;border:1px solid #536070;border-radius:6px;background:#1925339c;color:#ccd6e2;padding:4px 8px;font-size:.78rem}
 .play-row{display:flex;align-items:center;gap:12px;padding:13px 24px 11px;flex:0 0 auto}
 .detail-muted,.row-label{color:var(--muted);font-size:.83rem;white-space:nowrap}

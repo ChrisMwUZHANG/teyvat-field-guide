@@ -1,6 +1,7 @@
 """Regression checks for release dates, missing guides and repeat scans."""
 
 import copy
+import json
 import unittest
 from contextlib import ExitStack, redirect_stdout
 from datetime import datetime
@@ -13,9 +14,18 @@ import sync_guides as sync
 class SyncTests(unittest.TestCase):
     def test_future_wish_is_not_a_release(self):
         future = datetime(2099, 1, 1, 18, tzinfo=sync.ASIA)
-        with patch.object(sync, "banner_starts", return_value={"mitya": future}), patch.object(sync, "revision", return_value="test"):
-            with self.assertRaisesRegex(sync.Pending, "尚未到实装时间"):
+        with patch.object(sync, "banner_starts", return_value={"mitya": future}), patch.object(sync, "playable_release", return_value=None):
+            with patch.object(sync, "revision", return_value="test"), self.assertRaisesRegex(sync.Pending, "尚未到实装时间"):
                 sync.release("mitya", "Mitya", future.replace(hour=12))
+
+    def test_obtainable_before_first_featured_wish(self):
+        first_wish = datetime(2025, 9, 30, 18, tzinfo=sync.ASIA)
+        text = "|type = Playable\n|releaseDate = 2025-09-10 11:00:00 GMT+8\n"
+        wiki = json.dumps({"parse": {"wikitext": {"*": text}}}).encode()
+        with patch.object(sync, "banner_starts", return_value={"aino": first_wish}), patch.object(sync, "get", return_value=wiki):
+            released, source = sync.release("aino", "Aino", first_wish.replace(day=11))
+        self.assertEqual(released.isoformat(), "2025-09-10")
+        self.assertIn("/wiki/Aino", source)
 
     def test_targets_keep_constellation_condition(self):
         self.assertEqual(sync.panel_targets([{"label": "Energy Recharge", "value": "130% ~ 150% / 100% (At C1)"}]),

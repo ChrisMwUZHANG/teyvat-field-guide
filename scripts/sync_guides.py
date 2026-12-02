@@ -126,24 +126,38 @@ def banner_starts():
     return begins
 
 
+def playable_release(english):
+    query = urlencode(dict(action="parse", page=english, prop="wikitext", format="json", redirects=1))
+    payload = json.loads(get("https://genshin-impact.fandom.com/api.php?" + query))
+    wiki = payload.get("parse", {}).get("wikitext", {}).get("*", "")
+    if not re.search(r"(?im)^\|type[ \t]*=[ \t]*Playable[ \t]*$", wiki):
+        return None
+    match = re.search(r"(?im)^\|releaseDate[ \t]*=[ \t]*(\d{4}-\d\d-\d\d)(?:[ \t]+(\d\d:\d\d:\d\d))?(?:[ \t]+GMT[ \t]*\+8)?[ \t]*$", wiki)
+    if match:
+        return date.fromisoformat(match[1]), match[2]
+    return None
+
+
 def release(key, english, now):
     try:
-        when = banner_starts().get(normalized(key))
+        banner = banner_starts().get(normalized(key))
     except (Pending, OSError):
-        when = None
-    if when:
-        source = f"https://github.com/{WISHES}/blob/{revision(WISHES)}/src/data/banners.js"
-    else:
-        # Also covers characters first obtained outside a wish.
-        endpoint = "https://genshin-impact.fandom.com/api.php?"
-        query = urlencode(dict(action="parse", page=english, prop="wikitext", format="json", redirects=1))
-        payload = json.loads(get(endpoint + query))
-        wiki = payload.get("parse", {}).get("wikitext", {}).get("*", "")
-        need(re.search(r"(?im)^\|type\s*=\s*Playable\s*$", wiki), "尚无正式可玩记录")
-        stamp = re.search(r"(?im)^\|releaseDate\s*=\s*(\d{4}-\d\d-\d\d) (\d\d:\d\d:\d\d) GMT\+8\s*$", wiki)
-        need(stamp, "缺少可核对的实装日期")
-        when = datetime.fromisoformat(" ".join(stamp.groups())).replace(tzinfo=ASIA)
+        banner = None
+    try:
+        playable = playable_release(english)
+    except (OSError, ValueError):
+        playable = None
+    if playable:
+        # A quest reward or standard-wish character may predate its first featured banner.
+        day, clock = playable
+        if not clock and banner and banner.date() == day:
+            when = banner
+        else:
+            when = datetime.fromisoformat(f"{day} {clock or '23:59:59'}").replace(tzinfo=ASIA)
         source = "https://genshin-impact.fandom.com/wiki/" + quote(english.replace(" ", "_"), safe="")
+    else:
+        when = need(banner, "缺少可核对的实装日期")
+        source = f"https://github.com/{WISHES}/blob/{revision(WISHES)}/src/data/banners.js"
     need(when <= now, "尚未到实装时间 " + when.date().isoformat())
     return when.date(), source
 

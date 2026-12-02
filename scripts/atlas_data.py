@@ -50,6 +50,7 @@ def validate(data, staging=None):
 
     version_key(data["meta"]["version"])
     date.fromisoformat(data["meta"]["updated"])
+    require(link(data["meta"]["releaseSource"]), "缺少上线日期来源")
     chars = data["characters"]
     names = {c["name"] for c in chars}
     require(chars and len(chars) == len(names) == len({c["id"] for c in chars}), "角色名称或 ID 重复")
@@ -65,6 +66,9 @@ def validate(data, staging=None):
         require(c["builds"] and link(c["source"]) and link(c["constellationSource"]), f"{tag} 缺少玩法或来源")
         if "releaseSource" in c:
             require(link(c["releaseSource"]), f"{tag} 实装来源无效")
+        released = c.get("released", "")
+        require(isinstance(released, str) and re.fullmatch(r"\d{4}-\d{2}-\d{2}", released), f"{tag} 上线日期须为 YYYY-MM-DD")
+        date.fromisoformat(released)
         version_key(c["version"])
         version_key(c.get("guideVersion", data["meta"]["baseline"]))
         asset("portraits", c["portrait"], c.get("portraitExt", "webp"))
