@@ -26,6 +26,7 @@
     '宗室套': '昔日宗室之仪', '剧团套': '黄金剧团', '猎人套': '逐影猎人'
   };
   const pageSize = 24;
+  const defaultSort = 'new';
   const bookmarkKey = 'teyvat-atlas:bookmarks:v1';
   const sessionId = String(Math.random());
   let limit = pageSize;
@@ -117,7 +118,7 @@
       if (a.rarity !== b.rarity) return b.rarity - a.rarity;
       if (sortOrder !== 'name') {
         const byDate = (a.released || '').localeCompare(b.released || '');
-        if (byDate) return sortOrder === 'new' ? -byDate : byDate;
+        if (byDate) return sortOrder === 'old' ? byDate : -byDate;
       }
       return pinyin.compare(a.name, b.name);
     });
@@ -185,7 +186,7 @@
     $('clear-query').hidden = !query;
     for (const [id, key] of [['rarity','r'],['weapon','w'],['role','p']]) $(id).value = params.get(key) || '';
     const requestedSort = params.get('s');
-    const sortOrder = ['new', 'name'].includes(requestedSort) ? requestedSort : 'atlas';
+    const sortOrder = ['old', 'name'].includes(requestedSort) ? requestedSort : defaultSort;
     $('sort').value = sortOrder;
     $('reset').disabled = !active;
     $('elements').querySelectorAll('button').forEach((button) => {
@@ -416,7 +417,10 @@
   $('search').addEventListener('compositionend', () => setParams({q:$('search').value}));
   $('clear-query').addEventListener('click', () => { setParams({q:null}); $('search').focus(); });
   for (const [id, key] of [['rarity','r'],['weapon','w'],['role','p'],['sort','s']]) {
-    $(id).addEventListener('change', () => setParams({[key]:$(id).value === 'atlas' ? null : $(id).value}));
+    $(id).addEventListener('change', () => {
+      const value = $(id).value;
+      setParams({[key]: id === 'sort' && value === defaultSort ? null : value});
+    });
   }
   $('nav-all').addEventListener('click', () => navigate(false));
   $('nav-saved').addEventListener('click', () => navigate(true));
