@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0c1320">
+  <meta name="description" content="原神全角色养成图鉴。筛选角色，查询圣遗物主副词条、毕业面板、四星与五星武器、玩法、阵容及命座建议。">
+  <title>角色养成图鉴 · 提瓦特档案馆</title>
+  <link rel="icon" type="image/svg+xml" href="assets/compass.svg">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="data/atlas.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" class="icon-sprite">
+    <symbol id="i-compass" viewBox="0 0 40 40"><circle cx="20" cy="20" r="14.1" fill="none" stroke="currentColor" stroke-width=".9"/><circle cx="20" cy="20" r="11.1" fill="none" stroke="currentColor" stroke-width=".7" stroke-dasharray="1 4.2"/><path fill="currentColor" stroke="none" d="m20 0 3.2 14.2L32 8l-6.2 8.8L40 20l-14.2 3.2L32 32l-8.8-6.2L20 40l-3.2-14.2L8 32l6.2-8.8L0 20l14.2-3.2L8 8l8.8 6.2z"/><path d="m20 8 2.2 9.8L32 20l-9.8 2.2L20 32l-2.2-9.8L8 20l9.8-2.2z" fill="#121c2b" stroke="none"/><path d="m20 15 5 5-5 5-5-5z" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M3 5.7c3.3-1.3 6.3-.8 9 1v13c-2.8-1.9-5.8-2.2-9-1V5.7Zm18 0c-3.3-1.3-6.3-.8-9 1v13c2.8-1.9 5.8-2.2 9-1V5.7Z"/></symbol>
+    <symbol id="i-bookmark" viewBox="0 0 24 24"><path d="M6.4 4.4a1.3 1.3 0 0 1 1.3-1.3h8.6a1.3 1.3 0 0 1 1.3 1.3v16l-5.6-3.7-5.6 3.7Z"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 10.7v5.6m0-9.1v.1"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.9" cy="10.9" r="6.6"/><path d="m16 16 4.7 4.7"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m6.5 6.5 11 11m0-11-11 11"/></symbol>
+    <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M3 7h9m4 0h5M3 17h4m4 0h10"/><circle cx="14" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></symbol>
+    <symbol id="i-reset" viewBox="0 0 24 24"><path d="M3 10a8.7 8.7 0 1 1 .6 6m-.6-11v5h5"/></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m7.5 10 4.5 4.5 4.5-4.5"/></symbol>
+    <symbol id="i-layer" viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5 9-5Zm-9 9.2 9 5 9-5m-18 4.1 9 5 9-5"/></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M2.5 19.7v-1.6A5.3 5.3 0 0 1 7.8 13h2.4a5.3 5.3 0 0 1 5.3 5.1v1.6m.3-14.5c3.6.3 4.2 5.2 1 6.5m1.2 2c2.3.6 3.6 2.1 3.6 4.6v1.4"/></symbol>
+    <symbol id="i-flower" viewBox="0 0 24 24"><path d="M12 9c-5.5-6.7 2.8-10.1 2.5-2.8 6-4.4 9.8 2.7 2.6 5.1 7 3.8 1.7 9.8-3.5 4.8.3 8-7.8 6.8-7-1-6.9 1.9-8-6.7-.9-6.4L9 9.9"/><circle cx="12" cy="12" r="2.3"/></symbol>
+    <symbol id="i-gem" viewBox="0 0 24 24"><path d="m12 2.5 8.5 9.5-8.5 9.5L3.5 12 12 2.5Z"/><path d="m12 8 3.3 4-3.3 4-3.3-4L12 8Z"/></symbol>
+    <symbol id="i-spark" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 1.5c1.7 6.6 3.9 8.8 10.5 10.5-6.6 1.7-8.8 3.9-10.5 10.5C10.3 15.9 8.1 13.7 1.5 12 8.1 10.3 10.3 8.1 12 1.5Z"/></symbol>
+    <symbol id="i-sort" viewBox="0 0 24 24"><path d="M4 6h15M4 12h11M4 18h7"/></symbol>
+    <symbol id="i-stats" viewBox="0 0 24 24"><path d="M3 20h18M5.5 16.5v-5m6.5 5v-12m6.5 12v-8"/></symbol>
+    <symbol id="i-sword" viewBox="0 0 24 24"><path d="m6.5 17.5 3-3m-5-2 7 7M4 20l2.3-2.3M8 13l9.6-9.6L21 3l-.4 3.4L11 16"/></symbol>
+    <symbol id="i-link" viewBox="0 0 24 24"><path d="m9.7 14.3 4.6-4.6m-5.6 3.7-1.2 1.2a3.1 3.1 0 0 0 4.4 4.4l3.2-3.2a3.1 3.1 0 0 0 0-4.4m.3-.9 1.2-1.2a3.1 3.1 0 1 0-4.4-4.4L9 8.1a3.1 3.1 0 0 0 0 4.4"/></symbol>
+  </svg>
+  <a class="skip-link" href="#catalog-heading">跳到角色列表</a>
+  <header class="topbar">
+    <div class="wrap main-nav">
+      <a class="brand" href="#" id="brand-home" aria-label="提瓦特档案馆首页">
+        <svg class="brand-mark" aria-hidden="true"><use href="#i-compass"/></svg>
+        <span><strong>提瓦特档案馆</strong><small lang="en">TEYVAT ARCHIVE</small></span>
+      </a>
+      <nav class="primary-nav" aria-label="主导航">
+        <button type="button" id="nav-all" class="nav-item active" aria-pressed="true"><svg class="icon"><use href="#i-book"/></svg><span>角色图鉴</span></button>
+        <button type="button" id="nav-saved" class="nav-item" aria-pressed="false"><svg class="icon"><use href="#i-bookmark"/></svg><span>我的收藏</span><span id="saved-count" class="saved-count" hidden></span></button>
+      </nav>
+      <button id="about-open" type="button" class="about-open" aria-label="图鉴说明"><svg class="icon"><use href="#i-info"/></svg><span>图鉴说明</span></button>
+    </div>
+  </header>
+  <main class="wrap">
+    <section class="hero" aria-labelledby="page-title">
+      <div class="hero-landscape"></div><div class="hero-orbit" aria-hidden="true"></div>
+      <img class="hero-figure" src="assets/venti-feature.webp" alt="" fetchpriority="high">
+      <div class="hero-vignette"></div>
+      <div class="hero-copy">
+        <p class="overline"><span></span><svg class="icon"><use href="#i-spark"/></svg><span lang="en">GENSHIN IMPACT</span></p>
+        <h1 id="page-title">角色养成图鉴</h1>
+        <p class="hero-summary">圣遗物词条、毕业面板、武器、配队与命座。</p>
+        <div class="hero-meta"><span class="version"><span class="version-gem"></span>版本 <b>7.2</b></span><span class="meta-rule"></span><span><svg class="icon"><use href="#i-layer"/></svg><span id="hero-count">全角色收录</span></span></div>
+      </div>
+      <button type="button" class="featured-link" id="featured-open" aria-label="查看温迪的配装"><img src="assets/elements/anemo.png" width="20" height="20" alt="">风色诗人 <b>温迪</b></button>
+      <i class="hero-corner corner-tl" aria-hidden="true"></i><i class="hero-corner corner-br" aria-hidden="true"></i>
+    </section>
+    <section class="filter-panel" aria-label="筛选角色">
+      <div class="filter-top">
+        <div class="search-box">
+          <svg class="icon"><use href="#i-search"/></svg>
+          <input id="search" type="search" placeholder="搜索角色、圣遗物、武器或词条" aria-label="搜索角色、圣遗物、武器或词条" autocomplete="off" spellcheck="false">
+          <button id="clear-query" type="button" aria-label="清除搜索" hidden><svg class="icon"><use href="#i-close"/></svg></button>
+        </div>
+        <div class="select-group">
+          <label class="select-field"><span class="sr-only">星级</span><select id="rarity"><option value="">全部星级</option><option value="5">五星</option><option value="4">四星</option></select><svg class="icon"><use href="#i-chevron"/></svg></label>
+          <label class="select-field"><span class="sr-only">武器类型</span><select id="weapon"><option value="">全部武器</option><option>单手剑</option><option>双手剑</option><option>长柄武器</option><option>法器</option><option>弓</option></select><svg class="icon"><use href="#i-chevron"/></svg></label>
+          <label class="select-field"><span class="sr-only">角色定位</span><select id="role"><option value="">全部定位</option><option>站场输出</option><option>后台输出</option><option>辅助</option><option>治疗</option><option>护盾</option></select><svg class="icon"><use href="#i-chevron"/></svg></label>
+        </div>
+      </div>
+      <div class="element-row">
+        <span class="filter-caption"><svg class="icon"><use href="#i-sliders"/></svg>元素</span>
+        <div class="elements" id="elements" role="group" aria-label="元素筛选"></div>
+        <button type="button" class="reset" id="reset" disabled><svg class="icon"><use href="#i-reset"/></svg><span>重置</span></button>
+      </div>
+    </section>
+    <section class="catalog" aria-labelledby="catalog-heading">
+      <div class="section-head">
+        <div class="section-title"><span class="heading-mark" aria-hidden="true"></span><h2 id="catalog-heading" tabindex="-1">角色档案</h2><span class="result-count" id="result-count" aria-live="polite"></span></div>
+        <label class="sort-field"><svg class="icon"><use href="#i-sort"/></svg><span class="sr-only">角色排序</span><select id="sort"><option value="atlas">图鉴排序</option><option value="new">最新实装</option><option value="name">名称拼音</option><option value="rarity">星级优先</option></select><svg class="icon sort-chevron"><use href="#i-chevron"/></svg></label>
+      </div>
+      <div id="cards" class="cards" aria-label="角色列表"></div>
+      <div id="empty" class="empty" hidden></div>
+      <div class="load-row" id="load-row" hidden><button type="button" id="load-more" class="secondary-btn">查看更多角色</button><span id="page-count"></span></div>
+    </section>
+  </main>
+  <footer class="wrap footer"><span class="footer-brand"><svg class="icon"><use href="#i-compass"/></svg>提瓦特档案馆</span><span>资料版本 7.2 <i>·</i> 更新于 2026.12.03</span><button type="button" id="footer-info">资料来源</button></footer>
+  <dialog id="detail-dialog" class="dialog guide-dialog" aria-labelledby="guide-name"><div id="detail-inner"></div></dialog>
+  <dialog id="info-dialog" class="dialog info-dialog" aria-labelledby="info-title">
+    <div class="info-content">
+      <button type="button" class="close-btn" id="about-close" aria-label="关闭图鉴说明"><svg class="icon"><use href="#i-close"/></svg></button>
+      <p class="dialog-overline" lang="en">TEYVAT ARCHIVE</p><h2 id="info-title">图鉴说明</h2>
+      <div class="info-block"><h3>收录范围</h3><p>截至 2026 年 12 月 3 日的 7.2 版本。收录 122 位常规角色、旅行者的七种元素形态，以及男女奇偶共用的一份大世界攻略，共 130 份档案。</p></div>
+      <div class="info-block"><h3>怎样看毕业面板</h3><p>以角色和武器 90 级、五星圣遗物 +20 为基准，四星套装按 +16。默认查看单人、非战斗、无临时增益的面板。队伍共鸣、武器层数、套装触发效果等特殊条件写在对应玩法里。</p><p>区间是这套玩法的培养参考。先达到关键词条和循环需要的充能，再按武器分配其余词条。各项上限可分别参考。「双暴」指暴击率和暴击伤害。</p></div>
+      <div class="info-block"><h3>资料来源</h3><p>角色实装情况依据版本公告，基础资料与道具名称参考游戏数据库。配装参考攻略与技能机制整理，具体参考链接见各角色档案。</p>
+      <div class="source-links"><a href="https://ys.mihoyo.com/main/news/detail/167205" target="_blank" rel="noopener">原神官方 7.2 公告</a><a href="https://github.com/theBowja/genshin-db" target="_blank" rel="noopener">Genshin DB</a><a href="https://keqingmains.com/" target="_blank" rel="noopener">KQM 角色攻略</a></div></div>
+      <div class="credit">角色及装备图像版权归米哈游 / HoYoverse 所有。<a href="https://hdqwalls.com/wallpaper/3440x1440/moon-over-monstadt-genshin-impact-5k" target="_blank" rel="noopener">蒙德风景图源</a></div>
+    </div>
+  </dialog>
+  <div class="toast" id="toast" role="status"></div>
+  <noscript>请在浏览器中启用 JavaScript，以使用角色筛选与配装详情。</noscript>
+</body>
+</html>

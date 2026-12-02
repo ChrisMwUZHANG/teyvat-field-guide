@@ -1,0 +1,467 @@
+(() => {
+  'use strict';
+  const atlas = window.TEYVAT_ATLAS;
+  const $ = (id) => document.getElementById(id);
+  const charactersById = new Map(atlas.characters.map((c) => [c.id, c]));
+  const charactersByName = new Map(atlas.characters.map((c) => [c.name, c]));
+  const colors = {
+    '火': ['pyro', '223,116,90', '255,194,165'],
+    '水': ['hydro', '86,153,206', '168,214,248'],
+    '风': ['anemo', '97,179,159', '170,231,210'],
+    '雷': ['electro', '153,124,204', '217,198,249'],
+    '草': ['dendro', '137,162,86', '210,227,159'],
+    '冰': ['cryo', '107,174,189', '192,232,239'],
+    '岩': ['geo', '187,151,81', '242,217,159'],
+    '共鸣': ['', '160,148,192', '223,210,234']
+  };
+  const tabs = [
+    ['build', '圣遗物', 'flower', '圣遗物'], ['panel', '毕业面板', 'stats', '面板'],
+    ['arms', '推荐武器', 'sword', '武器'], ['team', '玩法与阵容', 'users', '玩法配队'],
+    ['cons', '推荐命座', 'spark', '命座']
+  ];
+  const aliases = {
+    '爆伤': '暴击伤害', '暴伤': '暴击伤害', '精通': '精通', '双爆': '双暴',
+    '主c': '站场输出', '副c': '后台输出', '奶妈': '治疗', '草套': '深林的记忆',
+    '风套': '翠绿之影', '绝缘套': '绝缘之旗印', '冰套': '冰风迷途的勇士',
+    '宗室套': '昔日宗室之仪', '剧团套': '黄金剧团', '猎人套': '逐影猎人'
+  };
+  const pageSize = 24;
+  const bookmarkKey = 'teyvat-atlas:bookmarks:v1';
+  const sessionId = String(Math.random());
+  let limit = pageSize;
+  let matches = [];
+  let lastFilterKey = '';
+  let lastTrigger = null;
+  let activeGuide = '';
+  let noticeTimeout;
+  let saved = readSaved();
+
+  function html(value) {
+    return String(value ?? '').replace(/[&<>"']/g, (ch) => ({
+      '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+    })[ch]);
+  }
+  function icon(name, extra = '') {
+    return '<svg class="icon ' + extra + '" aria-hidden="true"><use href="#i-' + name + '"/></svg>';
+  }
+  function elementImage(el, className = '') {
+    const file = colors[el]?.[0];
+    return file
+      ? '<img class="' + className + '" src="assets/elements/' + file + '.png" alt="" aria-hidden="true">'
+      : icon('compass', className);
+  }
+  function theme(el) {
+    const [, rgb, pale] = colors[el] || colors['共鸣'];
+    return '--rgb:' + rgb + ';--pale:' + pale;
+  }
+  function readSaved() {
+    try {
+      const entries = JSON.parse(localStorage.getItem(bookmarkKey) || '[]');
+      return new Set(Array.isArray(entries) ? entries.filter((id) => charactersById.has(id)) : []);
+    } catch { return new Set(); }
+  }
+  function notice(message) {
+    clearTimeout(noticeTimeout);
+    $('toast').textContent = message;
+    $('toast').classList.add('on');
+    noticeTimeout = setTimeout(() => $('toast').classList.remove('on'), 1500);
+  }
+  function route() { return new URLSearchParams(location.hash.slice(1)); }
+  function setParams(changes, pushDepth) {
+    const params = route();
+    for (const [key, value] of Object.entries(changes)) {
+      if (value === '' || value === null || value === undefined) params.delete(key);
+      else params.set(key, value);
+    }
+    const fragment = params.toString();
+    const url = location.pathname + location.search + (fragment ? '#' + fragment : '');
+    if (pushDepth !== undefined) history.pushState({ atlasSession: sessionId, depth: pushDepth }, '', url);
+    else history.replaceState(history.state, '', url);
+    sync();
+  }
+  function normal(value) {
+    return String(value).normalize('NFKC').toLowerCase().replace(/[\s·「」【】（）()／/._-]/g, '');
+  }
+  function searchable(c, b) {
+    const values = [c.name, c.alias, c.id, c.title, c.element, c.weapon, c.region,
+      b.name, b.set, b.alt, b.roles.join(' '), b.sands, b.goblet, b.circlet,
+      b.key, b.priority, b.weapon4.join(' '), b.weapon5.join(' '), b.stats.map((s) => s[0]).join(' ')];
+    if (b.priority.includes('暴击率') && b.priority.includes('暴击伤害')) values.push('双暴');
+    return normal(values.join(' '));
+  }
+  const index = new Map(atlas.characters.map((c) => [c.id, c.builds.map((b) => searchable(c, b))]));
+  const pinyin = new Intl.Collator('zh-CN-u-co-pinyin');
+  function filtered(params) {
+    const element = params.get('e');
+    const rarity = params.get('r');
+    const weapon = params.get('w');
+    const role = params.get('p');
+    const tokens = (params.get('q') || '').trim().split(/\s+/).filter(Boolean).map((token) => {
+      const term = normal(token);
+      return normal(aliases[term] || term);
+    });
+    const result = [];
+    for (const c of atlas.characters) {
+      if (params.get('f') === '1' && !saved.has(c.id)) continue;
+      if (element && c.element !== '共鸣' && c.element !== element) continue;
+      if (rarity && c.rarity !== Number(rarity)) continue;
+      if (weapon && c.weapon !== weapon) continue;
+      const buildIndex = c.builds.findIndex((b, i) => {
+        if (role && !b.roles.includes(role)) return false;
+        if (c.element === '共鸣' && element && b.name.includes('火共鸣') && element !== '火') return false;
+        return tokens.every((token) => index.get(c.id)[i].includes(token));
+      });
+      if (buildIndex >= 0) result.push({ c, buildIndex });
+    }
+    switch (params.get('s')) {
+      case 'new': result.sort((a, b) => Number(b.c.version) - Number(a.c.version) || b.c.rarity - a.c.rarity || pinyin.compare(a.c.name, b.c.name)); break;
+      case 'name': result.sort((a, b) => pinyin.compare(a.c.name, b.c.name)); break;
+      case 'rarity': result.sort((a, b) => b.c.rarity - a.c.rarity); break;
+    }
+    return result;
+  }
+  function mainSets(b) {
+    return b.set.split('+').map((value) => {
+      const part = value.trim();
+      const match = part.match(/^(.*?)\s*([24])件$/);
+      return { name: match ? match[1].trim() : part, pieces: match?.[2] || '4' };
+    });
+  }
+  function relicImage(name, slot = 'flower') {
+    const set = atlas.sets[name];
+    return set ? '<img loading="lazy" src="assets/sets/' + set.key + '-' + slot + '.webp" alt="">' : icon('flower');
+  }
+  function favoriteButton(c, inDetail = false) {
+    const marked = saved.has(c.id);
+    const label = (marked ? '取消收藏' : '收藏') + c.name;
+    return '<button type="button" class="' + (inDetail ? 'bookmark-detail' : 'card-save') +
+      '" data-save="' + c.id + '" aria-label="' + html(label) + '" title="' + html(label) +
+      '" aria-pressed="' + marked + '">' + icon('bookmark') + (inDetail ? '<span>' + (marked ? '已收藏' : '收藏') + '</span>' : '') + '</button>';
+  }
+  function stars(rarity) {
+    return '<span class="stars" aria-label="' + rarity + '星">' + '★'.repeat(rarity) + '</span>';
+  }
+  function card({ c, buildIndex }, priority) {
+    const b = c.builds[buildIndex];
+    const set = mainSets(b)[0];
+    const art = c.art ? 'art/' + c.art : 'portraits/' + c.portrait;
+    const type = c.art ? '' : ' is-icon';
+    return '<article class="card" data-id="' + c.id + '" style="' + theme(c.element) + '">' +
+      '<button class="card-open" type="button" data-open="' + c.id + '" data-build="' + buildIndex + '" aria-label="查看' + html(c.name + '的' + b.name + '配装') + '">' +
+      '<span class="card-visual">' + elementImage(c.element, 'card-watermark') +
+      '<img class="card-art' + type + '" src="assets/' + art + '.webp" alt="" loading="' + (priority ? 'eager' : 'lazy') + '" decoding="async">' +
+      '<span class="element-medal" title="' + c.element + '">' + elementImage(c.element) + '</span>' +
+      '<span class="card-name-block">' + stars(c.rarity) + '<span class="card-name">' + html(c.name) + '</span></span></span>' +
+      '<span class="card-body"><span class="card-meta"><span class="role">' + html(b.roles[0]) + '</span><span class="sep"></span><span>' +
+      (c.element === '共鸣' ? '共鸣' : c.element) + ' · ' + c.weapon + '</span></span>' +
+      '<span class="card-set">' + relicImage(set.name) + '<span>' + html(b.set) + '</span></span>' +
+      '<span class="card-key"><span class="key-label">关键词条</span><span class="key-value">' + html(b.key) + '</span></span></span></button>' + favoriteButton(c) + '</article>';
+  }
+  function drawCards() {
+    const entries = matches.slice(0, limit);
+    $('cards').innerHTML = entries.map((entry, i) => card(entry, i < 8)).join('');
+    $('load-row').hidden = matches.length <= limit;
+    $('page-count').textContent = '已显示 ' + entries.length + ' / ' + matches.length + ' 份档案';
+  }
+  function updateBookmarksNav() {
+    $('saved-count').textContent = saved.size;
+    $('saved-count').hidden = saved.size === 0;
+  }
+  function drawCatalog(params) {
+    const favorites = params.get('f') === '1';
+    const active = ['q', 'e', 'r', 'w', 'p'].some((k) => params.get(k));
+    $('nav-saved').classList.toggle('active', favorites);
+    $('nav-all').classList.toggle('active', !favorites);
+    $('nav-saved').setAttribute('aria-pressed', String(favorites));
+    $('nav-all').setAttribute('aria-pressed', String(!favorites));
+    $('catalog-heading').textContent = favorites ? '我的收藏' : '角色档案';
+    const query = params.get('q') || '';
+    if ($('search').value !== query) $('search').value = query;
+    $('clear-query').hidden = !query;
+    for (const [id, key] of [['rarity','r'],['weapon','w'],['role','p']]) $(id).value = params.get(key) || '';
+    $('sort').value = params.get('s') || 'atlas';
+    $('reset').disabled = !active;
+    $('elements').querySelectorAll('button').forEach((button) => {
+      const selected = button.dataset.element === (params.get('e') || '');
+      button.classList.toggle('selected', selected);
+      button.setAttribute('aria-pressed', String(selected));
+    });
+    matches = filtered(params);
+    $('result-count').textContent = matches.length + ' 份';
+    updateBookmarksNav();
+    drawCards();
+    $('empty').hidden = matches.length !== 0;
+    if (!matches.length) {
+      const noFavorites = favorites && !saved.size;
+      $('empty').innerHTML = icon(noFavorites ? 'bookmark' : 'search') + '<h3>' +
+        (noFavorites ? '还没有收藏角色' : '未找到匹配的角色') + '</h3><p>' +
+        (noFavorites ? '点按角色卡右上角的书签，就能在这台设备上随时查看。' : '试试其他角色名、装备名，或放宽筛选条件。') +
+        '</p><button class="secondary-btn" data-empty-action="' + (noFavorites ? 'browse' : 'reset') + '">' +
+        (noFavorites ? '浏览角色图鉴' : '清空筛选') + '</button>';
+    }
+  }
+  function toggleSave(id) {
+    const c = charactersById.get(id);
+    if (!c) return;
+    if (saved.has(id)) saved.delete(id); else saved.add(id);
+    let persisted = true;
+    try { localStorage.setItem(bookmarkKey, JSON.stringify([...saved])); }
+    catch { persisted = false; }
+    const focusWasCard = document.activeElement?.dataset.save === id && !$('detail-dialog').open;
+    drawCatalog(route());
+    if ($('detail-dialog').open) {
+      const button = $('detail-inner').querySelector('.bookmark-detail');
+      if (button) {
+        button.setAttribute('aria-pressed', String(saved.has(id)));
+        button.setAttribute('aria-label', (saved.has(id) ? '取消收藏' : '收藏') + c.name);
+        button.title = button.getAttribute('aria-label');
+        button.querySelector('span').textContent = saved.has(id) ? '已收藏' : '收藏';
+      }
+    } else if (focusWasCard) {
+      const next = $('cards').querySelector('[data-save="' + id + '"]') || $('cards').querySelector('[data-save]') || $('nav-saved');
+      next.focus({ preventScroll: true });
+    }
+    notice(saved.has(id) ? '已收藏 ' + c.name + (persisted ? '' : '（本次浏览）') : '已取消收藏 ' + c.name);
+  }
+  function resetFilters() { setParams({ q:null, e:null, r:null, w:null, p:null }); }
+  function navigate(savedOnly) {
+    limit = pageSize;
+    setParams({ f:savedOnly ? '1' : null, q:null, e:null, r:null, w:null, p:null, c:null, b:null, t:null });
+    window.scrollTo(0,0);
+  }
+
+  function openGuide(id, buildIndex = 0, trigger = null) {
+    if (!charactersById.has(id)) return;
+    if (!$('detail-dialog').open) lastTrigger = trigger || document.activeElement;
+    const depth = history.state?.atlasSession === sessionId ? history.state.depth || 0 : 0;
+    setParams({ c:id, b:buildIndex || null, t:null }, depth + 1);
+  }
+  function closeGuide() {
+    if (history.state?.atlasSession === sessionId && history.state.depth > 0) history.go(-history.state.depth);
+    else setParams({ c:null, b:null, t:null });
+  }
+  function guideState(params) {
+    const c = charactersById.get(params.get('c'));
+    if (!c) return null;
+    const index = Number(params.get('b'));
+    const i = Number.isInteger(index) && index >= 0 && index < c.builds.length ? index : 0;
+    const tab = tabs.some(([id]) => id === params.get('t')) ? params.get('t') : 'build';
+    return { c, b:c.builds[i], i, tab };
+  }
+  function headerForGuide(c, i) {
+    const buildPicker = c.builds.length > 1
+      ? '<div class="build-options" role="group" aria-label="选择玩法">' + c.builds.map((b, n) =>
+        '<button type="button" data-play="' + n + '" aria-pressed="' + (n === i) + '">' + html(b.name) + '</button>').join('') + '</div>'
+      : '<strong class="single-play">' + html(c.builds[0].name) + '</strong>';
+    return '<header class="detail-banner" style="' + theme(c.element) + '">' +
+      '<button type="button" class="close-btn" data-close aria-label="关闭角色档案" autofocus>' + icon('close') + '</button>' +
+      '<div class="detail-portrait"><img src="assets/portraits/' + c.portrait + '.webp" alt=""></div>' +
+      '<div class="detail-identity">' + stars(c.rarity) + '<h2 id="guide-name">' + html(c.name) + '</h2>' +
+      '<p>' + elementImage(c.element) + html(c.element === '共鸣' ? '元素随旅行者' : c.element + '元素') +
+      '<i>·</i>' + html(c.weapon) + '<i>·</i>' + html(c.region) + '</p></div>' + favoriteButton(c, true) + '</header>' +
+      '<div class="play-row"><span class="detail-muted">玩法</span>' + buildPicker + '</div>' +
+      '<div class="detail-tabs" role="tablist" aria-label="配装分类">' + tabs.map(([id, title, symbol, shortTitle]) =>
+        '<button type="button" role="tab" id="tab-' + id + '" data-tab="' + id + '" aria-label="' + title + '" aria-controls="guide-panel">' +
+        icon(symbol) + '<span class="tab-full">' + title + '</span><span class="tab-short">' + shortTitle + '</span></button>'
+      ).join('') + '</div><div id="guide-panel" class="guide-panel" role="tabpanel" tabindex="0"></div>';
+  }
+  function keyCallout(b) {
+    return '<div class="key-callout">' + icon('gem') + '<span>毕业关键词条</span><strong>' + html(b.key) + '</strong></div>';
+  }
+  function sectionTitle(text, hint = '') {
+    return '<h3 class="detail-title"><i aria-hidden="true"></i>' + text + (hint ? '<small>' + hint + '</small>' : '') + '</h3>';
+  }
+  function buildPanel(b) {
+    const chosen = mainSets(b);
+    const firstSet = chosen[0].name;
+    const slotNote = chosen.length > 1 ? '两件套可自由分配部位，余下一件按词条选散件。'
+      : atlas.sets[firstSet].rarity === 4 ? '套装件最高四星，可留一件五星散件补足主词条。'
+      : '任选四个部位凑齐套装，余下一件可用词条更好的散件。';
+    const options = (value) => value.split(/\s*[/／]\s*/).map((part) =>
+      '<span class="stat-option">' + html(part) + '</span>').join('<span class="stat-or"> / </span>');
+    const slots = [
+      ['flower','生之花','生命值（固定）'], ['plume','死之羽','攻击力（固定）'],
+      ['sands','时之沙',b.sands], ['goblet','空之杯',b.goblet], ['circlet','理之冠',b.circlet]
+    ];
+    const priority = b.priority.split(/\s*(?:＞|>)\s*/).filter(Boolean);
+    return keyCallout(b) + sectionTitle('圣遗物搭配') +
+      '<div class="set-choices"><div class="preferred-set"><span class="row-label">推荐</span>' +
+      chosen.map((s) => '<div class="set-pill">' + relicImage(s.name) + '<strong>' + html(s.name) + '</strong><span>' + s.pieces + ' 件</span></div>').join('<span class="set-plus">+</span>') +
+      '</div><div class="alternative"><span class="row-label">备选</span><p>' + html(b.alt) + '</p></div></div>' +
+      sectionTitle('部位主词条') + '<div class="slot-grid">' + slots.map(([slot, label, value], i) => '<div class="slot">' +
+        relicImage(chosen.length > 1 && (i === 2 || i === 3) ? chosen[1].name : firstSet, slot) +
+        '<span>' + label + '</span><strong>' + options(value) + '</strong></div>').join('') + '</div><p class="slot-note">' + slotNote + '</p>' +
+      sectionTitle('副词条优先级') + '<ol class="priority-list">' + priority.map((value, i) => '<li><b>' + (i+1) + '</b><span>' + html(value) + '</span></li>').join('') + '</ol>';
+  }
+  function statValue(value) {
+    return html(value.replace(/\b\d{4,5}\b/g, (digits) => Number(digits).toLocaleString('en-US')));
+  }
+  function statsPanel(b) {
+    return keyCallout(b) + sectionTitle('毕业面板参考') +
+      '<p class="panel-intro">默认角色与武器 90 级，查看无临时增益的面板。特殊条件见下方说明。</p>' +
+      '<dl class="stat-grid">' + b.stats.map(([label, value]) => '<div><dt>' + html(label) + '</dt><dd>' + statValue(value) + '</dd></div>').join('') + '</dl>' +
+      '<div class="guide-note">' + icon('info') + '<div><strong>面板适用条件</strong><p>' + html(b.note) + '</p></div></div>';
+  }
+  function weaponPanel(b) {
+    return '<div class="weapon-columns">' + [4,5].map((rarity) =>
+      '<section class="weapon-column rarity-' + rarity + '">' + sectionTitle((rarity === 4 ? '四星' : '五星') + '武器') +
+      b['weapon' + rarity].map((name) => {
+        const w = atlas.weapons[name];
+        return '<div class="weapon-item"><div class="equip-frame"><img src="assets/weapons/' + w.key + '.webp" alt=""></div><div>' +
+          stars(rarity) + '<h4>' + html(name) + '</h4><span>副属性 · ' + html(w.stat) + '</span></div></div>';
+      }).join('') + '</section>').join('') + '</div><div class="guide-note">' + icon('sword') +
+      '<div><strong>武器怎么选</strong><p>' + html(b.weaponNote) + '</p></div></div>';
+  }
+  function teamPanel(c, b) {
+    return sectionTitle('推荐玩法') + '<div class="play-intro"><strong>' + html(b.name) + '</strong><p>' + html(b.play.summary) + '</p></div>' +
+      sectionTitle('四人阵容', '点按队友查看配装') + '<div class="team-grid">' + b.team.map((name) => {
+      const mate = charactersByName.get(name);
+      const here = mate.id === c.id;
+      const overlaps = mate.builds.map((plan) => plan.team.filter((member) => member !== name && b.team.includes(member)).length);
+      const mateBuild = overlaps.indexOf(Math.max(...overlaps));
+      const tag = here ? 'div' : 'button';
+      const control = here ? '' : ' type="button" data-teammate="' + mate.id + '" data-mate-build="' + mateBuild + '" aria-label="查看队友' + html(name) + '的配装"';
+      return '<' + tag + control + ' class="team-mate' + (here ? ' current' : '') + '" style="' + theme(mate.element) + '"><span class="team-portrait">' +
+        '<img src="assets/portraits/' + mate.portrait + '.webp" alt=""><span class="team-element">' + elementImage(mate.element) + '</span></span>' +
+        '<strong>' + html(name) + '</strong><span class="team-desc">' + (here ? '当前角色' : mate.element + ' · ' + mate.weapon) + '</span></' + tag + '>';
+    }).join('') + '</div><div class="guide-note">' + icon('users') + '<div><strong>队伍配合</strong><p>' + html(b.teamNote) + '</p></div></div>' +
+      sectionTitle('操作顺序') + '<ol class="rotation">' + b.play.steps.map((step) =>
+        '<li><span>' + html(step) + '</span></li>').join('') + '</ol>';
+  }
+  function constellationPanel(c) {
+    const ordinals = ['零','一','二','三','四','五','六'];
+    return sectionTitle('推荐命座') + '<ul class="constellations" style="' + theme(c.element) + '">' +
+      c.cons.map((item) => {
+        const rank = item.level === null ? '命座机制' : ordinals[item.level] + '命';
+        const title = rank + (item.title ? ' · ' + item.title : '');
+        const badge = item.icon ? '<img src="assets/cons/' + item.icon + '.webp" alt="">' : icon('compass');
+        return '<li><div class="const-sigil">' + badge + '</div><div class="const-copy"><div class="const-top">' +
+          '<strong>' + html(title) + '</strong><span>' + html(item.tag) + '</span></div><p>' + html(item.text) + '</p></div></li>';
+      }).join('') + '</ul>';
+  }
+  function renderGuide(state) {
+    const dialog = $('detail-dialog');
+    if (!state) {
+      if (dialog.open) {
+        dialog.close();
+        const origin = lastTrigger?.isConnected ? lastTrigger :
+          $('cards').querySelector('[data-open="' + (lastTrigger?.dataset.open || '') + '"]') || $('catalog-heading');
+        origin.focus({ preventScroll:true });
+        lastTrigger = null;
+      }
+      activeGuide = '';
+      document.title = '角色养成图鉴 · 提瓦特档案馆';
+      return;
+    }
+    const { c, b, i, tab } = state;
+    const group = c.id + '/' + i;
+    const rebuild = activeGuide !== group;
+    if (rebuild) {
+      $('detail-inner').innerHTML = headerForGuide(c, i);
+      activeGuide = group;
+    }
+    $('detail-inner').querySelectorAll('[data-tab]').forEach((button) => {
+      const selected = button.dataset.tab === tab;
+      button.setAttribute('aria-selected', String(selected));
+      button.tabIndex = selected ? 0 : -1;
+    });
+    const panel = $('guide-panel');
+    const render = { build:() => buildPanel(b), panel:() => statsPanel(b), arms:() => weaponPanel(b), team:() => teamPanel(c,b), cons:() => constellationPanel(c) };
+    const sourceUrl = tab === 'cons' ? c.constellationSource : c.source;
+    const sourceLabel = tab === 'cons' ? '查看命座参考资料' : '查看角色参考资料';
+    panel.innerHTML = render[tab]() + '<div class="guide-source"><span>资料版本 7.2</span><a target="_blank" rel="noopener" href="' + html(sourceUrl) + '">' + icon('link') + sourceLabel + '</a></div>';
+    panel.setAttribute('aria-labelledby','tab-' + tab);
+    panel.scrollTop = 0;
+    if (!dialog.open) dialog.showModal();
+    if (rebuild) dialog.scrollTop = 0;
+    document.title = c.name + ' · ' + b.name + ' · 提瓦特档案馆';
+  }
+  function sync() {
+    const params = route();
+    const fields = ['f','q','e','r','w','p','s'];
+    const filterKey = JSON.stringify(fields.map((key) => params.get(key)));
+    if (filterKey !== lastFilterKey) {
+      limit = pageSize;
+      lastFilterKey = filterKey;
+      drawCatalog(params);
+    }
+    renderGuide(guideState(params));
+  }
+
+  $('hero-count').textContent = atlas.characters.length + ' 份角色档案';
+  $('elements').innerHTML = ['', '火','水','风','雷','草','冰','岩'].map((el) =>
+    '<button type="button" class="element-btn" data-element="' + el + '" aria-label="' + (el ? el + '元素' : '全部元素') + '"' +
+    (el ? ' style="' + theme(el) + '"' : '') + '>' + (el ? elementImage(el) + el : '全部') + '</button>').join('');
+  $('elements').addEventListener('click', (event) => {
+    const button = event.target.closest('[data-element]');
+    if (button) setParams({e:button.dataset.element});
+  });
+  $('search').addEventListener('input', (event) => { if (!event.isComposing) setParams({q:event.target.value}); });
+  $('search').addEventListener('compositionend', () => setParams({q:$('search').value}));
+  $('clear-query').addEventListener('click', () => { setParams({q:null}); $('search').focus(); });
+  for (const [id, key] of [['rarity','r'],['weapon','w'],['role','p'],['sort','s']]) {
+    $(id).addEventListener('change', () => setParams({[key]:$(id).value === 'atlas' ? null : $(id).value}));
+  }
+  $('nav-all').addEventListener('click', () => navigate(false));
+  $('nav-saved').addEventListener('click', () => navigate(true));
+  $('brand-home').addEventListener('click', (event) => { event.preventDefault(); navigate(false); });
+  document.querySelector('.skip-link').addEventListener('click', (event) => {
+    event.preventDefault(); $('catalog-heading').focus(); $('catalog-heading').scrollIntoView({block:'start'});
+  });
+  $('reset').addEventListener('click', resetFilters);
+  $('empty').addEventListener('click', (event) => {
+    const action = event.target.closest('[data-empty-action]')?.dataset.emptyAction;
+    if (action === 'browse') navigate(false);
+    if (action === 'reset') resetFilters();
+  });
+  $('load-more').addEventListener('click', (event) => {
+    const firstNew = limit; limit += pageSize; drawCards();
+    if (event.detail === 0) $('cards').querySelectorAll('.card-open')[firstNew]?.focus();
+  });
+  $('cards').addEventListener('click', (event) => {
+    const bookmark = event.target.closest('[data-save]');
+    if (bookmark) { toggleSave(bookmark.dataset.save); return; }
+    const button = event.target.closest('[data-open]');
+    if (button) openGuide(button.dataset.open, Number(button.dataset.build), button);
+  });
+  $('featured-open').addEventListener('click', (event) => openGuide('venti',0,event.currentTarget));
+  $('detail-dialog').addEventListener('click', (event) => {
+    if (event.target.closest('[data-close]')) { closeGuide(); return; }
+    const button = event.target.closest('button');
+    if (!button) return;
+    if (button.dataset.play !== undefined) {
+      setParams({ b:Number(button.dataset.play) || null });
+      $('detail-inner').querySelector('[data-play="' + button.dataset.play + '"]')?.focus({preventScroll:true});
+    } else if (button.dataset.tab) setParams({ t:button.dataset.tab === 'build' ? null : button.dataset.tab });
+    else if (button.dataset.save) toggleSave(button.dataset.save);
+    else if (button.dataset.teammate) openGuide(button.dataset.teammate, Number(button.dataset.mateBuild));
+  });
+  $('detail-dialog').addEventListener('keydown', (event) => {
+    if (event.target.getAttribute('role') !== 'tab') return;
+    const i = tabs.findIndex(([id]) => id === event.target.dataset.tab);
+    const index = { ArrowLeft:(i + tabs.length - 1) % tabs.length, ArrowRight:(i + 1) % tabs.length, Home:0, End:tabs.length-1 }[event.key];
+    if (index === undefined) return;
+    event.preventDefault(); const button = $('tab-' + tabs[index][0]); button.click(); button.focus();
+  });
+  $('detail-dialog').addEventListener('cancel', (event) => { event.preventDefault(); closeGuide(); });
+  function showInfo() { $('info-dialog').showModal(); $('info-dialog').scrollTop = 0; }
+  $('about-open').addEventListener('click',showInfo);
+  $('footer-info').addEventListener('click',showInfo);
+  $('about-close').addEventListener('click',() => $('info-dialog').close());
+  document.querySelectorAll('dialog').forEach((dialog) => {
+    dialog.addEventListener('click', (event) => {
+      if (event.target !== dialog) return;
+      const rect = dialog.getBoundingClientRect();
+      if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) {
+        if (dialog.id === 'detail-dialog') closeGuide(); else dialog.close();
+      }
+    });
+  });
+  window.addEventListener('hashchange', sync);
+  window.addEventListener('storage', (event) => {
+    if (event.key === bookmarkKey || event.key === null) {
+      saved = readSaved(); drawCatalog(route()); activeGuide = ''; sync();
+    }
+  });
+  sync();
+})();
