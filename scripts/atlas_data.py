@@ -87,21 +87,27 @@ def validate(data, staging=None):
     require(chars and len(chars) == len(names) == len({c["id"] for c in chars}), "角色名称或 ID 重复")
     validate_wishes(data["wishes"], chars)
     date.fromisoformat(data["meta"]["lineupUpdated"])
-    ids = {c["id"] for c in chars}
+    by_id = {c["id"]: c for c in chars}
     rosters = set()
-    lineup_members = {}
     for lineup in data["lineups"]:
         members = lineup["members"]
         roster = frozenset(members)
         tag = lineup["name"]
-        require(len(members) == len(roster) == 4 and roster <= ids and roster not in rosters,
+        require(len(members) == len(roster) == 4 and roster <= by_id.keys() and roster not in rosters,
                 f"配队重复或成员有误 {tag}")
         require(sum(key.startswith("traveler-") for key in members) <= 1, f"同队出现两名旅行者 {tag}")
         require(lineup["focus"] in roster and len(lineup["actions"]) == 4 and link(lineup["source"]), f"配队缺少分工或依据 {tag}")
         require(all(isinstance(value, str) and value.strip() for value in
                     [tag, lineup["plan"], lineup["tip"], *lineup["actions"]]), f"配队说明空缺 {tag}")
         rosters.add(roster)
-        lineup_members[".".join(sorted(members))] = roster
+        gear = lineup.get("gear", {})
+        require(isinstance(gear, dict) and set(gear) == roster, f"{tag} 要为四位成员分别指定配装")
+        for member, binding in gear.items():
+            refs = binding if isinstance(binding, list) else [binding]
+            c = by_id[member]
+            require(refs and all((type(ref) is int and 0 <= ref < len(c["builds"])) or
+                                 (isinstance(ref, str) and ref in c.get("gearProfiles", {})) for ref in refs)
+                    and len(refs) == len(set(refs)), f"{tag} · {c['name']} 的配装引用无效")
     for item in data["sets"].values():
         for slot in SLOTS:
             asset("sets", item["key"] + "-" + slot, item.get("ext", "webp"))
@@ -122,13 +128,28 @@ def validate(data, staging=None):
         asset("portraits", c["portrait"], c.get("portraitExt", "webp"))
         if c.get("art"):
             asset("art", c["art"])
-        assigned = set()
+        profiles = list(c["builds"])
+        for slug, variant in c.get("gearProfiles", {}).items():
+            base = variant.get("base")
+            require(re.fullmatch(r"[a-z][a-z0-9-]*", slug) and type(base) is int and 0 <= base < len(c["builds"]),
+                    f"{tag} · {slug} 的基础配装无效")
+            require(link(variant.get("source", "")) and variant.get("panelBasis") and variant.get("note")
+                    and variant.get("name"), f"{tag} · {slug} 缺少玩法、面板条件或攻略依据")
+            profiles.append({**c["builds"][base], **variant})
         for build in c["builds"]:
-            for key in build.get("lineupKeys", []):
-                require(c["id"] in lineup_members.get(key, ()) and key not in assigned, f"{tag} 阵容与配装关联无效")
-                assigned.add(key)
+            team = build["team"]
+            require(len(team) == len(set(team)) == 4 and tag in team and set(team) <= names, f"{tag} 阵容无效 {team}")
+            known_teams = {frozenset(team)}
+            for other in build.get("teamAlternatives", []):
+                roster = frozenset(other)
+                require(len(other) == len(roster) == 4 and tag in roster and roster <= names and
+                        roster not in known_teams, f"{tag} 备选阵容无效 {other}")
+                known_teams.add(roster)
+            require(isinstance(build["play"]["steps"], list) and build["play"]["summary"], f"{tag} 玩法说明无效")
+            require(all(link(url) for url in build.get("sources", {}).values()), f"{tag} 攻略来源无效")
+        for build in profiles:
             require(set(build["roles"]) <= ROLES and build["roles"], f"{tag} 定位无效")
-            for field in ("name", "sands", "goblet", "circlet", "key", "priority", "note"):
+            for field in ("name", "sands", "goblet", "circlet", "key", "priority", "alt", "note", "weaponNote"):
                 require(isinstance(build[field], str) and build[field].strip(), f"{tag} 缺少 {field}")
             pieces = []
             for part in build["set"].split("+"):
@@ -139,21 +160,11 @@ def validate(data, staging=None):
             stats = build["stats"]
             require(stats and all(len(s) == 2 and all(isinstance(x, str) and x.strip() for x in s) for s in stats)
                     and any(re.search(r"\d", value) for _, value in stats), f"{tag} 面板无效")
-            team = build["team"]
-            require(len(team) == len(set(team)) == 4 and tag in team and set(team) <= names, f"{tag} 阵容无效 {team}")
-            known_teams = {frozenset(team)}
-            for other in build.get("teamAlternatives", []):
-                roster = frozenset(other)
-                require(len(other) == len(roster) == 4 and tag in roster and roster <= names and
-                        roster not in known_teams, f"{tag} 备选阵容无效 {other}")
-                known_teams.add(roster)
             for rank in (4, 5):
                 picks = build[f"weapon{rank}"]
                 require(picks and all(w in data["weapons"] and data["weapons"][w]["rarity"] == rank and
                                       data["weapons"][w]["type"] == c["weapon"] for w in picks),
                         f"{tag} {rank} 星武器不匹配")
-            require(isinstance(build["play"]["steps"], list) and build["play"]["summary"], f"{tag} 玩法说明无效")
-            require(all(link(url) for url in build.get("sources", {}).values()), f"{tag} 攻略来源无效")
         for con in c["cons"]:
             require((con["level"] is None or con["level"] in range(7)) and con["text"], f"{tag} 命座无效")
             if con.get("icon"):
@@ -163,4 +174,5 @@ def validate(data, staging=None):
 if __name__ == "__main__":
     atlas = read_atlas()
     validate(atlas)
-    print(f"通过校验：{len(atlas['characters'])} 份角色档案，{sum(len(c['builds']) for c in atlas['characters'])} 套配装，{len(atlas['lineups'])} 支补充阵容")
+    profiles = sum(len(c["builds"]) + len(c.get("gearProfiles", {})) for c in atlas["characters"])
+    print(f"通过校验：{len(atlas['characters'])} 份角色档案，{profiles} 套配装，{len(atlas['lineups'])} 支补充阵容")

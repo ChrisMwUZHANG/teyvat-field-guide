@@ -347,6 +347,8 @@ def run(replay=None):
         if replay not in existing or replay in SHARED_AVATARS:
             raise ValueError("演练仅可使用已收录的普通角色")
         data["characters"] = [c for c in data["characters"] if c["id"] != replay]
+        # Simulate the first import, before any hand-written team profiles existed for this character.
+        data["lineups"] = [lineup for lineup in data["lineups"] if replay not in lineup["members"]]
         candidates = [replay]
     pending, packs = {}, {}
     for key in candidates:

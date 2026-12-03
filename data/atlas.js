@@ -101,7 +101,87 @@ window.TEYVAT_ATLAS = {
           "title": "「女人皆善变，仿若水中萍。」",
           "icon": "UI_Talent_S_Furina_04"
         }
-      ]
+      ],
+      "gearProfiles": {
+        "solo": {
+          "base": 0,
+          "name": "单水后台增伤",
+          "source": "https://keqingmains.com/q/furina-quickguide/",
+          "panelBasis": "角色与武器均为 90 级，按无队友增益、无食物的静态面板估算。临时套装与武器效果按下方条件另算。",
+          "key": "当前水系人数下的爆发充能",
+          "note": "芙宁娜是唯一水角色，每轮开大。低产球或没有队友西风时可高于 220%。按灰河渡手或西风剑，未计双水共鸣与武器临时效果；用静水时需要从沙或副词条补充能。",
+          "stats": [
+            [
+              "生命值",
+              "32,000–40,000"
+            ],
+            [
+              "暴击率",
+              "60–80%"
+            ],
+            [
+              "暴击伤害",
+              "140–185%"
+            ],
+            [
+              "元素充能效率",
+              "200% 起"
+            ]
+          ]
+        },
+        "double": {
+          "base": 0,
+          "name": "双水后台增伤",
+          "source": "https://keqingmains.com/q/furina-quickguide/",
+          "panelBasis": "角色与武器均为 90 级，按无队友增益、无食物的静态面板估算。临时套装与武器效果按下方条件另算。",
+          "key": "当前水系人数下的爆发充能",
+          "note": "另一名水角色每轮一次战技约 180–210%，两次约 150–170%。看同伴实际产球次数。按灰河渡手或西风剑，未计双水共鸣与武器临时效果；用静水时需要从沙或副词条补充能。",
+          "stats": [
+            [
+              "生命值",
+              "32,000–40,000"
+            ],
+            [
+              "暴击率",
+              "60–80%"
+            ],
+            [
+              "暴击伤害",
+              "140–185%"
+            ],
+            [
+              "元素充能效率",
+              "150–210%"
+            ]
+          ]
+        },
+        "triple": {
+          "base": 0,
+          "name": "三水后台增伤",
+          "source": "https://keqingmains.com/q/furina-quickguide/",
+          "panelBasis": "角色与武器均为 90 级，按无队友增益、无食物的静态面板估算。临时套装与武器效果按下方条件另算。",
+          "key": "当前水系人数下的爆发充能",
+          "note": "按三名水系角色正常产球、每轮开大估算。按灰河渡手或西风剑，未计双水共鸣与武器临时效果；用静水时需要从沙或副词条补充能。",
+          "stats": [
+            [
+              "生命值",
+              "32,000–40,000"
+            ],
+            [
+              "暴击率",
+              "60–80%"
+            ],
+            [
+              "暴击伤害",
+              "140–185%"
+            ],
+            [
+              "元素充能效率",
+              "130–140%"
+            ]
+          ]
+        }
+      }
     },
     {
       "id": "raidenshogun",
@@ -172,13 +252,7 @@ window.TEYVAT_ATLAS = {
               "雷电将军切回在圈内开爆发，用普攻接重击命中目标。",
               "尽量打完整个梦想一心窗口，结束后补战技，再把时间交给队友。"
             ]
-          },
-          "lineupKeys": [
-            "kujousara.navia.raidenshogun.xilonen",
-            "charlotte.eula.raidenshogun.shenhe",
-            "eula.furina.qiqi.raidenshogun",
-            "bennett.kaedeharakazuha.kujousara.raidenshogun"
-          ]
+          }
         },
         {
           "name": "后台超绽放",
@@ -229,11 +303,7 @@ window.TEYVAT_ATLAS = {
               "行秋开爆发，心海上场挂水和普攻，让目标附近不断生成草原核。",
               "保持敌人和原核靠近以便协同雷击命中，雷眼到期前切回续战技。"
             ]
-          },
-          "lineupKeys": [
-            "kirara.nahida.neuvillette.raidenshogun",
-            "alhaitham.raidenshogun.xingqiu.yaoyao"
-          ]
+          }
         }
       ],
       "art": "raidenshogun",
@@ -251,7 +321,54 @@ window.TEYVAT_ATLAS = {
           "title": "斩铁断金",
           "icon": "UI_Talent_S_Shougun_03"
         }
-      ]
+      ],
+      "gearProfiles": {
+        "skill-support": {
+          "base": 0,
+          "name": "后台协同雷伤 · 战技辅助",
+          "source": "https://keqingmains.com/q/raiden-quickguide/",
+          "panelBasis": "角色与武器均为 90 级，按无队友增益、无食物的静态面板估算。临时套装与武器效果按下方条件另算。",
+          "sands": "攻击力%",
+          "goblet": "雷元素伤害加成",
+          "circlet": "暴击率 / 暴击伤害",
+          "set": "黄金剧团 4件",
+          "alt": "千岩牢固 4件可用战技命中维持全队加攻。也可用雷伤与攻击两件套。",
+          "priority": "暴击率、暴击伤害 ＞ 攻击力%",
+          "key": "战技雷伤与双暴",
+          "note": "林尼站场、雷电将军只用战技协同挂雷。以无临时增益的暴击武器或攻击武器估算；若计划让雷电将军每轮站场开大，应改用爆发配装。",
+          "weaponNote": "决斗与五星双暴武器提高后台战技直伤。西风需在场暴击才产球，只放战技就切走时须留意特效是否触发。",
+          "weapon4": [
+            "决斗之枪",
+            "西风长枪"
+          ],
+          "weapon5": [
+            "和璞鸢",
+            "护摩之杖"
+          ],
+          "roles": [
+            "后台输出",
+            "辅助"
+          ],
+          "stats": [
+            [
+              "攻击力",
+              "1,600–2,100"
+            ],
+            [
+              "暴击率",
+              "60–75%"
+            ],
+            [
+              "暴击伤害",
+              "125–175%"
+            ],
+            [
+              "元素充能效率",
+              "100% 起"
+            ]
+          ]
+        }
+      }
     },
     {
       "id": "nahida",
@@ -322,23 +439,7 @@ window.TEYVAT_ATLAS = {
               "行秋开水剑，久岐忍开雷环，切艾尔海森持续打草反应。",
               "出现新一波敌人时重新施加标记，再回到原来的输出循环。"
             ]
-          },
-          "lineupKeys": [
-            "manekin.nahida.nilou.yaoyao",
-            "kaveh.nahida.sangonomiyakokomi.xingqiu",
-            "kirara.nahida.neuvillette.raidenshogun",
-            "bennett.nahida.traveler-pyro.wriothesley",
-            "bennett.nahida.razor.xingqiu",
-            "kirara.klee.nahida.xingqiu",
-            "ineffa.nahida.tighnari.yaemiko",
-            "bennett.chongyun.nahida.rosaria",
-            "baizhu.cyno.nahida.yelan",
-            "aino.kukishinobu.nahida.nefer",
-            "dori.fischl.kaedeharakazuha.nahida",
-            "clorinde.fischl.nahida.xilonen",
-            "bennett.dehya.ganyu.nahida",
-            "fischl.kamisatoayato.kukishinobu.nahida"
-          ]
+          }
         },
         {
           "name": "站场超绽放驾驶",
@@ -509,7 +610,109 @@ window.TEYVAT_ATLAS = {
           "title": "开拓的心魂",
           "icon": "UI_Talent_U_Bennett_02"
         }
-      ]
+      ],
+      "gearProfiles": {
+        "solo": {
+          "base": 0,
+          "name": "单火 · 增攻治疗",
+          "source": "https://keqingmains.com/q/bennett-quickguide/",
+          "panelBasis": "角色与武器均为 90 级，按无队友增益、无食物的静态面板估算。临时套装与武器效果按下方条件另算。",
+          "note": "单火，以约 20 秒轮转、按队伍配置触发西风估算。攻击加成只看角色与武器白值；基础攻击力范围以原木刀至风鹰剑计。给队友接火球越多，越要为班尼特留自身充能。",
+          "stats": [
+            [
+              "元素充能效率",
+              "195–255%"
+            ],
+            [
+              "基础攻击力",
+              "756–865"
+            ],
+            [
+              "生命值",
+              "22,000–30,000"
+            ],
+            [
+              "治疗加成",
+              "35.9%"
+            ]
+          ]
+        },
+        "double": {
+          "base": 0,
+          "name": "双火 · 增攻治疗",
+          "source": "https://keqingmains.com/q/bennett-quickguide/",
+          "panelBasis": "角色与武器均为 90 级，按无队友增益、无食物的静态面板估算。临时套装与武器效果按下方条件另算。",
+          "note": "双火，以约 20 秒轮转、按队伍配置触发西风估算。攻击加成只看角色与武器白值；基础攻击力范围以原木刀至风鹰剑计。给队友接火球越多，越要为班尼特留自身充能。",
+          "stats": [
+            [
+              "元素充能效率",
+              "175–220%"
+            ],
+            [
+              "基础攻击力",
+              "756–865"
+            ],
+            [
+              "生命值",
+              "22,000–30,000"
+            ],
+            [
+              "治疗加成",
+              "35.9%"
+            ]
+          ]
+        },
+        "triple": {
+          "base": 0,
+          "name": "多火 · 增攻治疗",
+          "source": "https://keqingmains.com/q/bennett-quickguide/",
+          "panelBasis": "角色与武器均为 90 级，按无队友增益、无食物的静态面板估算。临时套装与武器效果按下方条件另算。",
+          "note": "多火，以约 20 秒轮转、按队伍配置触发西风估算。攻击加成只看角色与武器白值；基础攻击力范围以原木刀至风鹰剑计。给队友接火球越多，越要为班尼特留自身充能。",
+          "stats": [
+            [
+              "元素充能效率",
+              "160–190%"
+            ],
+            [
+              "基础攻击力",
+              "756–865"
+            ],
+            [
+              "生命值",
+              "22,000–30,000"
+            ],
+            [
+              "治疗加成",
+              "35.9%"
+            ]
+          ]
+        },
+        "raiden": {
+          "base": 0,
+          "name": "雷电将军在场打完爆发并为全队回能 · 增攻治疗",
+          "source": "https://keqingmains.com/q/bennett-quickguide/",
+          "panelBasis": "角色与武器均为 90 级，按无队友增益、无食物的静态面板估算。临时套装与武器效果按下方条件另算。",
+          "note": "雷电将军在场打完爆发并为全队回能，以约 20 秒轮转、按队伍配置触发西风估算。攻击加成只看角色与武器白值；基础攻击力范围以原木刀至风鹰剑计。给队友接火球越多，越要为班尼特留自身充能。",
+          "stats": [
+            [
+              "元素充能效率",
+              "145–210%"
+            ],
+            [
+              "基础攻击力",
+              "756–865"
+            ],
+            [
+              "生命值",
+              "22,000–30,000"
+            ],
+            [
+              "治疗加成",
+              "35.9%"
+            ]
+          ]
+        }
+      }
     },
     {
       "id": "kaedeharakazuha",
@@ -680,7 +883,50 @@ window.TEYVAT_ATLAS = {
           "title": "赤团开时斜飞去",
           "icon": "UI_Talent_S_Hutao_03"
         }
-      ]
+      ],
+      "gearProfiles": {
+        "plunge": {
+          "base": 0,
+          "name": "蒸发下落 · 芙宁娜逐影",
+          "source": "https://keqingmains.com/q/hu-tao-quickguide/",
+          "panelBasis": "角色与武器均为 90 级，按无队友增益、无食物的静态面板估算。临时套装与武器效果按下方条件另算。",
+          "sands": "元素精通 / 生命值%",
+          "goblet": "火元素伤害加成",
+          "circlet": "暴击伤害 / 暴击率",
+          "set": "逐影猎人 4件",
+          "alt": "炽烈的炎之魔女 4件。若不使用芙宁娜或无法稳定波动血量，魔女套更容易发挥。",
+          "priority": "双暴（计入逐影） ＞ 元素精通、生命值%",
+          "key": "蒸发精通与逐影暴击上限",
+          "note": "以匣里灭辰或护摩、无双水共鸣的静态面板估算。实战逐影满层增加 36% 暴击率。闲云治疗会使胡桃高于半血，可按满血场景比较武器。",
+          "weaponNote": "匣里灭辰兼顾精通与水附着增伤。峡湾搭配血量沙，赤沙的暴击与逐影一起核算。用护摩时别把半血被动当作全程生效。",
+          "weapon4": [
+            "匣里灭辰",
+            "峡湾长歌"
+          ],
+          "weapon5": [
+            "护摩之杖",
+            "赤沙之杖"
+          ],
+          "stats": [
+            [
+              "生命值",
+              "25,000–33,000"
+            ],
+            [
+              "元素精通",
+              "150–300"
+            ],
+            [
+              "暴击率",
+              "45–64%"
+            ],
+            [
+              "暴击伤害",
+              "160–220%"
+            ]
+          ]
+        }
+      }
     },
     {
       "id": "neuvillette",
@@ -774,7 +1020,43 @@ window.TEYVAT_ATLAS = {
           "title": "律法的命诫",
           "icon": "UI_Talent_S_Neuvillette_02"
         }
-      ]
+      ],
+      "gearProfiles": {
+        "vape": {
+          "base": 0,
+          "name": "正向蒸发 · 重击水柱",
+          "source": "https://keqingmains.com/q/neuvillette-quickguide/",
+          "panelBasis": "角色与武器均为 90 级，按无队友增益、无食物的静态面板估算。临时套装与武器效果按下方条件另算。",
+          "sands": "生命值% / 元素精通",
+          "goblet": "水元素伤害加成 / 生命值%",
+          "circlet": "暴击伤害 / 暴击率",
+          "priority": "充能至循环所需 ＞ 暴击率、暴击伤害 ＞ 生命值%、元素精通",
+          "key": "维持水柱后的生命与蒸发精通",
+          "note": "按试作金珀或万世流涌大典、不计双水和逐影四件估算。精通只增幅实际打出蒸发的水伤，火底不稳时留生命沙。单水还需按每轮水滴与武器回能留充能。 每轮两次战技、常规西风供球时，精五金珀约 100%，精一万世约 100–105%，普通武器约 115–135%。",
+          "stats": [
+            [
+              "生命值",
+              "30,000–38,000"
+            ],
+            [
+              "元素精通",
+              "100–220"
+            ],
+            [
+              "暴击率",
+              "45–64%"
+            ],
+            [
+              "暴击伤害",
+              "160–210%"
+            ],
+            [
+              "元素充能效率",
+              "100–135%"
+            ]
+          ]
+        }
+      }
     },
     {
       "id": "xingqiu",
@@ -870,7 +1152,36 @@ window.TEYVAT_ATLAS = {
           "title": "万文集此",
           "icon": "UI_Talent_S_Xingqiu_04"
         }
-      ]
+      ],
+      "gearProfiles": {
+        "offfield": {
+          "base": 0,
+          "name": "后台剑雨 · 按武器配充能",
+          "source": "https://keqingmains.com/q/xingqiu-quickguide/",
+          "panelBasis": "角色与武器均为 90 级，按无队友增益、无食物的静态面板估算。临时套装与武器效果按下方条件另算。",
+          "key": "武器和命座对应的爆发充能",
+          "note": "按每轮开大估算。祭礼按精三以上并成功重置战技，六命时约 130–150% 充能；六命西风约 150–180%。未重置、少水微粒时取高端，双水与额外西风球可降低需求。",
+          "weaponNote": "低命先用祭礼剑或西风剑保证爆发，四星输出武器或五星双暴剑需由充能沙和副词条补回差额。",
+          "stats": [
+            [
+              "元素充能效率（西风·零至五命）",
+              "190–220%"
+            ],
+            [
+              "元素充能效率（祭礼·零至五命）",
+              "150–180%"
+            ],
+            [
+              "暴击率",
+              "60–75%"
+            ],
+            [
+              "暴击伤害",
+              "120–165%"
+            ]
+          ]
+        }
+      }
     },
     {
       "id": "zhongli",
@@ -936,14 +1247,7 @@ window.TEYVAT_ATLAS = {
               "行秋、夜兰铺好后台水，切胡桃打蒸发重击。",
               "盾量不足或进入下一轮时再长按战技续盾，纯盾循环可直接略过天星。"
             ]
-          },
-          "lineupKeys": [
-            "bennett.traveler-anemo.xiao.zhongli",
-            "aratakiitto.gorou.traveler-geo.zhongli",
-            "albedo.kujousara.ningguang.zhongli",
-            "albedo.diluc.xingqiu.zhongli",
-            "fischl.kaedeharakazuha.neuvillette.zhongli"
-          ]
+          }
         },
         {
           "name": "双岩天星速切",
@@ -1114,7 +1418,111 @@ window.TEYVAT_ATLAS = {
           "title": "入彀者，多多益善",
           "icon": "UI_Talent_S_Yelan_02"
         }
-      ]
+      ],
+      "gearProfiles": {
+        "solo": {
+          "base": 0,
+          "name": "单水协同输出",
+          "source": "https://keqingmains.com/q/yelan-quickguide/",
+          "panelBasis": "角色与武器均为 90 级，按无队友增益、无食物的静态面板估算。临时套装与武器效果按下方条件另算。",
+          "note": "按零命、西风猎弓、一轮一次战技。若轮转允许两次战技约 160–165%，换若水且每轮一战技可需 265–335%。零命普攻触发协同，优先保证每轮爆发。生命值按无双水共鸣估算。",
+          "weaponNote": "西风可给自己和队友补球。若水偏个人输出，换装后重新对照武器和战技次数；终末用来兼顾充能和团队增益。",
+          "weapon4": [
+            "西风猎弓",
+            "祭礼弓"
+          ],
+          "weapon5": [
+            "若水",
+            "终末嗟叹之诗"
+          ],
+          "stats": [
+            [
+              "元素充能效率",
+              "215–260%"
+            ],
+            [
+              "生命值",
+              "28,000–35,000"
+            ],
+            [
+              "暴击率",
+              "65–80%"
+            ],
+            [
+              "暴击伤害",
+              "130–190%"
+            ]
+          ]
+        },
+        "double": {
+          "base": 0,
+          "name": "双水协同输出",
+          "source": "https://keqingmains.com/q/yelan-quickguide/",
+          "panelBasis": "角色与武器均为 90 级，按无队友增益、无食物的静态面板估算。临时套装与武器效果按下方条件另算。",
+          "note": "按零命、西风猎弓、双水、一轮一次战技。能放两次战技时约 110–140%，换无充能武器时需求更高。零命普攻触发协同，优先保证每轮爆发。生命值按无双水共鸣估算。",
+          "weaponNote": "西风可给自己和队友补球。若水偏个人输出，换装后重新对照武器和战技次数；终末用来兼顾充能和团队增益。",
+          "weapon4": [
+            "西风猎弓",
+            "祭礼弓"
+          ],
+          "weapon5": [
+            "若水",
+            "终末嗟叹之诗"
+          ],
+          "stats": [
+            [
+              "元素充能效率",
+              "185–195%"
+            ],
+            [
+              "生命值",
+              "28,000–35,000"
+            ],
+            [
+              "暴击率",
+              "65–80%"
+            ],
+            [
+              "暴击伤害",
+              "130–190%"
+            ]
+          ]
+        },
+        "triple": {
+          "base": 0,
+          "name": "三水协同输出",
+          "source": "https://keqingmains.com/q/yelan-quickguide/",
+          "panelBasis": "角色与武器均为 90 级，按无队友增益、无食物的静态面板估算。临时套装与武器效果按下方条件另算。",
+          "note": "按西风猎弓、每轮穿插两次战技、其他水角色正常产球估算。攻略的多水档约 105–125%，双水档约 110–140%；三水从两档之间起步。只用一次战技或不带西风，需另行提高。",
+          "weaponNote": "西风可给自己和队友补球。若水偏个人输出，换装后重新对照武器和战技次数；终末用来兼顾充能和团队增益。",
+          "weapon4": [
+            "西风猎弓",
+            "祭礼弓"
+          ],
+          "weapon5": [
+            "若水",
+            "终末嗟叹之诗"
+          ],
+          "stats": [
+            [
+              "元素充能效率",
+              "105–140%（两次战技）"
+            ],
+            [
+              "生命值",
+              "28,000–35,000"
+            ],
+            [
+              "暴击率",
+              "65–80%"
+            ],
+            [
+              "暴击伤害",
+              "130–190%"
+            ]
+          ]
+        }
+      }
     },
     {
       "id": "mavuika",
@@ -1241,13 +1649,7 @@ window.TEYVAT_ATLAS = {
               "玛薇卡短按战技命中水附着目标，触发蒸发与绘卷。",
               "切玛拉妮滑行叠层，利用后续火环给鲨鲨撕咬保留火底。"
             ]
-          },
-          "lineupKeys": [
-            "emilie.iansan.kinich.mavuika",
-            "chevreuse.keqing.mavuika.ororon",
-            "mavuika.mona.mualani.prune",
-            "chasca.furina.mavuika.xilonen"
-          ]
+          }
         }
       ],
       "constellationSource": "https://keqingmains.com/q/mavuika-quickguide/#Constellations",
@@ -1359,7 +1761,114 @@ window.TEYVAT_ATLAS = {
           "title": "文火慢煨",
           "icon": "UI_Talent_S_Xiangling_03"
         }
-      ]
+      ],
+      "gearProfiles": {
+        "neuv": {
+          "base": 0,
+          "name": "单火供火 · 水柱正蒸发",
+          "source": "https://keqingmains.com/q/xiangling-quickguide/",
+          "panelBasis": "角色与武器均为 90 级，按无队友增益、无食物的静态面板估算。临时套装与武器效果按下方条件另算。",
+          "sands": "元素充能效率",
+          "goblet": "火元素伤害加成",
+          "circlet": "暴击率 / 暴击伤害",
+          "priority": "每轮爆发所需充能 ＞ 双暴 ＞ 攻击力%",
+          "key": "单火后台的爆发充能",
+          "note": "以那维莱特、单火、24–25 秒内两次锅巴计算；精五喜多院十文字的同一参考约 180–190%。香菱主要给前台留火底，可优先充能。",
+          "weaponNote": "先解决循环。高精喜多院须按正确顺序触发回能；用「渔获」或薙草时按常规武器区间检查微粒。",
+          "weapon4": [
+            "西风长枪",
+            "喜多院十文字",
+            "「渔获」"
+          ],
+          "weapon5": [
+            "薙草之稻光",
+            "天空之脊"
+          ],
+          "stats": [
+            [
+              "元素充能效率（西风长枪）",
+              "250–260%"
+            ],
+            [
+              "元素充能效率（其他常规武器）",
+              "270–280%"
+            ],
+            [
+              "暴击率",
+              "50–65%"
+            ],
+            [
+              "暴击伤害",
+              "100–145%"
+            ]
+          ]
+        },
+        "pyro-app": {
+          "base": 0,
+          "name": "单火供火 · 玛拉妮蒸发",
+          "source": "https://keqingmains.com/q/xiangling-quickguide/",
+          "panelBasis": "角色与武器均为 90 级，按无队友增益、无食物的静态面板估算。临时套装与武器效果按下方条件另算。",
+          "sands": "元素充能效率",
+          "goblet": "火元素伤害加成",
+          "circlet": "暴击率",
+          "priority": "爆发覆盖 ＞ 西风暴击率 ＞ 双暴、攻击力%",
+          "key": "单火的旋火轮覆盖",
+          "note": "按西风长枪、单火、优先让玛拉妮蒸发估算。锅巴和队友西风的实际命中会影响需求，练习无掉球时能否衔接下一轮。精通不增加玛拉妮触发的蒸发。",
+          "weaponNote": "缺能量优先西风，配暴击率提高自身产球稳定性。高精喜多院用回能被动缓解压力。",
+          "weapon4": [
+            "西风长枪",
+            "喜多院十文字"
+          ],
+          "weapon5": [
+            "薙草之稻光",
+            "天空之脊"
+          ],
+          "stats": [
+            [
+              "元素充能效率",
+              "240–290%"
+            ],
+            [
+              "暴击率（西风）",
+              "50–65%"
+            ],
+            [
+              "暴击伤害",
+              "100–145%"
+            ]
+          ]
+        },
+        "mono": {
+          "base": 0,
+          "name": "纯火后台直伤",
+          "source": "https://keqingmains.com/q/xiangling-quickguide/",
+          "panelBasis": "角色与武器均为 90 级，按无队友增益、无食物的静态面板估算。临时套装与武器效果按下方条件另算。",
+          "sands": "攻击力% / 元素充能效率",
+          "goblet": "火元素伤害加成",
+          "circlet": "暴击率 / 暴击伤害",
+          "priority": "爆发所需充能 ＞ 双暴 ＞ 攻击力%",
+          "key": "旋火轮循环与火伤双暴",
+          "note": "可莉、辛焱、班尼特都能供火微粒，按「渔获」及班尼特给香菱接球估算。无稳定增幅反应时，优先攻击或充能沙。",
+          "stats": [
+            [
+              "元素充能效率",
+              "160–205%"
+            ],
+            [
+              "暴击率",
+              "60–75%"
+            ],
+            [
+              "暴击伤害",
+              "125–175%"
+            ],
+            [
+              "攻击力",
+              "1,400–1,850"
+            ]
+          ]
+        }
+      }
     },
     {
       "id": "mitya",
@@ -1428,11 +1937,7 @@ window.TEYVAT_ATLAS = {
               "瓦列里开盾并释放特殊重击，米提亚接场消耗已有信标打重击。",
               "爆发可补充三枚信标，有能量就穿插，再用重击消耗。"
             ]
-          },
-          "lineupKeys": [
-            "diona.mitya.sucrose.valeriy",
-            "mitya.traveler-cryo.valeriy.yaemiko"
-          ]
+          }
         },
         {
           "name": "后台星超导",
@@ -1489,11 +1994,7 @@ window.TEYVAT_ATLAS = {
               "米提亚点按战技召唤稳态炉心，有能量时接爆发再退场。",
               "阿罗夏开治疗与标记，换桑多涅长按攻击，炉心在后台配合打星超导。"
             ]
-          },
-          "lineupKeys": [
-            "cyno.mitya.odette.yaemiko",
-            "mitya.odette.sandrone.yaemiko"
-          ]
+          }
         }
       ],
       "constellationSource": "https://www.taptap.cn/moment/867107195630651483",
@@ -1863,10 +2364,7 @@ window.TEYVAT_ATLAS = {
               "水母仍存在时切心海开爆发，刷新它的持续时间。",
               "在爆发窗口持续普攻，让队友回血、夜兰触发水箭，并积累海染泡沫。"
             ]
-          },
-          "lineupKeys": [
-            "beidou.ineffa.lynette.sangonomiyakokomi"
-          ]
+          }
         },
         {
           "name": "冻结后台挂水",
@@ -1918,10 +2416,7 @@ window.TEYVAT_ATLAS = {
               "切绫华打爆发窗口，尽量把敌人留在水母脉动范围内。",
               "若需要无缝挂水，在水母消失前切心海开爆发续时，再换回主输出。"
             ]
-          },
-          "lineupKeys": [
-            "kamisatoayaka.sangonomiyakokomi.shenhe.shikanoinheizou"
-          ]
+          }
         }
       ],
       "art": "sangonomiyakokomi",
@@ -1939,7 +2434,83 @@ window.TEYVAT_ATLAS = {
           "title": "决水于溪",
           "icon": "UI_Talent_S_Kokomi_01"
         }
-      ]
+      ],
+      "gearProfiles": {
+        "bloom": {
+          "base": 1,
+          "name": "普通绽放 · 后台水母",
+          "source": "https://keqingmains.com/q/kokomi-quickguide/",
+          "panelBasis": "角色与武器均为 90 级，按无队友增益、无食物的静态面板估算。临时套装与武器效果按下方条件另算。",
+          "sands": "元素精通 / 生命值%",
+          "goblet": "生命值% / 元素精通",
+          "circlet": "治疗加成",
+          "set": "海染砗磲 4件",
+          "alt": "承受绽放自伤有余时可用饰金之梦 4件提高心海自己触发的种子伤害。",
+          "priority": "水母治疗与覆盖 ＞ 自己触发绽放所需精通 ＞ 生命值%",
+          "key": "生存达标后补触发精通",
+          "note": "卡维前台，按祭礼残章或试作金珀估算。水母负责后台持续挂水，按队伍掉血选择生命与精通。治疗加成含天赋、海染两件与治疗冠；未计武器。",
+          "weaponNote": "祭礼提精通且可重置水母，金珀或月华偏治疗。千夜的精通只放大心海自己触发的绽放。",
+          "weapon4": [
+            "祭礼残章",
+            "试作金珀"
+          ],
+          "weapon5": [
+            "千夜浮梦",
+            "不灭月华"
+          ],
+          "stats": [
+            [
+              "生命值",
+              "24,000–34,000"
+            ],
+            [
+              "元素精通",
+              "250–550"
+            ],
+            [
+              "治疗加成",
+              "75.9%（海染与治疗冠）"
+            ]
+          ]
+        },
+        "jellyfish": {
+          "base": 1,
+          "name": "水母补水 · 烈绽放治疗",
+          "source": "https://keqingmains.com/q/kokomi-quickguide/",
+          "panelBasis": "角色与武器均为 90 级，按无队友增益、无食物的静态面板估算。临时套装与武器效果按下方条件另算。",
+          "sands": "生命值% / 元素充能效率",
+          "goblet": "生命值%",
+          "circlet": "治疗加成",
+          "set": "海染砗磲 4件",
+          "alt": "队伍需要个人攻击增益时可用千岩牢固 4件。",
+          "priority": "水母覆盖 ＞ 生命值%、治疗加成 ＞ 元素充能效率",
+          "key": "后台治疗与水母覆盖",
+          "note": "按祭礼残章或金珀、需要爆发刷新水母时估算。安柏负责点核，心海以治疗与水附着为先。若靠祭礼重置、爆发隔轮用，可以下调充能。",
+          "weaponNote": "优先祭礼残章改善水母覆盖。金珀回能与群疗，五星生命法器偏治疗。",
+          "weapon4": [
+            "祭礼残章",
+            "试作金珀"
+          ],
+          "weapon5": [
+            "不灭月华",
+            "碧落之珑"
+          ],
+          "stats": [
+            [
+              "生命值",
+              "28,000–38,000"
+            ],
+            [
+              "治疗加成",
+              "75.9%（海染与治疗冠）"
+            ],
+            [
+              "元素充能效率",
+              "160–210%"
+            ]
+          ]
+        }
+      }
     },
     {
       "id": "venti",
@@ -2005,15 +2576,7 @@ window.TEYVAT_ATLAS = {
               "温迪点按战技并朝敌群开爆发，将冰元素卷入风眼。",
               "莫娜补水冻结，甘雨开爆发并向聚拢的目标蓄力射击。"
             ]
-          },
-          "lineupKeys": [
-            "faruzan.thoma.venti.wanderer",
-            "diona.ganyu.kamisatoayato.venti",
-            "charlotte.furina.kamisatoayaka.venti",
-            "clorinde.furina.lisa.venti",
-            "barbara.beidou.fischl.venti",
-            "bennett.durin.varka.venti"
-          ]
+          }
         },
         {
           "name": "魔导风伤普攻",
@@ -2172,7 +2735,50 @@ window.TEYVAT_ATLAS = {
           "title": "割舍侥幸之心",
           "icon": "UI_Talent_S_Shinobu_02"
         }
-      ]
+      ],
+      "gearProfiles": {
+        "healer": {
+          "base": 0,
+          "name": "雷环治疗与辅助",
+          "source": "https://keqingmains.com/q/shinobu-quickguide/",
+          "panelBasis": "角色与武器均为 90 级，按无队友增益、无食物的静态面板估算。临时套装与武器效果按下方条件另算。",
+          "sands": "生命值%",
+          "goblet": "生命值%",
+          "circlet": "治疗加成",
+          "set": "千岩牢固 4件",
+          "alt": "有队友持续提供千岩加攻时，可用海染砗磲 4件，或两件生命搭两件治疗。",
+          "priority": "生命值% ＞ 元素精通 ＞ 暴击率（仅西风）",
+          "key": "生命值与治疗加成",
+          "note": "以90级非生命武器及治疗冠估算。雷环负责保全队生存，爆发按需用。精通也能提高一部分治疗，但这些队伍无需按超绽放触发者堆满精通。",
+          "weaponNote": "优先补生存时圣显之钥提供大量生命。西风帮队友回能；铁蜂刺和苍古的精通也有部分治疗收益。",
+          "weapon4": [
+            "西风剑",
+            "铁蜂刺"
+          ],
+          "weapon5": [
+            "圣显之钥",
+            "苍古自由之誓"
+          ],
+          "roles": [
+            "治疗",
+            "辅助"
+          ],
+          "stats": [
+            [
+              "生命值",
+              "28,000–36,000"
+            ],
+            [
+              "治疗加成",
+              "35.9%"
+            ],
+            [
+              "元素充能效率",
+              "100% 即可"
+            ]
+          ]
+        }
+      }
     },
     {
       "id": "sucrose",
@@ -2354,7 +2960,56 @@ window.TEYVAT_ATLAS = {
           "title": "「所有的赏与罚皆自我出…」",
           "icon": "UI_Talent_S_Arlecchino_02"
         }
-      ]
+      ],
+      "gearProfiles": {
+        "direct": {
+          "base": 0,
+          "name": "火附魔普攻 · 直伤",
+          "source": "https://keqingmains.com/q/arlecchino-quickguide/",
+          "panelBasis": "角色与武器均为 90 级，按无队友增益、无食物的静态面板估算。临时套装与武器效果按下方条件另算。",
+          "sands": "攻击力%",
+          "goblet": "火元素伤害加成",
+          "circlet": "暴击率 / 暴击伤害",
+          "priority": "暴击率、暴击伤害 ＞ 攻击力%",
+          "key": "生命之契普攻的双暴与攻击",
+          "note": "按攻击沙、谐律套，不计班尼特或云堇增益。无水、冰底时主要看普攻直伤，爆发按需治疗。已有丰富攻击时保留火伤杯。",
+          "weaponNote": "决斗与两把五星武器直接服务普攻。峡湾长歌的精通在这些直伤队收益有限，优先双暴或攻击武器。",
+          "weapon4": [
+            "决斗之枪",
+            "黑岩刺枪"
+          ],
+          "weapon5": [
+            "赤月之形",
+            "和璞鸢"
+          ],
+          "stats": [
+            [
+              "攻击力",
+              "1,800–2,350"
+            ],
+            [
+              "暴击率",
+              "70–85%"
+            ],
+            [
+              "暴击伤害",
+              "150–200%"
+            ],
+            [
+              "元素充能效率",
+              "100–115%"
+            ]
+          ]
+        },
+        "melt": {
+          "base": 0,
+          "name": "生命之契 · 融化普攻",
+          "source": "https://keqingmains.com/q/arlecchino-quickguide/",
+          "panelBasis": "角色与武器均为 90 级，按无队友增益、无食物的静态面板估算。临时套装与武器效果按下方条件另算。",
+          "key": "能触发融化的火伤双暴",
+          "note": "茜特菈莉提供冰底。按决斗之枪或赤月之形估算，重要普攻能稳定融化时精通词条有价值。生命之契和暴击仍决定非反应段伤害。"
+        }
+      }
     },
     {
       "id": "wanderer",
@@ -2449,7 +3104,20 @@ window.TEYVAT_ATLAS = {
           "title": "二番·箙岛廓白浪",
           "icon": "UI_Talent_S_Wanderer_02"
         }
-      ]
+      ],
+      "gearProfiles": {
+        "driver": {
+          "base": 0,
+          "name": "四星感电 · 风套驾驶",
+          "source": "https://keqingmains.com/q/wanderer-quickguide/",
+          "panelBasis": "角色与武器均为 90 级，按无队友增益、无食物的静态面板估算。临时套装与武器效果按下方条件另算。",
+          "set": "翠绿之影 4件",
+          "alt": "若流浪者本人投入显著更高，沙上楼阁史话 4件可提高其个人风伤。",
+          "key": "风套减抗与站场双暴",
+          "note": "按攻击沙、风伤杯、暴击武器估算。站场扩散水雷以降低相应抗性，让行秋、菲谢尔和北斗受益，个人普攻仍按攻击与双暴配装。",
+          "weaponNote": "流浪乐章或图莱杜拉的回忆偏向个人风伤。选武器时保留能支撑站场直伤的暴击、暴伤与攻击。"
+        }
+      }
     },
     {
       "id": "diluc",
@@ -2537,7 +3205,55 @@ window.TEYVAT_ATLAS = {
           "title": "罪罚裁断",
           "icon": "UI_Talent_S_Diluc_01"
         }
-      ]
+      ],
+      "gearProfiles": {
+        "plunge": {
+          "base": 0,
+          "name": "蒸发下落 · 闲云增幅",
+          "source": "https://keqingmains.com/q/diluc-quickguide/",
+          "panelBasis": "角色与武器均为 90 级，按无队友增益、无食物的静态面板估算。临时套装与武器效果按下方条件另算。",
+          "set": "炽烈的炎之魔女 4件",
+          "alt": "与芙宁娜同队可用逐影猎人 4件，满层额外提供 36% 暴击率。",
+          "key": "下落蒸发精通与双暴",
+          "note": "按魔女套、饰铁之花或螭骨剑、静态面板估算。先取得火附魔，再在闲云爆发期间做下落；有六命班尼特时也能由领域提供附魔。",
+          "weaponNote": "硕果钩的常驻面板未显示限定下落的暴击率，实战查溢出。饰铁较容易补精通，螭骨需要尽量维持层数。",
+          "weapon4": [
+            "硕果钩",
+            "螭骨剑",
+            "饰铁之花"
+          ],
+          "weapon5": [
+            "苇海信标",
+            "狼的末路"
+          ],
+          "stats": [
+            [
+              "元素精通",
+              "150–300"
+            ],
+            [
+              "暴击率",
+              "65–80%"
+            ],
+            [
+              "暴击伤害",
+              "145–190%"
+            ],
+            [
+              "元素充能效率",
+              "100–130%"
+            ]
+          ]
+        },
+        "melt": {
+          "base": 0,
+          "name": "染冰融化 · 火伤斩击",
+          "source": "https://keqingmains.com/q/diluc-quickguide/",
+          "panelBasis": "角色与武器均为 90 级，按无队友增益、无食物的静态面板估算。临时套装与武器效果按下方条件另算。",
+          "key": "融化命中率与双暴",
+          "note": "以攻击或精通武器、魔女套估算。凯亚要维持冰底，万叶爆发若染火会抢反应。让重要战技打中冰附着目标时，精通沙才有足够收益。"
+        }
+      }
     },
     {
       "id": "ganyu",
@@ -2607,10 +3323,7 @@ window.TEYVAT_ATLAS = {
               "甘雨站到旋火轮能碰到目标的位置，将箭蓄到第二段。",
               "目标仍带火时射击。火附着较紧张时留住冰莲和爆发，避免抢掉重击的融化。"
             ]
-          },
-          "lineupKeys": [
-            "bennett.dehya.ganyu.nahida"
-          ]
+          }
         },
         {
           "name": "冻结对群",
@@ -2667,11 +3380,7 @@ window.TEYVAT_ATLAS = {
               "温迪朝敌群开风眼聚怪并染冰，莫娜补水冻结与星异。",
               "甘雨在安全位置蓄力，敌人转移或摆脱冻结时重新布置冰水。"
             ]
-          },
-          "lineupKeys": [
-            "diona.ganyu.kamisatoayato.venti",
-            "aloy.ganyu.jean.mona"
-          ]
+          }
         }
       ],
       "art": "ganyu",
@@ -2689,7 +3398,39 @@ window.TEYVAT_ATLAS = {
           "title": "饮露",
           "icon": "UI_Talent_S_Ganyu_01"
         }
-      ]
+      ],
+      "gearProfiles": {
+        "mono": {
+          "base": 1,
+          "name": "纯冰蓄力与爆发",
+          "source": "https://keqingmains.com/q/ganyu-quickguide/",
+          "panelBasis": "角色与武器均为 90 级，按无队友增益、无食物的静态面板估算。临时套装与武器效果按下方条件另算。",
+          "sands": "攻击力%",
+          "goblet": "冰元素伤害加成",
+          "circlet": "暴击伤害 / 暴击率",
+          "priority": "元素充能效率至够用 ＞ 暴击率、暴击伤害 ＞ 攻击力%",
+          "key": "按冰附着计算的双暴",
+          "note": "队中没有水；对带冰目标，冰套只有第一档 20% 暴击率。冰共鸣和甘雨天赋对蓄力箭的暴击要分别核算，别把天赋套给爆发。以攻击弓或双暴弓估算。",
+          "stats": [
+            [
+              "攻击力",
+              "1,750–2,200"
+            ],
+            [
+              "暴击率",
+              "45–65%"
+            ],
+            [
+              "暴击伤害",
+              "160–215%"
+            ],
+            [
+              "元素充能效率",
+              "110–140%"
+            ]
+          ]
+        }
+      }
     },
     {
       "id": "vodyanitsa",
@@ -2756,10 +3497,7 @@ window.TEYVAT_ATLAS = {
               "沃雅妮莎施放战技，召出角笛后切走。",
               "薇斯纳开战技并触发星扩散，在角笛持续期间使用高阶翔风剑。"
             ]
-          },
-          "lineupKeys": [
-            "faruzan.odette.vesna.vodyanitsa"
-          ]
+          }
         },
         {
           "name": "水队治疗增幅",
@@ -2811,12 +3549,7 @@ window.TEYVAT_ATLAS = {
               "沃雅妮莎开战技，若充能允许则接爆发。",
               "切那维莱特用战技或爆发产生源水之滴，接重击持续输出。"
             ]
-          },
-          "lineupKeys": [
-            "albedo.mona.traveler-hydro.vodyanitsa",
-            "dahlia.rosaria.skirk.vodyanitsa",
-            "alyosha.odette.sandrone.vodyanitsa"
-          ]
+          }
         }
       ],
       "constellationSource": "https://keqingmains.com/q/vodyanitsa-quickguide/",
@@ -2840,7 +3573,51 @@ window.TEYVAT_ATLAS = {
           "title": "穿彻风雪的余响",
           "icon": "UI_Talent_S_Vodyanitsa_02"
         }
-      ]
+      ],
+      "gearProfiles": {
+        "team-heal": {
+          "base": 1,
+          "name": "群疗增益 · 按水系人数充能",
+          "source": "https://keqingmains.com/q/vodyanitsa-quickguide/",
+          "panelBasis": "角色与武器均为 90 级，按无队友增益、无食物的静态面板估算。临时套装与武器效果按下方条件另算。",
+          "note": "沃雅妮莎与塔利雅组成双水，按试作金珀、每轮爆发估算；未计临时增益与双水共鸣。若主要依靠战技治疗，充能也可以相应降低。",
+          "stats": [
+            [
+              "生命值",
+              "50,000–60,000"
+            ],
+            [
+              "战技满额生命值",
+              "65,000"
+            ],
+            [
+              "元素充能效率（双水·金珀）",
+              "145–155%"
+            ]
+          ]
+        },
+        "single": {
+          "base": 1,
+          "name": "单水战技治疗 · 生命增益",
+          "source": "https://keqingmains.com/q/vodyanitsa-quickguide/",
+          "panelBasis": "角色与武器均为 90 级，按无队友增益、无食物的静态面板估算。临时套装与武器效果按下方条件另算。",
+          "note": "桑多涅队只有一名水角色。按生命武器，以战技提供治疗和增益，爆发留作急救。若想每轮都开大，改充能沙或金珀并在无击杀时实测；双水数值不适用于这里。",
+          "stats": [
+            [
+              "生命值",
+              "50,000–60,000"
+            ],
+            [
+              "战技满额生命值",
+              "65,000"
+            ],
+            [
+              "元素充能效率",
+              "100% 起（爆发按需）"
+            ]
+          ]
+        }
+      }
     },
     {
       "id": "traveler-cryo",
@@ -2911,10 +3688,7 @@ window.TEYVAT_ATLAS = {
               "冰主施放战技，站场普攻，在凝冰之刃就绪时使用强化重击。",
               "观察寒辉层数，能接近满层时释放爆发，再轮换队友刷新后台技能。"
             ]
-          },
-          "lineupKeys": [
-            "alyosha.diona.sucrose.traveler-cryo"
-          ]
+          }
         },
         {
           "name": "星扩散后台辅助",
@@ -2971,11 +3745,7 @@ window.TEYVAT_ATLAS = {
               "砂糖扩散冰并分享精通，再交薇斯纳站场打星扩散。",
               "冰晶到期或新一波敌人出现时重放战技，积攒寒辉后视时机补爆发。"
             ]
-          },
-          "lineupKeys": [
-            "lanyan.odette.traveler-cryo.yumemizukimizuki",
-            "faruzan.odette.traveler-cryo.vesna"
-          ]
+          }
         }
       ],
       "constellationSource": "https://wiki.biligame.com/ys/%E6%97%85%E8%A1%8C%E8%80%85/%E5%86%B0/%E6%94%BB%E7%95%A5",
@@ -2994,7 +3764,21 @@ window.TEYVAT_ATLAS = {
           "title": "嗡鸣的陨冰",
           "icon": "UI_Talent_S_PlayerIce_02"
         }
-      ]
+      ],
+      "gearProfiles": {
+        "off-cryo": {
+          "base": 1,
+          "name": "星超导后台 · 战技挂冰",
+          "source": "https://wiki.biligame.com/ys/%E6%97%85%E8%A1%8C%E8%80%85/%E5%86%B0/%E6%94%BB%E7%95%A5",
+          "panelBasis": "角色与武器均为 90 级，按无队友增益、无食物的静态面板估算。临时套装与武器效果按下方条件另算。",
+          "key": "后台挂冰与攻击力",
+          "note": "以剧情单手剑或西风剑、后台战技命中并按实际轮次开大估算。先保证寒辉机制与后台冰附着，六命若要覆盖星烁增益需能开爆发。站场普攻所占伤害不纳入这套目标。",
+          "roles": [
+            "辅助",
+            "后台输出"
+          ]
+        }
+      }
     },
     {
       "id": "alyosha",
@@ -3337,10 +4121,7 @@ window.TEYVAT_ATLAS = {
               "杜林按战技、普攻、元素爆发，进入黑度形态。",
               "洛恩开战技，反复用一段普攻接重击维持冰附着，让杜林的后台火伤融化。"
             ]
-          },
-          "lineupKeys": [
-            "durin.lohen.nicole.prune"
-          ]
+          }
         },
         {
           "name": "燃烧融化",
@@ -3420,7 +4201,39 @@ window.TEYVAT_ATLAS = {
           "title": "凡飞翔者，皆为靶标",
           "icon": "UI_Talent_S_Lohen_02"
         }
-      ]
+      ],
+      "gearProfiles": {
+        "cryo": {
+          "base": 0,
+          "name": "纯冰直伤 · 站场速切",
+          "source": "https://keqingmains.com/q/lohen-quickguide/",
+          "panelBasis": "角色与武器均为 90 级，按无队友增益、无食物的静态面板估算。临时套装与武器效果按下方条件另算。",
+          "sands": "攻击力%",
+          "goblet": "冰元素伤害加成 / 攻击力%",
+          "circlet": "暴击率 / 暴击伤害",
+          "priority": "暴击率、暴击伤害 ＞ 攻击力% ＞ 按循环补充能",
+          "key": "冰伤双暴与攻击力",
+          "note": "按攻击沙、风起之日、暴击或攻击武器估算。无火位时按冰直伤打普攻接重击，副词条优先双暴、攻击，面板另查风起和双冰共鸣的条件暴击。",
+          "stats": [
+            [
+              "攻击力",
+              "1,750–2,200"
+            ],
+            [
+              "暴击率",
+              "55–75%"
+            ],
+            [
+              "暴击伤害",
+              "145–195%"
+            ],
+            [
+              "元素充能效率",
+              "100–120%"
+            ]
+          ]
+        }
+      }
     },
     {
       "id": "prune",
@@ -3604,7 +4417,47 @@ window.TEYVAT_ATLAS = {
           "title": "喜或悲的谕告",
           "icon": "UI_Talent_S_Linnea_02"
         }
-      ]
+      ],
+      "gearProfiles": {
+        "healing": {
+          "base": 0,
+          "name": "逐轮群疗 · 防御辅助",
+          "source": "https://keqingmains.com/q/linnea-quickguide/",
+          "panelBasis": "角色与武器均为 90 级，按无队友增益、无食物的静态面板估算。临时套装与武器效果按下方条件另算。",
+          "sands": "元素充能效率 / 防御力%",
+          "goblet": "防御力%",
+          "circlet": "治疗加成 / 暴击率",
+          "key": "爆发充能与防御治疗量",
+          "note": "以每轮给奈芙尔队群疗为目标，按无额外西风产球估算。额外一次西风触发可降低需求，生存达标后再追求后台伤害。",
+          "weaponNote": "先考虑西风猎弓。已有霜结的誓金枝或若水时，要用副词条补足充能；换武器后重新实测群疗覆盖。",
+          "weapon4": [
+            "西风猎弓",
+            "罗网勾针"
+          ],
+          "weapon5": [
+            "霜结的誓金枝",
+            "若水"
+          ],
+          "roles": [
+            "治疗",
+            "辅助"
+          ],
+          "stats": [
+            [
+              "元素充能效率",
+              "170–185%"
+            ],
+            [
+              "防御力",
+              "2,000–2,450"
+            ],
+            [
+              "暴击率（西风）",
+              "35–50%"
+            ]
+          ]
+        }
+      }
     },
     {
       "id": "varka",
@@ -3697,7 +4550,20 @@ window.TEYVAT_ATLAS = {
           "title": "「待天光破晓，我们便要踏上征途」",
           "icon": "UI_Talent_S_Varka_02"
         }
-      ]
+      ],
+      "gearProfiles": {
+        "electro": {
+          "base": 0,
+          "name": "双风双雷 · 强化风雷斩击",
+          "source": "https://keqingmains.com/q/varka-quickguide/",
+          "panelBasis": "角色与武器均为 90 级，按无队友增益、无食物的静态面板估算。临时套装与武器效果按下方条件另算。",
+          "sands": "攻击力%",
+          "goblet": "攻击力% / 雷元素伤害加成",
+          "circlet": "暴击伤害 / 暴击率",
+          "key": "双暴与风雷两段的攻击收益",
+          "note": "按风起之日、螭骨剑或攻击型大剑及静态面板估算。双雷时法尔伽的元素段转为雷；攻击杯同时照顾风、雷两段。同词条水平下结合强化连段的实际伤害比较。"
+        }
+      }
     },
     {
       "id": "zibai",
@@ -3860,15 +4726,7 @@ window.TEYVAT_ATLAS = {
               "纳西妲标记目标，菈乌玛用战技和爆发启动增幅。",
               "切奈芙尔开战技并打强化重击，等下一轮再让哥伦比娅补水。"
             ]
-          },
-          "lineupKeys": [
-            "columbina.lauma.linnea.nefer",
-            "chiori.columbina.illuga.navia",
-            "columbina.gorou.kachina.noelle",
-            "aratakiitto.columbina.illuga.linnea",
-            "columbina.ineffa.xilonen.yumemizukimizuki",
-            "columbina.fischl.flins.xilonen"
-          ]
+          }
         },
         {
           "name": "站场月绽放",
@@ -4037,7 +4895,17 @@ window.TEYVAT_ATLAS = {
           "title": "魇夜之莺",
           "icon": "UI_Talent_S_Illuga_04"
         }
-      ]
+      ],
+      "gearProfiles": {
+        "geo-buff": {
+          "base": 0,
+          "name": "纯岩辅助 · 岩伤增益",
+          "source": "https://keqingmains.com/q/illuga-quickguide/",
+          "panelBasis": "角色与武器均为 90 级，按无队友增益、无食物的静态面板估算。临时套装与武器效果按下方条件另算。",
+          "key": "每轮增益与元素精通",
+          "note": "按西风长枪与多岩供球估算，面向普通岩伤使用爆发层数；没有水位时不产生月结晶。优先每轮能开大，然后以精通提高其岩伤增益。"
+        }
+      }
     },
     {
       "id": "durin",
@@ -4107,13 +4975,7 @@ window.TEYVAT_ATLAS = {
               "杜林连续按两次战技进入白化形态，再施放元素爆发。",
               "切瓦雷莎打下落攻击。奥兹消失时用菲谢尔的战技或爆发续上。"
             ]
-          },
-          "lineupKeys": [
-            "chasca.durin.ineffa.mona",
-            "chiori.durin.lyney.nicole",
-            "bennett.durin.varka.venti",
-            "chevreuse.durin.fischl.razor"
-          ]
+          }
         },
         {
           "name": "黑焰融化",
@@ -4172,10 +5034,7 @@ window.TEYVAT_ATLAS = {
               "杜林先按战技，再按普通攻击转黑度形态，随后开爆发。",
               "切洛恩开战技，以普攻接重击保持冰附着。"
             ]
-          },
-          "lineupKeys": [
-            "durin.lohen.nicole.prune"
-          ]
+          }
         }
       ],
       "constellationSource": "https://keqingmains.com/q/durin-quickguide/",
@@ -4288,7 +5147,65 @@ window.TEYVAT_ATLAS = {
           "title": "最渺小的幸运",
           "icon": "UI_Talent_S_Jahoda_04"
         }
-      ]
+      ],
+      "gearProfiles": {
+        "lunar-heal": {
+          "base": 0,
+          "name": "月反应队 · 爆发治疗",
+          "source": "https://keqingmains.com/q/jahoda-quickguide/",
+          "panelBasis": "角色与武器均为 90 级，按无队友增益、无食物的静态面板估算。临时套装与武器效果按下方条件另算。",
+          "set": "纺月的夜歌 4件",
+          "alt": "已有队友穿纺月时可换昔日宗室之仪 4件或高充能治疗装，避免同套团队效果重复。",
+          "key": "每轮治疗所需充能",
+          "note": "单风、没有第二雷位，奈芙尔打月绽放。表中以西风猎弓、治疗爆发每轮一次估算。改用非充能弓时要再次检查循环。",
+          "stats": [
+            [
+              "元素充能效率（零命西风）",
+              "200–255%"
+            ],
+            [
+              "元素充能效率（四命西风）",
+              "170–220%"
+            ],
+            [
+              "攻击力",
+              "1,350–1,800"
+            ],
+            [
+              "暴击率（西风）",
+              "40–55%"
+            ]
+          ]
+        },
+        "double-anemo": {
+          "base": 0,
+          "name": "月反应队 · 爆发治疗",
+          "source": "https://keqingmains.com/q/jahoda-quickguide/",
+          "panelBasis": "角色与武器均为 90 级，按无队友增益、无食物的静态面板估算。临时套装与武器效果按下方条件另算。",
+          "set": "纺月的夜歌 4件",
+          "alt": "已有队友穿纺月时可换昔日宗室之仪 4件或高充能治疗装，避免同套团队效果重复。",
+          "key": "每轮治疗所需充能",
+          "note": "伊法与雅珂达双风，伊法已负责翠绿减抗。表中以西风猎弓、治疗爆发每轮一次估算。改用非充能弓时要再次检查循环。",
+          "stats": [
+            [
+              "元素充能效率（零命西风）",
+              "145–180%"
+            ],
+            [
+              "元素充能效率（四命西风）",
+              "115–140%"
+            ],
+            [
+              "攻击力",
+              "1,350–1,800"
+            ],
+            [
+              "暴击率（西风）",
+              "40–55%"
+            ]
+          ]
+        }
+      }
     },
     {
       "id": "manekin",
@@ -4358,7 +5275,8 @@ window.TEYVAT_ATLAS = {
               "奇偶施放一次战技，以火元素普攻触发行秋、夜兰的协同攻击。",
               "第一段 4 秒转化结束，再用第二次战技接续火元素普攻。"
             ]
-          }
+          },
+          "resonance": "火"
         },
         {
           "name": "大世界物理普攻",
@@ -4421,7 +5339,80 @@ window.TEYVAT_ATLAS = {
           "tag": "无命之座",
           "text": "男女奇偶共用这两套大世界玩法，目前均无可解锁命座。提升集中在等级、武器、圣遗物与队友配置。"
         }
-      ]
+      ],
+      "gearProfiles": {
+        "hydro-bloom": {
+          "base": 0,
+          "name": "水共鸣 · 丰穰之核驾驶",
+          "source": "https://gamewith.net/genshin-impact/article/show/71084",
+          "panelBasis": "角色与武器均为 90 级，按无队友增益、无食物的静态面板估算。临时套装与武器效果按下方条件另算。",
+          "sands": "元素精通",
+          "goblet": "元素精通",
+          "circlet": "元素精通",
+          "set": "饰金之梦 4件",
+          "alt": "乐园遗落之花 4件，或两套精通两件套。",
+          "priority": "元素精通 ＞ 生命值%",
+          "key": "水转化普攻触发的绽放精通",
+          "note": "大世界机制示例。先将旅行者切水，按铁蜂刺与三精通主词条估算。奇偶在草附着上触发绽放时才用自己的精通，注意瑶瑶治疗能否跟上自伤。",
+          "weaponNote": "两把四星剑均有精通。苍古的精通可用于奇偶触发的草原核，武器普攻增伤只影响剑击本身。",
+          "resonance": "水",
+          "weapon4": [
+            "铁蜂刺",
+            "西福斯的月光"
+          ],
+          "weapon5": [
+            "苍古自由之誓"
+          ],
+          "stats": [
+            [
+              "元素精通",
+              "750–950"
+            ],
+            [
+              "角色等级",
+              "90"
+            ]
+          ]
+        },
+        "dendro-driver": {
+          "base": 0,
+          "name": "草共鸣 · 超绽放挂草",
+          "source": "https://gamewith.net/genshin-impact/article/show/71084",
+          "panelBasis": "角色与武器均为 90 级，按无队友增益、无食物的静态面板估算。临时套装与武器效果按下方条件另算。",
+          "sands": "攻击力%",
+          "goblet": "草元素伤害加成",
+          "circlet": "暴击率 / 暴击伤害",
+          "set": "深林的记忆 4件",
+          "alt": "若队友已带深林，可按普攻伤害使用角斗士的终幕礼 4件。",
+          "priority": "暴击率、暴击伤害 ＞ 攻击力%",
+          "key": "草伤杯与深林减抗覆盖",
+          "note": "大世界机制示例。先让旅行者切草，按黑剑或笼钓瓶一心估算。两次战技分开命中以维持深林减抗，随后用草转化普攻挂草。点核的是久岐忍，超绽放结算她的精通。",
+          "weaponNote": "黑剑与波乱强化草转化普攻。已有雾切可兼顾元素伤害和双暴，把精通武器留给久岐忍。",
+          "resonance": "草",
+          "weapon4": [
+            "黑剑",
+            "笼钓瓶一心"
+          ],
+          "weapon5": [
+            "雾切之回光",
+            "波乱月白经津"
+          ],
+          "stats": [
+            [
+              "攻击力",
+              "1,550–2,000"
+            ],
+            [
+              "暴击率",
+              "55–75%"
+            ],
+            [
+              "暴击伤害",
+              "120–165%"
+            ]
+          ]
+        }
+      }
     },
     {
       "id": "nefer",
@@ -4605,7 +5596,62 @@ window.TEYVAT_ATLAS = {
           "title": "「纺出那终北的告诫与述说」",
           "icon": "UI_Talent_S_Lauma_02"
         }
-      ]
+      ],
+      "gearProfiles": {
+        "seed": {
+          "base": 0,
+          "name": "草原核辅助 · 减抗与精通",
+          "source": "https://keqingmains.com/q/lauma-quickguide/",
+          "panelBasis": "角色与武器均为 90 级，按无队友增益、无食物的静态面板估算。临时套装与武器效果按下方条件另算。",
+          "set": "深林的记忆 4件",
+          "alt": "队友已稳定穿深林时可穿纺月的夜歌 4件，避免重复草抗削减。",
+          "key": "减草抗覆盖后堆元素精通",
+          "note": "零命、双草且没有奈芙尔，一轮一次爆发。四命后参考 105–130%。按精通法器、爆发依循环使用估算。普通绽放、丰穰之核与烈绽放由实际触发者的等级精通决定；菈乌玛负责挂草、减抗及天赋增益。",
+          "weapon4": [
+            "天光的纺琴",
+            "西风秘典"
+          ],
+          "weapon5": [
+            "纺夜天镜",
+            "千夜浮梦"
+          ],
+          "stats": [
+            [
+              "元素精通",
+              "800–1,000"
+            ],
+            [
+              "元素充能效率",
+              "140–175%"
+            ],
+            [
+              "暴击率（西风）",
+              "35–50%"
+            ]
+          ]
+        },
+        "nefer-double": {
+          "base": 0,
+          "name": "奈芙尔双草增幅",
+          "source": "https://keqingmains.com/q/lauma-quickguide/",
+          "panelBasis": "角色与武器均为 90 级，按无队友增益、无食物的静态面板估算。临时套装与武器效果按下方条件另算。",
+          "note": "零命、双草奈芙尔队，一轮一次爆发。四命后参考 155–165%。按队伍常规西风产球估算，额外一次西风通常还能降低约 15–25% 的充能要求。先确保覆盖奈芙尔重击窗口。",
+          "stats": [
+            [
+              "元素精通",
+              "800–1,000"
+            ],
+            [
+              "元素充能效率",
+              "210–225%"
+            ],
+            [
+              "暴击率（西风）",
+              "35–50%"
+            ]
+          ]
+        }
+      }
     },
     {
       "id": "flins",
@@ -4787,7 +5833,37 @@ window.TEYVAT_ATLAS = {
           "title": "天才之为构造之责任",
           "icon": "UI_Talent_S_Aino_04"
         }
-      ]
+      ],
+      "gearProfiles": {
+        "freeze": {
+          "base": 0,
+          "name": "冻结挂水 · 爆发覆盖",
+          "source": "https://keqingmains.com/q/aino-quickguide/",
+          "panelBasis": "角色与武器均为 90 级，按无队友增益、无食物的静态面板估算。临时套装与武器效果按下方条件另算。",
+          "sands": "元素充能效率",
+          "goblet": "攻击力% / 水元素伤害加成",
+          "circlet": "暴击率",
+          "set": "昔日宗室之仪 4件",
+          "alt": "宗室已由队友使用时仍可用纺月的夜歌 4件看重两件的充能，或使用流放者 4件帮助回能。",
+          "priority": "充能至水炮不断档 ＞ 西风暴击率 ＞ 个人伤害词条",
+          "key": "水炮持续挂水的充能",
+          "note": "以西风大剑与每轮一次战技一次爆发估算。冻结本身没有精通伤害收益，优先保证持续水附着。无西风低命参考约 190–250% 或更高。",
+          "stats": [
+            [
+              "元素充能效率（零命西风）",
+              "155–205%"
+            ],
+            [
+              "元素充能效率（四命西风）",
+              "125–165%"
+            ],
+            [
+              "暴击率（西风）",
+              "40–60%"
+            ]
+          ]
+        }
+      }
     },
     {
       "id": "ineffa",
@@ -4886,7 +5962,41 @@ window.TEYVAT_ATLAS = {
           "title": "辅助清理模块",
           "icon": "UI_Talent_S_Ineffa_02"
         }
-      ]
+      ],
+      "gearProfiles": {
+        "shield": {
+          "base": 0,
+          "name": "激化队护盾与后台雷伤",
+          "source": "https://keqingmains.com/q/ineffa-quickguide/",
+          "panelBasis": "角色与武器均为 90 级，按无队友增益、无食物的静态面板估算。临时套装与武器效果按下方条件另算。",
+          "sands": "攻击力%",
+          "goblet": "攻击力% / 雷元素伤害加成",
+          "circlet": "暴击率 / 暴击伤害",
+          "set": "黄金剧团 4件",
+          "alt": "若更重视护盾可用两套攻击力两件套。",
+          "priority": "攻击力%、双暴 ＞ 元素精通 ＞ 按轮转补充能",
+          "key": "攻击力护盾与雷伤双暴",
+          "note": "提纳里、纳西妲和八重队里没有水位，伊涅芙提供护盾与雷附着。以攻击武器或暴击武器、无临时增益估算，不按月感电触发伤害配装。",
+          "stats": [
+            [
+              "攻击力",
+              "2,000–2,550"
+            ],
+            [
+              "暴击率",
+              "60–78%"
+            ],
+            [
+              "暴击伤害",
+              "130–180%"
+            ],
+            [
+              "元素充能效率",
+              "100–140%"
+            ]
+          ]
+        }
+      }
     },
     {
       "id": "skirk",
@@ -4976,7 +6086,46 @@ window.TEYVAT_ATLAS = {
           "title": "坠渊",
           "icon": "UI_Talent_S_SkirkNew_02"
         }
-      ]
+      ],
+      "gearProfiles": {
+        "burst": {
+          "base": 0,
+          "name": "速切爆发 · 蛇之狡谋",
+          "source": "https://keqingmains.com/q/skirk-quickguide/",
+          "panelBasis": "角色与武器均为 90 级，按无队友增益、无食物的静态面板估算。临时套装与武器效果按下方条件另算。",
+          "set": "深廊终曲 4件",
+          "alt": "使用芙宁娜时仍可优先深廊；逐影需要叠层，短上场爆发较难吃满。",
+          "key": "爆发暴击与攻击力",
+          "note": "以海渊终曲或苍耀、静态且无冰共鸣估算。收集裂隙与战技积累蛇之狡谋后打爆发，短轮次不要先用普攻触发与深廊爆发加成相冲的效果。普通元素能量不能替代蛇之狡谋。",
+          "weaponNote": "有爱可菲群疗时容易清除海渊终曲的生命之契。狼牙直接照顾爆发，短时在场不要按满层被动估算。",
+          "weapon4": [
+            "海渊终曲",
+            "狼牙"
+          ],
+          "weapon5": [
+            "苍耀",
+            "雾切之回光"
+          ],
+          "stats": [
+            [
+              "攻击力",
+              "1,800–2,250"
+            ],
+            [
+              "暴击率",
+              "65–82%"
+            ],
+            [
+              "暴击伤害",
+              "165–215%"
+            ],
+            [
+              "元素充能效率",
+              "100% 即可"
+            ]
+          ]
+        }
+      }
     },
     {
       "id": "dahlia",
@@ -5067,7 +6216,34 @@ window.TEYVAT_ATLAS = {
           "title": "愿一切欢睦陪伴你",
           "icon": "UI_Talent_S_Dahlia_04"
         }
-      ]
+      ],
+      "gearProfiles": {
+        "double": {
+          "base": 0,
+          "name": "双水护盾与攻速",
+          "source": "https://keqingmains.com/q/dahlia-quickguide/",
+          "panelBasis": "角色与武器均为 90 级，按无队友增益、无食物的静态面板估算。临时套装与武器效果按下方条件另算。",
+          "note": "零命、双水，每轮爆发。按实战能否穿插第二次战技选档；成功触发西风可再下降。生命上限 40,000 对应天赋攻速满额。",
+          "stats": [
+            [
+              "生命值",
+              "30,000–40,000"
+            ],
+            [
+              "元素充能效率（一次战技）",
+              "170–230%"
+            ],
+            [
+              "元素充能效率（两次战技）",
+              "100–125%"
+            ],
+            [
+              "暴击率（西风）",
+              "40–60%"
+            ]
+          ]
+        }
+      }
     },
     {
       "id": "escoffier",
@@ -5163,7 +6339,84 @@ window.TEYVAT_ATLAS = {
           "title": "鲜香味腴的炖煮艺术",
           "icon": "UI_Talent_S_Escoffier_02"
         }
-      ]
+      ],
+      "gearProfiles": {
+        "triple": {
+          "base": 0,
+          "name": "三冰后台与群疗",
+          "source": "https://keqingmains.com/q/escoffier-quickguide/",
+          "panelBasis": "角色与武器均为 90 级，按无队友增益、无食物的静态面板估算。临时套装与武器效果按下方条件另算。",
+          "note": "按零命、每轮爆发与正常队友产球估算，四命后的对应档约 100–115%。全队冰水人数会影响减抗，混入其他元素时不能按纯水冰的满额减抗计算。",
+          "stats": [
+            [
+              "元素充能效率",
+              "120–150%"
+            ],
+            [
+              "攻击力",
+              "1,600–2,100"
+            ],
+            [
+              "暴击率",
+              "60–80%"
+            ],
+            [
+              "暴击伤害",
+              "125–175%"
+            ]
+          ]
+        },
+        "double": {
+          "base": 0,
+          "name": "双冰后台与群疗",
+          "source": "https://keqingmains.com/q/escoffier-quickguide/",
+          "panelBasis": "角色与武器均为 90 级，按无队友增益、无食物的静态面板估算。临时套装与武器效果按下方条件另算。",
+          "note": "按零命、每轮爆发与正常队友产球估算，四命后的对应档约 100–125%。全队冰水人数会影响减抗，混入其他元素时不能按纯水冰的满额减抗计算。",
+          "stats": [
+            [
+              "元素充能效率",
+              "130–165%"
+            ],
+            [
+              "攻击力",
+              "1,600–2,100"
+            ],
+            [
+              "暴击率",
+              "60–80%"
+            ],
+            [
+              "暴击伤害",
+              "125–175%"
+            ]
+          ]
+        },
+        "skirk-three": {
+          "base": 0,
+          "name": "丝柯克三冰 · 后台与群疗",
+          "source": "https://keqingmains.com/q/escoffier-quickguide/",
+          "panelBasis": "角色与武器均为 90 级，按无队友增益、无食物的静态面板估算。临时套装与武器效果按下方条件另算。",
+          "note": "按零命、每轮爆发与正常队友产球估算，四命后的对应档约 120–135%。全队冰水人数会影响减抗，混入其他元素时不能按纯水冰的满额减抗计算。",
+          "stats": [
+            [
+              "元素充能效率",
+              "155–175%"
+            ],
+            [
+              "攻击力",
+              "1,600–2,100"
+            ],
+            [
+              "暴击率",
+              "60–80%"
+            ],
+            [
+              "暴击伤害",
+              "125–175%"
+            ]
+          ]
+        }
+      }
     },
     {
       "id": "ifa",
@@ -5255,7 +6508,49 @@ window.TEYVAT_ATLAS = {
           "title": "糜烂应体的置换",
           "icon": "UI_Talent_S_Ifa_03"
         }
-      ]
+      ],
+      "gearProfiles": {
+        "short": {
+          "base": 0,
+          "name": "短上场供球与支援",
+          "source": "https://keqingmains.com/q/ifa-quickguide/",
+          "panelBasis": "角色与武器均为 90 级，按无队友增益、无食物的静态面板估算。临时套装与武器效果按下方条件另算。",
+          "sands": "元素精通 / 元素充能效率",
+          "goblet": "元素精通",
+          "circlet": "治疗加成 / 元素精通",
+          "set": "昔日宗室之仪 4件",
+          "alt": "班尼特若已带宗室，可用高精通两件套提高伊法治疗；实际有火可扩时也可带翠绿之影。",
+          "priority": "治疗所需精通 ＞ 按轮转补充能",
+          "key": "短时治疗与风微粒",
+          "note": "流浪者占用站场时间，伊法短时战技补风微粒，爆发按需。按精通法器估算，改用三星讨龙时面板精通较低，换人顺序要接给流浪者。",
+          "weaponNote": "祭礼和千夜提供精通，西风帮助全队回能。三星讨龙英杰谭在这支队也可用来直接增攻。",
+          "weapon4": [
+            "祭礼残章",
+            "西风秘典"
+          ],
+          "weapon5": [
+            "千夜浮梦"
+          ],
+          "roles": [
+            "辅助",
+            "治疗"
+          ],
+          "stats": [
+            [
+              "元素精通",
+              "550–800"
+            ],
+            [
+              "治疗加成",
+              "35.9%（治疗冠）"
+            ],
+            [
+              "元素充能效率",
+              "120–160%"
+            ]
+          ]
+        }
+      }
     },
     {
       "id": "varesa",
@@ -5504,10 +6799,7 @@ window.TEYVAT_ATLAS = {
               "砂糖在场扩冰、分享精通。瑞希有能量时先开爆发，再开战技进入梦浮。",
               "操控移动维持攻击范围，持续触发星扩散，血线偏低时拾取点心。"
             ]
-          },
-          "lineupKeys": [
-            "lanyan.odette.traveler-cryo.yumemizukimizuki"
-          ]
+          }
         },
         {
           "name": "常规扩散驾驶",
@@ -5560,11 +6852,7 @@ window.TEYVAT_ATLAS = {
               "瑞希有能量时先开爆发，再开战技进入梦浮。",
               "移动贴近敌群持续扩散，血量偏低时拾取点心治疗。"
             ]
-          },
-          "lineupKeys": [
-            "aino.furina.ororon.yumemizukimizuki",
-            "columbina.ineffa.xilonen.yumemizukimizuki"
-          ]
+          }
         }
       ],
       "constellationSource": "https://keqingmains.com/q/mizuki-quickguide/#Constellations",
@@ -5675,7 +6963,48 @@ window.TEYVAT_ATLAS = {
           "title": "长明的烛火",
           "icon": "UI_Talent_S_PlayerFire_02"
         }
-      ]
+      ],
+      "gearProfiles": {
+        "burgeon": {
+          "base": 0,
+          "name": "后台火触发 · 烈绽放",
+          "source": "https://keqingmains.com/q/pyro-traveler-quickguide/",
+          "panelBasis": "角色与武器均为 90 级，按无队友增益、无食物的静态面板估算。临时套装与武器效果按下方条件另算。",
+          "sands": "元素精通",
+          "goblet": "元素精通",
+          "circlet": "元素精通",
+          "set": "乐园遗落之花 4件",
+          "alt": "饰金之梦 4件或流浪大地的乐团 2件 + 饰金之梦 2件。",
+          "priority": "元素精通 ＞ 按需充能",
+          "key": "90 级与触发者的元素精通",
+          "note": "按铁蜂刺、五星精通三主词条估算。以战技点核，爆发按需延长夜魂。等级与精通决定烈绽放伤害，队友负责草抗削减。",
+          "weaponNote": "铁蜂刺可锻造，西福斯以精通换取部分充能；苍古兼顾精通与团队普攻类增益。武器的普通增伤不会直接放大烈绽放。",
+          "weapon4": [
+            "铁蜂刺",
+            "西福斯的月光"
+          ],
+          "weapon5": [
+            "苍古自由之誓"
+          ],
+          "roles": [
+            "后台输出"
+          ],
+          "stats": [
+            [
+              "元素精通",
+              "750–950"
+            ],
+            [
+              "元素充能效率",
+              "100–140%"
+            ],
+            [
+              "角色等级",
+              "90"
+            ]
+          ]
+        }
+      }
     },
     {
       "id": "citlali",
@@ -6046,7 +7375,17 @@ window.TEYVAT_ATLAS = {
           "title": "致深泉的颂赞",
           "icon": "UI_Talent_S_Olorun_04"
         }
-      ]
+      ],
+      "gearProfiles": {
+        "nightsoul": {
+          "base": 0,
+          "name": "夜魂协同 · 后台雷伤",
+          "source": "https://keqingmains.com/q/ororon-quickguide/",
+          "panelBasis": "角色与武器均为 90 级，按无队友增益、无食物的静态面板估算。临时套装与武器效果按下方条件另算。",
+          "key": "绘卷覆盖与雷伤双暴",
+          "note": "按绘卷套与后台雷伤武器估算。无水位时靠队友夜魂性质伤害等条件触发天赋协同；优先双暴、攻击与实际轮转需要的充能。"
+        }
+      }
     },
     {
       "id": "xilonen",
@@ -6131,7 +7470,34 @@ window.TEYVAT_ATLAS = {
           "title": "献予灼原的五重奏",
           "icon": "UI_Talent_S_Xilonen_02"
         }
-      ]
+      ],
+      "gearProfiles": {
+        "single": {
+          "base": 0,
+          "name": "单岩减抗与爆发治疗",
+          "source": "https://keqingmains.com/q/xilonen-quickguide/",
+          "panelBasis": "角色与武器均为 90 级，按无队友增益、无食物的静态面板估算。临时套装与武器效果按下方条件另算。",
+          "note": "按本人接到战技微粒、每轮都需要爆发治疗估算。若快速切走让队友接球，一次战技时约 205–250%。队友需要治疗或芙宁娜叠层时优先充能。",
+          "stats": [
+            [
+              "元素充能效率（每轮一次战技）",
+              "170–190%"
+            ],
+            [
+              "元素充能效率（每轮两次战技）",
+              "115–125%"
+            ],
+            [
+              "防御力",
+              "2,200–3,000"
+            ],
+            [
+              "暴击率（西风）",
+              "40–55%"
+            ]
+          ]
+        }
+      }
     },
     {
       "id": "kinich",
@@ -6607,7 +7973,39 @@ window.TEYVAT_ATLAS = {
           "title": "「自此，直面长夜之危」",
           "icon": "UI_Talent_S_Clorinde_02"
         }
-      ]
+      ],
+      "gearProfiles": {
+        "direct": {
+          "base": 0,
+          "name": "雷伤普攻 · 直伤站场",
+          "source": "https://keqingmains.com/q/clorinde-quickguide/",
+          "panelBasis": "角色与武器均为 90 级，按无队友增益、无食物的静态面板估算。临时套装与武器效果按下方条件另算。",
+          "sands": "攻击力%",
+          "goblet": "雷元素伤害加成",
+          "circlet": "暴击伤害 / 暴击率",
+          "priority": "双暴（计入天赋） ＞ 攻击力% ＞ 按轮转补充能",
+          "key": "攻击与计入天赋的暴击率",
+          "note": "按海渊终曲或暴击单手剑估算。此队没有草位，不为超激化堆精通；实战天赋最多再给 20% 暴击率。满额攻击增益另计。",
+          "stats": [
+            [
+              "攻击力",
+              "1,800–2,350"
+            ],
+            [
+              "暴击率",
+              "60–80%"
+            ],
+            [
+              "暴击伤害",
+              "145–195%"
+            ],
+            [
+              "元素充能效率",
+              "100–130%"
+            ]
+          ]
+        }
+      }
     },
     {
       "id": "sigewinne",
@@ -6794,7 +8192,17 @@ window.TEYVAT_ATLAS = {
           "title": "真念鸵羽集",
           "icon": "UI_Talent_S_Sethos_03"
         }
-      ]
+      ],
+      "gearProfiles": {
+        "lunar": {
+          "base": 0,
+          "name": "月感电队 · 穿透蓄力",
+          "source": "https://keqingmains.com/q/sethos-quickguide/",
+          "panelBasis": "角色与武器均为 90 级，按无队友增益、无食物的静态面板估算。临时套装与武器效果按下方条件另算。",
+          "key": "瞑弦矢精通与双暴",
+          "note": "按精通沙与雷伤杯估算。即使没有草队友，赛索斯仍有精通转化的蓄力收益。月感电须计不同参与者的面板；不把伊涅芙的反应伤害算进赛索斯个人数值。"
+        }
+      }
     },
     {
       "id": "chiori",
@@ -6981,7 +8389,91 @@ window.TEYVAT_ATLAS = {
           "title": "鹤唳远人间",
           "icon": "UI_Talent_S_Liuyun_02"
         }
-      ]
+      ],
+      "gearProfiles": {
+        "vv": {
+          "base": 0,
+          "name": "单风下落增幅 · 风套",
+          "source": "https://keqingmains.com/q/xianyun-quickguide/",
+          "panelBasis": "角色与武器均为 90 级，按无队友增益、无食物的静态面板估算。临时套装与武器效果按下方条件另算。",
+          "sands": "元素充能效率 / 攻击力%",
+          "goblet": "攻击力%",
+          "circlet": "攻击力% / 暴击率（西风）",
+          "set": "翠绿之影 4件",
+          "alt": "队内另有人负责风套时可用昔日宗室之仪 4件；已有宗室时可用攻击两件套组合。",
+          "priority": "每轮爆发所需充能 ＞ 攻击力% ＞ 暴击率（仅西风）",
+          "key": "单风每轮开大后堆攻击",
+          "note": "单风队，治疗和下落均依赖爆发。鹤鸣只触发五次时约 190–260%；西风产球、队友装备和延长轮次都会改变实测结果。攻击目标不含队友临时加攻。",
+          "weaponNote": "零命单风常优先西风或证誓。鹤鸣按队友实际命中下落的次数回能；能量已足再看天空之卷的高攻击。",
+          "weapon4": [
+            "西风秘典",
+            "证誓之明瞳"
+          ],
+          "weapon5": [
+            "鹤鸣余音",
+            "天空之卷"
+          ],
+          "stats": [
+            [
+              "元素充能效率（常规武器）",
+              "220–300%"
+            ],
+            [
+              "元素充能效率（鹤鸣·八次触发）",
+              "165–220%"
+            ],
+            [
+              "攻击力",
+              "2,400–3,200"
+            ]
+          ]
+        },
+        "xiao": {
+          "base": 0,
+          "name": "多风供球 · 魈下落增幅",
+          "source": "https://keqingmains.com/q/xianyun-quickguide/",
+          "panelBasis": "角色与武器均为 90 级，按无队友增益、无食物的静态面板估算。临时套装与武器效果按下方条件另算。",
+          "note": "按魈、班尼特与珐露珊同队，闲云使用常规武器，每轮开爆发。六命前后产球差异很大；若改用鹤鸣并完成八次回能，两个档可降至约 130–135% 与约 100%。",
+          "stats": [
+            [
+              "攻击力",
+              "2,650–3,550"
+            ],
+            [
+              "元素充能效率（魈与珐露珊·六命前）",
+              "185–195%"
+            ],
+            [
+              "元素充能效率（六命珐露珊）",
+              "120–130%"
+            ]
+          ]
+        },
+        "xiao-blue": {
+          "base": 0,
+          "name": "魈三风 · 蓝砚供球",
+          "source": "https://keqingmains.com/q/xianyun-quickguide/",
+          "panelBasis": "角色与武器均为 90 级，按无队友增益、无食物的静态面板估算。临时套装与武器效果按下方条件另算。",
+          "set": "昔日宗室之仪 4件",
+          "alt": "若另有人穿宗室，可用两套攻击两件套提高下落增益。",
+          "key": "多风爆发循环与攻击",
+          "note": "蓝砚是第三个风位；按西风秘典、队友风球与每轮开大给出起步范围。微粒喂给魈或闲云会改变需求。鹤鸣回能按队友下落命中次数另算，不按六命珐露珊的产球计算。",
+          "stats": [
+            [
+              "元素充能效率",
+              "150–200%"
+            ],
+            [
+              "攻击力",
+              "2,500–3,350"
+            ],
+            [
+              "暴击率（西风）",
+              "40–55%"
+            ]
+          ]
+        }
+      }
     },
     {
       "id": "gaming",
@@ -7076,7 +8568,67 @@ window.TEYVAT_ATLAS = {
           "title": "百兽俱驯",
           "icon": "UI_Talent_S_Gaming_04"
         }
-      ]
+      ],
+      "gearProfiles": {
+        "melt": {
+          "base": 0,
+          "name": "融化下落 · 班尼特供球",
+          "source": "https://keqingmains.com/q/gaming-quickguide/",
+          "panelBasis": "角色与武器均为 90 级，按无队友增益、无食物的静态面板估算。临时套装与武器效果按下方条件另算。",
+          "note": "以魔女套、攻击或精通大剑、每轮爆发估算。同为下落输出，融化或蒸发队的实际产球不同。要确保落地时目标仍有相应的冰或水附着。",
+          "stats": [
+            [
+              "元素充能效率（零至三命）",
+              "170–180%"
+            ],
+            [
+              "元素充能效率（四命起）",
+              "130–135%"
+            ],
+            [
+              "元素精通",
+              "140–280"
+            ],
+            [
+              "暴击率",
+              "60–80%"
+            ],
+            [
+              "暴击伤害",
+              "130–180%"
+            ]
+          ]
+        },
+        "nicole": {
+          "base": 0,
+          "name": "蒸发下落 · 尼可供球",
+          "source": "https://keqingmains.com/q/gaming-quickguide/",
+          "panelBasis": "角色与武器均为 90 级，按无队友增益、无食物的静态面板估算。临时套装与武器效果按下方条件另算。",
+          "note": "以魔女套、攻击或精通大剑、每轮爆发估算。同为下落输出，融化或蒸发队的实际产球不同。要确保落地时目标仍有相应的冰或水附着。",
+          "stats": [
+            [
+              "元素充能效率（零至三命）",
+              "115–125%"
+            ],
+            [
+              "元素充能效率（四命起）",
+              "约 100%"
+            ],
+            [
+              "元素精通",
+              "140–280"
+            ],
+            [
+              "暴击率",
+              "60–80%"
+            ],
+            [
+              "暴击伤害",
+              "130–180%"
+            ]
+          ]
+        }
+      }
     },
     {
       "id": "navia",
@@ -7354,7 +8906,59 @@ window.TEYVAT_ATLAS = {
           "title": "以督促为责任",
           "icon": "UI_Talent_S_Charlotte_03"
         }
-      ]
+      ],
+      "gearProfiles": {
+        "triple": {
+          "base": 0,
+          "name": "三冰群疗",
+          "source": "https://keqingmains.com/q/charlotte-quickguide/",
+          "panelBasis": "角色与武器均为 90 级，按无队友增益、无食物的静态面板估算。临时套装与武器效果按下方条件另算。",
+          "note": "三冰、精五金珀与每轮爆发估算。额外西风产球通常降低约 15% 充能需求；四命命中标记目标还能回能。",
+          "stats": [
+            [
+              "元素充能效率（精五金珀）",
+              "约 150%"
+            ],
+            [
+              "元素充能效率（其他武器）",
+              "约 180%"
+            ],
+            [
+              "攻击力",
+              "1,500–2,000"
+            ],
+            [
+              "治疗加成",
+              "35.9%（治疗冠）"
+            ]
+          ]
+        },
+        "double": {
+          "base": 0,
+          "name": "双冰群疗",
+          "source": "https://keqingmains.com/q/charlotte-quickguide/",
+          "panelBasis": "角色与武器均为 90 级，按无队友增益、无食物的静态面板估算。临时套装与武器效果按下方条件另算。",
+          "note": "双冰、精五金珀与每轮爆发估算。额外西风产球通常降低约 15% 充能需求；四命命中标记目标还能回能。",
+          "stats": [
+            [
+              "元素充能效率（精五金珀）",
+              "约 160%"
+            ],
+            [
+              "元素充能效率（其他武器）",
+              "约 200%"
+            ],
+            [
+              "攻击力",
+              "1,500–2,000"
+            ],
+            [
+              "治疗加成",
+              "35.9%（治疗冠）"
+            ]
+          ]
+        }
+      }
     },
     {
       "id": "wriothesley",
@@ -7424,11 +9028,7 @@ window.TEYVAT_ATLAS = {
               "莱欧斯利开启战技后连续普攻，贴着目标维持水冰覆盖。",
               "出现强化重击提示时接重击，一命可在第五拳命中后稳定触发。"
             ]
-          },
-          "lineupKeys": [
-            "furina.lynette.sigewinne.wriothesley",
-            "lynette.mika.wriothesley.xingqiu"
-          ]
+          }
         },
         {
           "name": "星超导站场",
@@ -7599,7 +9199,49 @@ window.TEYVAT_ATLAS = {
           "title": "倾落的迸水",
           "icon": "UI_Talent_S_PlayerWater_03"
         }
-      ]
+      ],
+      "gearProfiles": {
+        "freeze-support": {
+          "base": 0,
+          "name": "速切挂水 · 冻结辅助",
+          "source": "https://keqingmains.com/q/hydro-traveler-quickguide/",
+          "panelBasis": "角色与武器均为 90 级，按无队友增益、无食物的静态面板估算。临时套装与武器效果按下方条件另算。",
+          "sands": "元素充能效率",
+          "goblet": "水元素伤害加成",
+          "circlet": "暴击率",
+          "set": "昔日宗室之仪 4件",
+          "alt": "队友已带宗室时，可用绝缘之旗印 4件或任意高充能两件套。",
+          "priority": "元素充能效率 ＞ 暴击率（西风） ＞ 攻击力%",
+          "key": "短时挂水的爆发循环",
+          "note": "队里只有一名水角色，按西风剑、有同伴产球、短上场估算。爆发会移动，选不易位移的敌人或靠墙开大。根据敌人掉球实测下一轮能量。",
+          "weaponNote": "西风剑补自己的充能并给队友白球，祭礼可增加一次战技。五星天空之刃只作为充能面板选择。",
+          "weapon4": [
+            "西风剑",
+            "祭礼剑"
+          ],
+          "weapon5": [
+            "天空之刃"
+          ],
+          "roles": [
+            "辅助",
+            "后台输出"
+          ],
+          "stats": [
+            [
+              "元素充能效率",
+              "200–250%"
+            ],
+            [
+              "暴击率（西风）",
+              "40–60%"
+            ],
+            [
+              "暴击伤害",
+              "85–135%"
+            ]
+          ]
+        }
+      }
     },
     {
       "id": "lyney",
@@ -7881,7 +9523,122 @@ window.TEYVAT_ATLAS = {
           "title": "梦晓与决意之刻",
           "icon": "UI_Talent_S_Freminet_04"
         }
-      ]
+      ],
+      "gearProfiles": {
+        "cryo-plunge": {
+          "base": 0,
+          "name": "重云冰附魔 · 下落直伤",
+          "source": "https://keqingmains.com/q/freminet-quickguide/",
+          "panelBasis": "角色与武器均为 90 级，按无队友增益、无食物的静态面板估算。临时套装与武器效果按下方条件另算。",
+          "sands": "攻击力%",
+          "goblet": "冰元素伤害加成",
+          "circlet": "暴击率 / 暴击伤害",
+          "set": "长夜之誓 4件",
+          "alt": "可用冰风迷途的勇士 2件 + 角斗士的终幕礼 2件过渡。",
+          "priority": "暴击率、暴击伤害 ＞ 攻击力%",
+          "key": "冰伤杯与下落双暴",
+          "note": "以螭骨剑或硕果钩、重云领域内的冰附魔和闲云下落为条件。这条路线无需靠菲米尼爆发叠压。表内未计硕果钩给下落攻击的条件暴击率。",
+          "weaponNote": "硕果钩专门强化下落，需把被动暴击计入上限。螭骨剑、苇海或狼末提供泛用直伤属性。物伤武器副属性不能加成这段冰下落。",
+          "weapon4": [
+            "硕果钩",
+            "螭骨剑"
+          ],
+          "weapon5": [
+            "苇海信标",
+            "狼的末路"
+          ],
+          "stats": [
+            [
+              "攻击力",
+              "1,650–2,050"
+            ],
+            [
+              "暴击率",
+              "60–75%"
+            ],
+            [
+              "暴击伤害",
+              "135–180%"
+            ],
+            [
+              "元素充能效率",
+              "100% 即可"
+            ]
+          ]
+        },
+        "cryo-skill": {
+          "base": 0,
+          "name": "冰伤战技 · 零阶粉碎",
+          "source": "https://keqingmains.com/q/freminet-quickguide/",
+          "panelBasis": "角色与武器均为 90 级，按无队友增益、无食物的静态面板估算。临时套装与武器效果按下方条件另算。",
+          "sands": "攻击力%",
+          "goblet": "冰元素伤害加成",
+          "circlet": "暴击率 / 暴击伤害",
+          "set": "冰风迷途的勇士 4件",
+          "alt": "黄金剧团 4件也能提高战技伤害，面对无法冻结的敌人时更容易稳定发挥。",
+          "priority": "每轮爆发所需充能 ＞ 暴击率、暴击伤害 ＞ 攻击力%",
+          "key": "冰伤杯与战技双暴",
+          "note": "以凯亚提供冰微粒、零至一命、每轮打多次零阶战技估算。二命起可先试 100–120% 充能。对碎冰或无法冻结的目标，不能长期按冰套全部暴击加成计算。",
+          "weaponNote": "这队有早柚治疗，可触发浪影阔剑的攻击力。用螭骨或苇海时，把冰套、冰共鸣和一命战技暴击加成计入暴击上限。",
+          "weapon4": [
+            "螭骨剑",
+            "浪影阔剑"
+          ],
+          "weapon5": [
+            "苇海信标",
+            "狼的末路"
+          ],
+          "stats": [
+            [
+              "攻击力",
+              "1,600–2,000"
+            ],
+            [
+              "暴击率",
+              "35–55%"
+            ],
+            [
+              "暴击伤害",
+              "155–205%"
+            ],
+            [
+              "元素充能效率",
+              "110–150%"
+            ]
+          ]
+        },
+        "physical-solo": {
+          "base": 0,
+          "name": "单冰物理 · 双水逐影",
+          "source": "https://keqingmains.com/q/freminet-quickguide/",
+          "panelBasis": "角色与武器均为 90 级，按无队友增益、无食物的静态面板估算。临时套装与武器效果按下方条件另算。",
+          "sands": "攻击力% / 元素充能效率",
+          "goblet": "物理伤害加成",
+          "circlet": "暴击伤害 / 暴击率",
+          "set": "逐影猎人 4件",
+          "alt": "苍白之火 4件也适合四阶物理伤害。",
+          "key": "单冰充能与逐影暴击上限",
+          "note": "芙宁娜与多莉让生命变化保持逐影层数，静态暴击率给满层的 36% 留空间。单冰零至一命以 150–200% 充能起步，二命后约 120–150%，多莉直接回能可继续下调。",
+          "stats": [
+            [
+              "攻击力",
+              "1,550–1,950"
+            ],
+            [
+              "暴击率",
+              "45–64%"
+            ],
+            [
+              "暴击伤害",
+              "145–195%"
+            ],
+            [
+              "元素充能效率",
+              "150–200%"
+            ]
+          ]
+        }
+      }
     },
     {
       "id": "kirara",
@@ -8065,7 +9822,30 @@ window.TEYVAT_ATLAS = {
           "title": "动静精明",
           "icon": "UI_Talent_S_Baizhuer_02"
         }
-      ]
+      ],
+      "gearProfiles": {
+        "regular-double": {
+          "base": 0,
+          "name": "双草治疗与草反应支援",
+          "source": "https://keqingmains.com/q/baizhu-quickguide/",
+          "panelBasis": "角色与武器均为 90 级，按无队友增益、无食物的静态面板估算。临时套装与武器效果按下方条件另算。",
+          "note": "双草、精五试作金珀，一轮一次战技约 170–190%，能打两次约 140–170%。有菲谢尔的双雷队、更多西风球或碧落之珑时可进一步调整。按零命、未计临时增益的面板估算。",
+          "stats": [
+            [
+              "元素充能效率（一次战技）",
+              "170–190%"
+            ],
+            [
+              "元素充能效率（两次战技）",
+              "140–170%"
+            ],
+            [
+              "生命值",
+              "40,000–50,000"
+            ]
+          ]
+        }
+      }
     },
     {
       "id": "kaveh",
@@ -8156,7 +9936,142 @@ window.TEYVAT_ATLAS = {
           "title": "天园的理想",
           "icon": "UI_Talent_S_Kaveh_04"
         }
-      ]
+      ],
+      "gearProfiles": {
+        "solo": {
+          "base": 0,
+          "name": "三水单草驾驶",
+          "source": "https://keqingmains.com/q/kaveh-quickguide/",
+          "panelBasis": "角色与武器均为 90 级，按无队友增益、无食物的静态面板估算。临时套装与武器效果按下方条件另算。",
+          "sands": "元素充能效率 / 元素精通",
+          "goblet": "元素精通",
+          "circlet": "暴击率（西风） / 元素精通",
+          "key": "草附魔的爆发充能",
+          "note": "卡维是唯一草位，按每轮开爆发，西风配暴击。主要由谁触发种子取决于实际附着，先让草附魔不断档。表中均指无队友增益的装备面板。",
+          "weaponNote": "西风大剑与祭礼大剑优先保爆发。充能已达标再选饰铁补精通；五星天空之傲可用其充能副属性。",
+          "weapon4": [
+            "西风大剑",
+            "祭礼大剑",
+            "饰铁之花"
+          ],
+          "weapon5": [
+            "天空之傲"
+          ],
+          "stats": [
+            [
+              "元素充能效率（西风大剑）",
+              "160–200%"
+            ],
+            [
+              "元素充能效率（其他武器）",
+              "210–285%"
+            ],
+            [
+              "元素精通",
+              "450–750"
+            ]
+          ]
+        },
+        "nahida": {
+          "base": 0,
+          "name": "双草普通绽放驾驶",
+          "source": "https://keqingmains.com/q/kaveh-quickguide/",
+          "panelBasis": "角色与武器均为 90 级，按无队友增益、无食物的静态面板估算。临时套装与武器效果按下方条件另算。",
+          "sands": "元素充能效率 / 元素精通",
+          "goblet": "元素精通",
+          "circlet": "暴击率（西风） / 元素精通",
+          "key": "草附魔的爆发充能",
+          "note": "与纳西妲组成双草，以约 20 秒轮次、每轮开大估算。草原核若由水队友生成，卡维精通主要提高自己的绽放与自疗。表中均指无队友增益的装备面板。",
+          "weaponNote": "西风大剑与祭礼大剑优先保爆发。充能已达标再选饰铁补精通；五星天空之傲可用其充能副属性。",
+          "weapon4": [
+            "西风大剑",
+            "祭礼大剑",
+            "饰铁之花"
+          ],
+          "weapon5": [
+            "天空之傲"
+          ],
+          "stats": [
+            [
+              "元素充能效率（西风大剑）",
+              "120–130%"
+            ],
+            [
+              "元素充能效率（其他武器）",
+              "145–165%"
+            ],
+            [
+              "元素精通",
+              "550–850"
+            ]
+          ]
+        },
+        "driver": {
+          "base": 0,
+          "name": "双草超绽放驾驶",
+          "source": "https://keqingmains.com/q/kaveh-quickguide/",
+          "panelBasis": "角色与武器均为 90 级，按无队友增益、无食物的静态面板估算。临时套装与武器效果按下方条件另算。",
+          "sands": "元素充能效率 / 元素精通",
+          "goblet": "元素精通",
+          "circlet": "暴击率（西风） / 元素精通",
+          "key": "草附魔的爆发充能",
+          "note": "草主与卡维供草，久岐忍负责点核。卡维给自己补充能和生存，不必为了久岐忍触发的超绽放追求卡维三精通。表中均指无队友增益的装备面板。",
+          "weaponNote": "西风大剑与祭礼大剑优先保爆发。充能已达标再选饰铁补精通；五星天空之傲可用其充能副属性。",
+          "weapon4": [
+            "西风大剑",
+            "祭礼大剑",
+            "饰铁之花"
+          ],
+          "weapon5": [
+            "天空之傲"
+          ],
+          "stats": [
+            [
+              "元素充能效率（西风大剑）",
+              "160–180%"
+            ],
+            [
+              "元素充能效率（其他武器）",
+              "210–245%"
+            ],
+            [
+              "暴击率（西风）",
+              "40–60%"
+            ]
+          ]
+        },
+        "lauma": {
+          "base": 0,
+          "name": "双草丰穰之核驾驶",
+          "source": "https://keqingmains.com/q/kaveh-quickguide/",
+          "panelBasis": "角色与武器均为 90 级，按无队友增益、无食物的静态面板估算。临时套装与武器效果按下方条件另算。",
+          "set": "饰金之梦 4件",
+          "alt": "若菈乌玛和其他队友没有携带深林，卡维可穿深林的记忆 4件。",
+          "key": "爆发充能与绽放自疗",
+          "note": "按菈乌玛负责深林减抗、卡维用西风或精通武器、每轮靠爆发获得草附魔估算。精通关系到卡维自己的绽放和自疗，西风仍需足够暴击。",
+          "weapon4": [
+            "西风大剑",
+            "饰铁之花"
+          ],
+          "weapon5": [
+            "天空之傲"
+          ],
+          "stats": [
+            [
+              "元素充能效率（西风大剑）",
+              "160–180%"
+            ],
+            [
+              "元素充能效率（其他武器）",
+              "210–245%"
+            ],
+            [
+              "元素精通",
+              "500–800"
+            ]
+          ]
+        }
+      }
     },
     {
       "id": "dehya",
@@ -8221,13 +10136,7 @@ window.TEYVAT_ATLAS = {
               "迪希雅在预定站位放战技，班尼特开大后切林尼进入领域。",
               "抗打断强化阶段内连续蓄力，敌人移位时可用第二段战技调整领域。"
             ]
-          },
-          "lineupKeys": [
-            "chiori.dehya.kachina.mualani",
-            "chevreuse.clorinde.dehya.kujousara",
-            "dehya.emilie.iansan.kinich",
-            "bennett.dehya.ganyu.nahida"
-          ]
+          }
         },
         {
           "name": "蒸发爆发输出",
@@ -8400,7 +10309,21 @@ window.TEYVAT_ATLAS = {
           "title": "依随的策援",
           "icon": "UI_Talent_S_Mika_04"
         }
-      ]
+      ],
+      "gearProfiles": {
+        "speed-heal": {
+          "base": 0,
+          "name": "攻速辅助与群疗",
+          "source": "https://keqingmains.com/q/mika-quickguide/",
+          "panelBasis": "角色与武器均为 90 级，按无队友增益、无食物的静态面板估算。临时套装与武器效果按下方条件另算。",
+          "key": "爆发治疗充能与生命值",
+          "note": "按西风长枪、需要每轮群疗估算。队友打风或冰普攻，本队主要利用战技攻速及爆发治疗；物理伤害加成不会增加风、冰普攻。",
+          "roles": [
+            "辅助",
+            "治疗"
+          ]
+        }
+      }
     },
     {
       "id": "alhaitham",
@@ -8580,7 +10503,48 @@ window.TEYVAT_ATLAS = {
           "title": "正思无邪",
           "icon": "UI_Talent_S_Yaoyao_02"
         }
-      ]
+      ],
+      "gearProfiles": {
+        "nilou": {
+          "base": 0,
+          "name": "丰穰队 · 爆发群疗",
+          "source": "https://keqingmains.com/q/yaoyao-quickguide/",
+          "panelBasis": "角色与武器均为 90 级，按无队友增益、无食物的静态面板估算。临时套装与武器效果按下方条件另算。",
+          "sands": "元素充能效率 / 生命值%",
+          "goblet": "生命值% / 元素精通",
+          "circlet": "治疗加成",
+          "priority": "逐轮爆发所需充能 ＞ 生命值%、治疗加成 ＞ 元素精通",
+          "key": "承受草核自伤的逐轮群疗",
+          "note": "按双草、20–22 秒、单次战技、每轮爆发估算。只需隔轮开大时多可降到 150% 以内。与坎蒂丝同队时，水附魔普攻也可由瑶瑶触发种子；先保治疗再补精通。",
+          "weaponNote": "西风替队伍供球，沙中伟贤的对答用治疗触发能量恢复。已有草抗削减且回能足够时，才考虑换生命武器。",
+          "weapon4": [
+            "西风长枪",
+            "沙中伟贤的对答"
+          ],
+          "weapon5": [
+            "天空之脊",
+            "护摩之杖"
+          ],
+          "stats": [
+            [
+              "元素充能效率（零至一命）",
+              "220–240%"
+            ],
+            [
+              "元素充能效率（二命起）",
+              "190–210%"
+            ],
+            [
+              "生命值",
+              "23,000–30,000"
+            ],
+            [
+              "治疗加成",
+              "35.9%"
+            ]
+          ]
+        }
+      }
     },
     {
       "id": "faruzan",
@@ -8723,7 +10687,51 @@ window.TEYVAT_ATLAS = {
           "title": "妙道合真",
           "icon": "UI_Talent_S_Faruzan_04"
         }
-      ]
+      ],
+      "gearProfiles": {
+        "triple-low": {
+          "base": 0,
+          "name": "六命前 · 三风供能",
+          "source": "https://keqingmains.com/q/faruzan-quickguide/",
+          "panelBasis": "角色与武器均为 90 级，按无队友增益、无食物的静态面板估算。临时套装与武器效果按下方条件另算。",
+          "note": "三风、西风一次触发、约22秒轮次。每轮两次风压坍陷且接足球时约 190–205%；自己只打一次大约 210–235%。零至五命按实际动作取值。",
+          "stats": [
+            [
+              "元素充能效率",
+              "190–235%"
+            ],
+            [
+              "暴击率（西风）",
+              "45–65%"
+            ],
+            [
+              "暴击伤害",
+              "70–110%"
+            ]
+          ]
+        },
+        "double-high": {
+          "base": 1,
+          "name": "六命 · 双风供能",
+          "source": "https://keqingmains.com/q/faruzan-quickguide/",
+          "panelBasis": "角色与武器均为 90 级，按无队友增益、无食物的静态面板估算。临时套装与武器效果按下方条件另算。",
+          "note": "按六命、双风、约22秒与西风一次触发估算。六命自动风压能维持千岩增益，若敌人掉球少则取高端。",
+          "stats": [
+            [
+              "元素充能效率",
+              "175–200%"
+            ],
+            [
+              "暴击率",
+              "50–70%"
+            ],
+            [
+              "暴击伤害",
+              "100–145%"
+            ]
+          ]
+        }
+      }
     },
     {
       "id": "layla",
@@ -8974,10 +10982,7 @@ window.TEYVAT_ATLAS = {
               "赛诺战技后开大，打普攻并穿插如雷额外提供的战技。",
               "眼形提示亮起时优先放战技触发裁定，队友技能结束就准备换人。"
             ]
-          },
-          "lineupKeys": [
-            "baizhu.cyno.nahida.yelan"
-          ]
+          }
         },
         {
           "name": "星超导双雷输出",
@@ -9033,12 +11038,7 @@ window.TEYVAT_ATLAS = {
               "瓦列里开盾增益，赛诺用战技进入强化窗口，有足够时间再接爆发长轴。",
               "普攻穿插战技并对准提示，队友场地或护盾将结束时切回铺场。"
             ]
-          },
-          "lineupKeys": [
-            "cyno.odette.valeriy.yaemiko",
-            "alyosha.cyno.qiqi.traveler-cryo",
-            "cyno.mitya.odette.yaemiko"
-          ]
+          }
         }
       ],
       "art": "cyno",
@@ -9154,7 +11154,51 @@ window.TEYVAT_ATLAS = {
           "title": "衍溢的汐潮",
           "icon": "UI_Talent_S_Candace_04"
         }
-      ]
+      ],
+      "gearProfiles": {
+        "single": {
+          "base": 0,
+          "name": "单水爆发 · 挂水与增益",
+          "source": "https://keqingmains.com/q/candace-quickguide/",
+          "panelBasis": "角色与武器均为 90 级，按无队友增益、无食物的静态面板估算。临时套装与武器效果按下方条件另算。",
+          "note": "按每轮两次战技、其中一次本人接球估算。若只施放一次，单水约 260–280%，双水约 220–250%。使用西风长枪时可因额外白球下调。",
+          "stats": [
+            [
+              "元素充能效率",
+              "230–260%"
+            ],
+            [
+              "生命值",
+              "28,000–36,000"
+            ],
+            [
+              "暴击率（西风）",
+              "40–55%"
+            ]
+          ]
+        },
+        "double": {
+          "base": 0,
+          "name": "双水爆发 · 挂水与增益",
+          "source": "https://keqingmains.com/q/candace-quickguide/",
+          "panelBasis": "角色与武器均为 90 级，按无队友增益、无食物的静态面板估算。临时套装与武器效果按下方条件另算。",
+          "note": "按每轮两次战技、其中一次本人接球估算。若只施放一次，单水约 260–280%，双水约 220–250%。使用西风长枪时可因额外白球下调。",
+          "stats": [
+            [
+              "元素充能效率",
+              "180–200%"
+            ],
+            [
+              "生命值",
+              "28,000–36,000"
+            ],
+            [
+              "暴击率（西风）",
+              "40–55%"
+            ]
+          ]
+        }
+      }
     },
     {
       "id": "tighnari",
@@ -9518,7 +11562,47 @@ window.TEYVAT_ATLAS = {
           "title": "骞林馈遗",
           "icon": "UI_Talent_S_Collei_03"
         }
-      ]
+      ],
+      "gearProfiles": {
+        "quicken": {
+          "base": 0,
+          "name": "后台激化与挂草",
+          "source": "https://keqingmains.com/q/collei-quickguide/",
+          "panelBasis": "角色与武器均为 90 级，按无队友增益、无食物的静态面板估算。临时套装与武器效果按下方条件另算。",
+          "sands": "元素充能效率 / 攻击力%",
+          "goblet": "草元素伤害加成",
+          "circlet": "暴击率 / 暴击伤害",
+          "priority": "爆发所需充能 ＞ 双暴 ＞ 元素精通、攻击力%",
+          "key": "深林覆盖与后台激化",
+          "note": "按双草与西风猎弓估算。这里没有水位，主要用短战技与爆发延续草底；若另一名角色已经带深林，也可选宗室或个人输出套。",
+          "weapon4": [
+            "西风猎弓",
+            "绝弦"
+          ],
+          "weapon5": [
+            "终末嗟叹之诗",
+            "天空之翼"
+          ],
+          "stats": [
+            [
+              "元素充能效率",
+              "160–185%"
+            ],
+            [
+              "暴击率",
+              "50–70%"
+            ],
+            [
+              "暴击伤害",
+              "105–155%"
+            ],
+            [
+              "元素精通",
+              "100–250"
+            ]
+          ]
+        }
+      }
     },
     {
       "id": "shikanoinheizou",
@@ -9614,7 +11698,46 @@ window.TEYVAT_ATLAS = {
           "title": "奇想天开捕物帐",
           "icon": "UI_Talent_S_Heizo_04"
         }
-      ]
+      ],
+      "gearProfiles": {
+        "support": {
+          "base": 0,
+          "name": "短时风套减抗 · 增益支援",
+          "source": "https://keqingmains.com/q/heizou-quickguide/",
+          "panelBasis": "角色与武器均为 90 级，按无队友增益、无食物的静态面板估算。临时套装与武器效果按下方条件另算。",
+          "sands": "元素精通 / 攻击力%",
+          "goblet": "元素精通 / 风元素伤害加成",
+          "circlet": "元素精通 / 暴击率",
+          "priority": "风套覆盖 ＞ 元素精通或战技双暴 ＞ 充能",
+          "key": "风套扩散与天赋增益",
+          "note": "先扩散本队要减抗的元素，再短时间打战技或切主输出。按祭礼残章或西风秘典估算；使用三星讨龙时以接棒顺序为先。平藏天赋给队友的精通是固定值。",
+          "weaponNote": "祭礼偏扩散，西风缓解队伍能量，千夜兼顾精通。若以加攻接棒为首要目的，三星讨龙英杰谭也适用。",
+          "weapon4": [
+            "祭礼残章",
+            "西风秘典"
+          ],
+          "weapon5": [
+            "千夜浮梦"
+          ],
+          "roles": [
+            "辅助"
+          ],
+          "stats": [
+            [
+              "元素精通（精通配装）",
+              "550–800"
+            ],
+            [
+              "元素充能效率",
+              "120–150%"
+            ],
+            [
+              "暴击率（西风）",
+              "40–55%"
+            ]
+          ]
+        }
+      }
     },
     {
       "id": "kamisatoayato",
@@ -9702,7 +11825,25 @@ window.TEYVAT_ATLAS = {
           "title": "世有源泉",
           "icon": "UI_Talent_S_Ayato_02"
         }
-      ]
+      ],
+      "gearProfiles": {
+        "freeze": {
+          "base": 0,
+          "name": "范围挂水与瞬水剑 · 冻结",
+          "source": "https://keqingmains.com/q/ayato-quickguide/",
+          "panelBasis": "角色与武器均为 90 级，按无队友增益、无食物的静态面板估算。临时套装与武器效果按下方条件另算。",
+          "key": "爆发挂水覆盖与瞬水剑双暴",
+          "note": "甘雨和温迪的爆发提供范围冰伤与聚怪，绫人用爆发和瞬水剑挂水。按攻击沙、静态双暴估算；缺水微粒时以每轮爆发为先调整充能。"
+        },
+        "seeds": {
+          "base": 0,
+          "name": "挂水产核 · 瞬水剑直伤",
+          "source": "https://keqingmains.com/q/ayato-quickguide/",
+          "panelBasis": "角色与武器均为 90 级，按无队友增益、无食物的静态面板估算。临时套装与武器效果按下方条件另算。",
+          "key": "水伤双暴与爆发充能",
+          "note": "绫人主要给草附着补水并打瞬水剑。烈绽放由火主、超绽放由久岐忍触发，绫人用攻击沙、水伤杯、双暴冠。队里仅一水，按实际战技次数校准爆发充能。"
+        }
+      }
     },
     {
       "id": "yaemiko",
@@ -9772,14 +11913,7 @@ window.TEYVAT_ATLAS = {
               "瓦列里开盾与增益，切米提亚站场，让冰雷持续触发星超导。",
               "保持杀生樱覆盖目标。爆发可留给空档，不必为施放它中断米提亚的窗口。"
             ]
-          },
-          "lineupKeys": [
-            "cyno.odette.valeriy.yaemiko",
-            "escoffier.qiqi.sandrone.yaemiko",
-            "cyno.mitya.odette.yaemiko",
-            "mitya.odette.sandrone.yaemiko",
-            "mitya.traveler-cryo.valeriy.yaemiko"
-          ]
+          }
         },
         {
           "name": "杀生樱激化",
@@ -9835,11 +11969,7 @@ window.TEYVAT_ATLAS = {
               "提纳里开战技，连续打出加速蓄力箭，按能量情况穿插爆发。",
               "敌群移动后调整杀生樱的位置，八重的爆发留给短轴空档。"
             ]
-          },
-          "lineupKeys": [
-            "alhaitham.collei.kukishinobu.yaemiko",
-            "ineffa.nahida.tighnari.yaemiko"
-          ]
+          }
         }
       ],
       "art": "yaemiko",
@@ -10216,7 +12346,45 @@ window.TEYVAT_ATLAS = {
           "title": "犬勇·忠如山",
           "icon": "UI_Talent_S_Gorou_04"
         }
-      ]
+      ],
+      "gearProfiles": {
+        "pure-geo": {
+          "base": 0,
+          "name": "纯岩辅助 · 供球与防御增益",
+          "source": "https://keqingmains.com/q/gorou-quickguide/",
+          "panelBasis": "角色与武器均为 90 级，按无队友增益、无食物的静态面板估算。临时套装与武器效果按下方条件另算。",
+          "sands": "元素充能效率",
+          "goblet": "防御力%",
+          "circlet": "暴击率",
+          "set": "流放者 4件",
+          "alt": "可用绝缘之旗印 2件 + 流放者 2件补自己的充能。",
+          "priority": "充能至每轮开大 ＞ 暴击率（西风） ＞ 防御力%",
+          "key": "西风产球与流放者回能",
+          "note": "四岩队面对无自带元素目标时无法靠结晶触发绘卷。按西风猎弓、五星充能沙与四星流放者估算；五郎战技的固定防御加成看天赋等级，个人防御主要影响四命治疗。",
+          "weaponNote": "西风猎弓配暴击冠能给站场岩角色供球。终末可提供充能，替换前要确认没有西风白球时全队还能开大。",
+          "weapon4": [
+            "西风猎弓",
+            "祭礼弓"
+          ],
+          "weapon5": [
+            "终末嗟叹之诗"
+          ],
+          "stats": [
+            [
+              "元素充能效率",
+              "180–220%"
+            ],
+            [
+              "暴击率（西风）",
+              "40–60%"
+            ],
+            [
+              "防御力",
+              "1,000–1,500"
+            ]
+          ]
+        }
+      }
     },
     {
       "id": "thoma",
@@ -10283,11 +12451,7 @@ window.TEYVAT_ATLAS = {
               "托马放战技并开爆发，先取得初始护盾。",
               "宵宫开战技连续普攻，让火浪逐步叠盾，下一轮开始前再检查爆发能量。"
             ]
-          },
-          "lineupKeys": [
-            "faruzan.thoma.venti.wanderer",
-            "hutao.shikanoinheizou.thoma.yelan"
-          ]
+          }
         },
         {
           "name": "烈绽放触发",
@@ -10339,11 +12503,7 @@ window.TEYVAT_ATLAS = {
               "托马开爆发再放战技，尤其适用于喜多院十文字。",
               "绫人开战技普攻，站在原核附近让火浪引爆，保持白术的治疗覆盖。"
             ]
-          },
-          "lineupKeys": [
-            "diona.tartaglia.thoma.traveler-dendro",
-            "bennett.kinich.thoma.yelan"
-          ]
+          }
         }
       ],
       "art": "thoma",
@@ -10449,7 +12609,54 @@ window.TEYVAT_ATLAS = {
           "tag": "无可解锁命座",
           "text": "联动角色没有可获取的命星。以现有技能、武器、圣遗物和队友完善速切融化即可。"
         }
-      ]
+      ],
+      "gearProfiles": {
+        "cryo-battery": {
+          "base": 0,
+          "name": "冰队供球 · 速切冰伤",
+          "source": "https://keqingmains.com/q/aloy-quickguide/",
+          "panelBasis": "角色与武器均为 90 级，按无队友增益、无食物的静态面板估算。临时套装与武器效果按下方条件另算。",
+          "sands": "攻击力%",
+          "goblet": "冰元素伤害加成",
+          "circlet": "暴击率 / 暴击伤害",
+          "set": "昔日宗室之仪 2件 + 冰风迷途的勇士 2件",
+          "alt": "能稳定冻结时可用冰风迷途的勇士 4件。",
+          "priority": "循环所需充能 ＞ 暴击率、暴击伤害 ＞ 攻击力%",
+          "key": "冰微粒与爆发双暴",
+          "note": "按双冰或三冰、不打融化、祭礼弓或攻击弓估算。用战技供球，适时切给站场冰角色接取。实际冰共鸣与敌人的冰附着都会影响暴击。",
+          "weaponNote": "祭礼让战技有机会重置，多给冰微粒。西风或终末偏向团队；已有充足供球时可选天空之翼补直伤。",
+          "weapon4": [
+            "祭礼弓",
+            "西风猎弓"
+          ],
+          "weapon5": [
+            "终末嗟叹之诗",
+            "天空之翼"
+          ],
+          "roles": [
+            "辅助",
+            "后台输出"
+          ],
+          "stats": [
+            [
+              "元素充能效率",
+              "110–140%"
+            ],
+            [
+              "暴击率",
+              "55–75%"
+            ],
+            [
+              "暴击伤害",
+              "125–170%"
+            ],
+            [
+              "攻击力",
+              "1,450–1,950"
+            ]
+          ]
+        }
+      }
     },
     {
       "id": "kujousara",
@@ -10633,7 +12840,39 @@ window.TEYVAT_ATLAS = {
           "title": "万灯送火",
           "icon": "UI_Talent_S_Yoimiya_02"
         }
-      ]
+      ],
+      "gearProfiles": {
+        "overload": {
+          "base": 0,
+          "name": "超载队火伤普攻",
+          "source": "https://keqingmains.com/q/yoimiya-quickguide/",
+          "panelBasis": "角色与武器均为 90 级，按无队友增益、无食物的静态面板估算。临时套装与武器效果按下方条件另算。",
+          "sands": "攻击力%",
+          "goblet": "火元素伤害加成",
+          "circlet": "暴击率 / 暴击伤害",
+          "priority": "双暴 ＞ 攻击力% ＞ 按追忆循环补充能",
+          "key": "连续普攻的双暴与攻击",
+          "note": "没有水位，按弓藏或飞雷、无班尼特加攻估算。把原先给蒸发的精通投入攻击与暴击，确保开战技时有能量触发追忆。",
+          "stats": [
+            [
+              "攻击力",
+              "1,700–2,200"
+            ],
+            [
+              "暴击率",
+              "70–85%"
+            ],
+            [
+              "暴击伤害",
+              "145–200%"
+            ],
+            [
+              "元素充能效率",
+              "100–125%"
+            ]
+          ]
+        }
+      }
     },
     {
       "id": "traveler-electro",
@@ -11082,7 +13321,89 @@ window.TEYVAT_ATLAS = {
           "title": "丹书金铁券",
           "icon": "UI_Talent_S_Feiyan_03"
         }
-      ]
+      ],
+      "gearProfiles": {
+        "shield-double": {
+          "base": 0,
+          "name": "四命爆发护盾 · 双火",
+          "source": "https://keqingmains.com/q/yanfei-quickguide/",
+          "panelBasis": "角色与武器均为 90 级，按无队友增益、无食物的静态面板估算。临时套装与武器效果按下方条件另算。",
+          "sands": "元素充能效率",
+          "goblet": "生命值%",
+          "circlet": "生命值%",
+          "set": "绝缘之旗印 2件 + 千岩牢固 2件",
+          "alt": "充能已达标时，可把绝缘换花海甘露之光 2件以提高生命值。",
+          "priority": "每轮爆发所需充能 ＞ 生命值% ＞ 暴击率（仅西风）",
+          "key": "每轮能开盾的充能与生命",
+          "note": "嘉明与烟绯双火，按精炼五阶试作金珀、每轮一次爆发估算。低精金珀或别的武器通常要继续补充能。烟绯四命开大时以最大生命值生成护盾。",
+          "weaponNote": "优先金珀，回能与生命同时服务于护盾。西风可给队伍产球，需堆暴击率。已有碧落时可借生命副属性和爆发后的回能，仍以每轮能开盾为准。",
+          "weapon4": [
+            "试作金珀",
+            "西风秘典"
+          ],
+          "weapon5": [
+            "碧落之珑"
+          ],
+          "roles": [
+            "护盾",
+            "辅助"
+          ],
+          "stats": [
+            [
+              "元素充能效率",
+              "约 250%"
+            ],
+            [
+              "生命值",
+              "24,000–33,000"
+            ],
+            [
+              "护盾所需命座",
+              "4命"
+            ]
+          ]
+        },
+        "shield-triple": {
+          "base": 0,
+          "name": "四命爆发护盾 · 三火",
+          "source": "https://keqingmains.com/q/yanfei-quickguide/",
+          "panelBasis": "角色与武器均为 90 级，按无队友增益、无食物的静态面板估算。临时套装与武器效果按下方条件另算。",
+          "sands": "元素充能效率",
+          "goblet": "生命值%",
+          "circlet": "生命值%",
+          "set": "绝缘之旗印 2件 + 千岩牢固 2件",
+          "alt": "充能已达标时，可把绝缘换花海甘露之光 2件以提高生命值。",
+          "priority": "每轮爆发所需充能 ＞ 生命值% ＞ 暴击率（仅西风）",
+          "key": "每轮能开盾的充能与生命",
+          "note": "林尼、班尼特与烟绯三火，按精炼五阶试作金珀、每轮一次爆发估算。低精金珀或别的武器通常要继续补充能。烟绯四命开大时以最大生命值生成护盾。",
+          "weaponNote": "优先金珀，回能与生命同时服务于护盾。西风可给队伍产球，需堆暴击率。已有碧落时可借生命副属性和爆发后的回能，仍以每轮能开盾为准。",
+          "weapon4": [
+            "试作金珀",
+            "西风秘典"
+          ],
+          "weapon5": [
+            "碧落之珑"
+          ],
+          "roles": [
+            "护盾",
+            "辅助"
+          ],
+          "stats": [
+            [
+              "元素充能效率",
+              "约 200%"
+            ],
+            [
+              "生命值",
+              "24,000–33,000"
+            ],
+            [
+              "护盾所需命座",
+              "4命"
+            ]
+          ]
+        }
+      }
     },
     {
       "id": "rosaria",
@@ -11174,7 +13495,53 @@ window.TEYVAT_ATLAS = {
           "title": "代行裁判",
           "icon": "UI_Talent_S_Rosaria_04"
         }
-      ]
+      ],
+      "gearProfiles": {
+        "melt": {
+          "base": 0,
+          "name": "反向融化 · 爆发冰枪",
+          "source": "https://keqingmains.com/q/rosaria-quickguide/",
+          "panelBasis": "角色与武器均为 90 级，按无队友增益、无食物的静态面板估算。临时套装与武器效果按下方条件另算。",
+          "sands": "元素精通 / 攻击力%",
+          "goblet": "冰元素伤害加成",
+          "circlet": "暴击率 / 暴击伤害",
+          "set": "绝缘之旗印 4件",
+          "alt": "攻精两件或冰风两件搭宗室两件也适合融化冰枪。",
+          "priority": "每轮所需充能 ＞ 双暴、元素精通 ＞ 攻击力%",
+          "key": "融化冰枪的精通与双暴",
+          "note": "按双冰、班尼特加攻但未计进静态面板估算。确保火底持续后再开爆发；若融化次数少，先用攻击沙。",
+          "weaponNote": "有火附着时匣里灭辰兼顾精通与增伤，「渔获」补充能和爆发伤害。赤沙能把精通转为部分攻击。",
+          "weapon4": [
+            "匣里灭辰",
+            "「渔获」"
+          ],
+          "weapon5": [
+            "赤沙之杖",
+            "护摩之杖"
+          ],
+          "roles": [
+            "后台输出"
+          ],
+          "stats": [
+            [
+              "元素精通",
+              "150–300"
+            ],
+            [
+              "暴击率",
+              "60–75%"
+            ],
+            [
+              "暴击伤害",
+              "125–175%"
+            ],
+            [
+              "元素充能效率",
+              "120–155%"
+            ]
+          ]
+        }
+      }
     },
     {
       "id": "xiao",
@@ -11446,7 +13813,18 @@ window.TEYVAT_ATLAS = {
           "title": "魔王武装·遏浪",
           "icon": "UI_Talent_S_Tartaglia_01"
         }
-      ]
+      ],
+      "gearProfiles": {
+        "driver": {
+          "base": 0,
+          "name": "水伤驾驶 · 普攻挂水",
+          "source": "https://keqingmains.com/q/tartaglia-quickguide/",
+          "panelBasis": "角色与武器均为 90 级，按无队友增益、无食物的静态面板估算。临时套装与武器效果按下方条件另算。",
+          "priority": "双暴 ＞ 攻击力% ＞ 爆发所需充能",
+          "key": "水伤与双暴",
+          "note": "以水仙套和攻击弓或暴击弓估算，公子在近战段驱动北斗或提供产核所需水附着。烈绽放看托马的精通；公子没有稳定蒸发开大时以水直伤为主。"
+        }
+      }
     },
     {
       "id": "xinyan",
@@ -11542,7 +13920,49 @@ window.TEYVAT_ATLAS = {
           "title": "节奏的传染",
           "icon": "UI_Talent_S_Xinyan_03"
         }
-      ]
+      ],
+      "gearProfiles": {
+        "shield": {
+          "base": 0,
+          "name": "防御护盾辅助",
+          "source": "https://keqingmains.com/xinyan/",
+          "panelBasis": "角色与武器均为 90 级，按无队友增益、无食物的静态面板估算。临时套装与武器效果按下方条件另算。",
+          "sands": "防御力% / 元素充能效率",
+          "goblet": "防御力%",
+          "circlet": "防御力%",
+          "set": "华馆梦醒形骸记 2件 + 绝缘之旗印 2件",
+          "alt": "只靠战技开盾时，可用华馆 2件搭防御更高的散件。能稳定维持三级护盾脉冲时可带千岩牢固 4件。",
+          "priority": "防御力% ＞ 开爆发所需充能 ＞ 暴击率（仅西风）",
+          "key": "防御力与护盾覆盖",
+          "note": "按白影剑、战技承担主要护盾、爆发按需补盾估算。二命后爆发能直接出三级盾，四命战技命中可降低物抗。若每轮依靠爆发，先按实际产球换充能沙。",
+          "weaponNote": "白影剑有防御副属性。西风靠在场暴击为全队产球。赤角的常驻防御有用，但暴伤对盾量没有贡献，已有白影即可。",
+          "weapon4": [
+            "白影剑",
+            "西风大剑"
+          ],
+          "weapon5": [
+            "赤角石溃杵"
+          ],
+          "roles": [
+            "护盾",
+            "辅助"
+          ],
+          "stats": [
+            [
+              "防御力",
+              "2,000–2,650"
+            ],
+            [
+              "元素充能效率",
+              "120–160%"
+            ],
+            [
+              "暴击率（西风）",
+              "35–50%"
+            ]
+          ]
+        }
+      }
     },
     {
       "id": "diona",
@@ -11813,7 +14233,41 @@ window.TEYVAT_ATLAS = {
           "title": "调律",
           "icon": "UI_Talent_S_Keqing_03"
         }
-      ]
+      ],
+      "gearProfiles": {
+        "overload": {
+          "base": 0,
+          "name": "超载队 · 雷伤速切",
+          "source": "https://keqingmains.com/q/keqing-quickguide/",
+          "panelBasis": "角色与武器均为 90 级，按无队友增益、无食物的静态面板估算。临时套装与武器效果按下方条件另算。",
+          "sands": "攻击力%",
+          "goblet": "雷元素伤害加成",
+          "circlet": "暴击率 / 暴击伤害",
+          "set": "如雷的盛怒 4件",
+          "alt": "也可用如雷 2件 + 角斗士的终幕礼 2件，按雷伤直伤面板取舍。",
+          "priority": "双暴 ＞ 攻击力% ＞ 充能够循环",
+          "key": "雷伤双暴与攻击力",
+          "note": "按无夏沃蕾攻击增益、未开爆发估算。四人纯火雷，没有激化底；刻晴开大后会额外获得天赋暴击率，比较装备时记得加入。",
+          "stats": [
+            [
+              "攻击力",
+              "1,750–2,250"
+            ],
+            [
+              "暴击率",
+              "60–80%"
+            ],
+            [
+              "暴击伤害",
+              "145–205%"
+            ],
+            [
+              "元素充能效率",
+              "100–115%"
+            ]
+          ]
+        }
+      }
     },
     {
       "id": "klee",
@@ -11908,7 +14362,94 @@ window.TEYVAT_ATLAS = {
           "title": "破破弹片",
           "icon": "UI_Talent_S_Klee_02"
         }
-      ]
+      ],
+      "gearProfiles": {
+        "burgeon": {
+          "base": 0,
+          "name": "精通点核 · 站场烈绽放",
+          "source": "https://keqingmains.com/q/klee-quickguide/",
+          "panelBasis": "角色与武器均为 90 级，按无队友增益、无食物的静态面板估算。临时套装与武器效果按下方条件另算。",
+          "sands": "元素精通",
+          "goblet": "元素精通",
+          "circlet": "元素精通",
+          "set": "乐园遗落之花 4件",
+          "alt": "饰金之梦 4件，或两套元素精通两件套。",
+          "priority": "元素精通 ＞ 保命所需生命值",
+          "key": "90 级与元素精通",
+          "note": "按祭礼残章与精通三主词条估算，不计纳西妲分享。元素爆发与战技会增加火附着，可用普攻、重击控制点核节奏。草原核伤害不使用可莉的双暴。",
+          "weaponNote": "祭礼残章和千夜浮梦都提供大量常驻精通。流浪的晚星兼顾精通与队友攻击，选精通武器后可继续优先主词条。",
+          "weapon4": [
+            "祭礼残章",
+            "流浪的晚星"
+          ],
+          "weapon5": [
+            "千夜浮梦"
+          ],
+          "stats": [
+            [
+              "元素精通",
+              "800–1,000"
+            ],
+            [
+              "元素充能效率",
+              "100% 即可"
+            ],
+            [
+              "角色等级",
+              "90"
+            ]
+          ]
+        },
+        "pure-pyro": {
+          "base": 0,
+          "name": "纯火站场 · 直伤",
+          "source": "https://keqingmains.com/q/klee-quickguide/",
+          "panelBasis": "角色与武器均为 90 级，按无队友增益、无食物的静态面板估算。临时套装与武器效果按下方条件另算。",
+          "sands": "攻击力%",
+          "goblet": "火元素伤害加成",
+          "circlet": "暴击率 / 暴击伤害",
+          "set": "炽烈的炎之魔女 2件 + 角斗士的终幕礼 2件",
+          "alt": "同词条可用两套攻击两件套；当有另一名魔导同伴时，再考虑风起之日 4件的魔导条件。",
+          "priority": "双暴 ＞ 攻击力% ＞ 充能至循环够用",
+          "key": "火元素直伤与双暴",
+          "note": "辛焱、香菱与班尼特组成多火队，按无额外魔导同伴与无临时暴击、四星法器估算。大招和重击打火直伤，优先双暴与攻击。",
+          "weaponNote": "流浪乐章抽到精通时对纯火伤害帮助很小。匣里日月有稳定暴击；四风和天空之卷可按面板补缺。",
+          "weapon4": [
+            "流浪乐章",
+            "匣里日月"
+          ],
+          "weapon5": [
+            "四风原典",
+            "天空之卷"
+          ],
+          "stats": [
+            [
+              "攻击力",
+              "1,650–2,100"
+            ],
+            [
+              "暴击率",
+              "60–80%"
+            ],
+            [
+              "暴击伤害",
+              "130–185%"
+            ],
+            [
+              "元素充能效率",
+              "100–125%"
+            ]
+          ]
+        },
+        "hex-pyro": {
+          "base": 0,
+          "name": "魔导站场 · 火伤直伤",
+          "source": "https://keqingmains.com/q/klee-quickguide/",
+          "panelBasis": "角色与武器均为 90 级，按无队友增益、无食物的静态面板估算。临时套装与武器效果按下方条件另算。",
+          "key": "魔导直伤与双暴",
+          "note": "尼可与可莉组成魔导搭配，参考攻击沙、火伤杯和双暴冠。芙宁娜挂水有限，按稳定的火直伤而非每次蒸发来配装。"
+        }
+      }
     },
     {
       "id": "traveler-geo",
@@ -12086,7 +14627,45 @@ window.TEYVAT_ATLAS = {
           "title": "纠缠的信风",
           "icon": "UI_Talent_S_PlayerWind_04"
         }
-      ]
+      ],
+      "gearProfiles": {
+        "battery": {
+          "base": 0,
+          "name": "双风供球 · 魈辅助",
+          "source": "https://keqingmains.com/anemo-traveler/",
+          "panelBasis": "角色与武器均为 90 级，按无队友增益、无食物的静态面板估算。临时套装与武器效果按下方条件另算。",
+          "sands": "元素充能效率",
+          "goblet": "风元素伤害加成",
+          "circlet": "暴击率",
+          "set": "昔日宗室之仪 4件",
+          "alt": "班尼特已带宗室时可用流放者 4件帮助队友回能。",
+          "priority": "爆发循环所需充能 ＞ 暴击率（西风） ＞ 攻击力%",
+          "key": "西风供球与爆发覆盖",
+          "note": "以西风剑、双风队估算。战技产球后切魈接取，六命爆发可降低风抗。翠绿四件的扩散减抗不能作用于风元素本身。",
+          "weaponNote": "西风剑配暴击率提高产球稳定性。祭礼可再用一次战技。天空之刃提供个人充能，队友需要的微粒仍要另外照顾。",
+          "weapon4": [
+            "西风剑",
+            "祭礼剑"
+          ],
+          "weapon5": [
+            "天空之刃"
+          ],
+          "stats": [
+            [
+              "元素充能效率",
+              "160–200%"
+            ],
+            [
+              "暴击率（西风）",
+              "45–60%"
+            ],
+            [
+              "暴击伤害",
+              "85–130%"
+            ]
+          ]
+        }
+      }
     },
     {
       "id": "jean",
@@ -12349,7 +14928,49 @@ window.TEYVAT_ATLAS = {
           "title": "如雨的电浆",
           "icon": "UI_Talent_S_Lisa_03"
         }
-      ]
+      ],
+      "gearProfiles": {
+        "offfield": {
+          "base": 0,
+          "name": "后台爆发 · 减防支援",
+          "source": "https://keqingmains.com/q/lisa-quickguide/",
+          "panelBasis": "角色与武器均为 90 级，按无队友增益、无食物的静态面板估算。临时套装与武器效果按下方条件另算。",
+          "sands": "元素充能效率",
+          "goblet": "雷元素伤害加成",
+          "circlet": "暴击率 / 暴击伤害",
+          "set": "昔日宗室之仪 4件",
+          "alt": "队友已带宗室时，可换绝缘之旗印 4件提高后台爆发伤害。",
+          "priority": "元素充能效率 ＞ 暴击率（西风） ＞ 双暴、攻击力%",
+          "key": "每轮爆发覆盖减防",
+          "note": "双雷、短上场、不打长按战技每轮约需 180–210% 充能。若能打出一次长按并自己接球，可先试 130–160%。爆发命中的减防与丽莎自身精通无关。",
+          "weaponNote": "西风或金珀优先保证循环。也可用三星讨龙英杰谭接棒给主输出。五星天空之卷只在副词条已能保证每轮开大时提高个人伤害。",
+          "weapon4": [
+            "西风秘典",
+            "试作金珀"
+          ],
+          "weapon5": [
+            "天空之卷"
+          ],
+          "roles": [
+            "辅助",
+            "后台输出"
+          ],
+          "stats": [
+            [
+              "元素充能效率",
+              "180–210%"
+            ],
+            [
+              "暴击率",
+              "45–65%"
+            ],
+            [
+              "暴击伤害",
+              "95–145%"
+            ]
+          ]
+        }
+      }
     },
     {
       "id": "ningguang",
@@ -12444,7 +15065,56 @@ window.TEYVAT_ATLAS = {
           "title": "七星璨璨凝流光",
           "icon": "UI_Talent_S_Ningguang_04"
         }
-      ]
+      ],
+      "gearProfiles": {
+        "amber-support": {
+          "base": 0,
+          "name": "试作金珀 · 速切治疗",
+          "source": "https://keqingmains.com/q/ningguang-quickguide/",
+          "panelBasis": "角色与武器均为 90 级，按无队友增益、无食物的静态面板估算。临时套装与武器效果按下方条件另算。",
+          "sands": "攻击力% / 元素充能效率",
+          "goblet": "岩元素伤害加成",
+          "circlet": "治疗加成",
+          "set": "昔日宗室之仪 4件",
+          "alt": "若月队已有更合适的团队套装，可用岩伤两件搭宗室两件兼顾个人爆发。",
+          "priority": "充能至每轮开大 ＞ 治疗加成 ＞ 双暴、攻击力%",
+          "key": "每轮金珀回血与治疗冠",
+          "note": "按多岩队、试作金珀、满级五星治疗冠估算。金珀按各队员自身生命上限回血，给凝光堆生命不会放大这个回复。",
+          "weaponNote": "此队的群疗来自四星试作金珀。五星天空之卷仅供队伍生存已解决、愿意改为速切输出时替换；换上后会失去金珀回血。",
+          "weapon4": [
+            "试作金珀"
+          ],
+          "weapon5": [
+            "天空之卷"
+          ],
+          "roles": [
+            "治疗",
+            "辅助"
+          ],
+          "stats": [
+            [
+              "元素充能效率",
+              "100–130%"
+            ],
+            [
+              "治疗加成",
+              "35.9%"
+            ],
+            [
+              "爆发能量",
+              "40"
+            ]
+          ]
+        },
+        "quickswap": {
+          "base": 0,
+          "name": "岩伤速切 · 璇玑屏与爆发",
+          "source": "https://keqingmains.com/q/ningguang-quickguide/",
+          "panelBasis": "角色与武器均为 90 级，按无队友增益、无食物的静态面板估算。临时套装与武器效果按下方条件另算。",
+          "key": "短轴爆发双暴",
+          "note": "以流浪乐章或双暴法器估算。给凝光短时上场，先立屏再爆发。多岩队普遍有更多岩微粒，先保证爆发按轮可用，再投入攻击双暴。"
+        }
+      }
     },
     {
       "id": "kaeya",
@@ -12539,7 +15209,81 @@ window.TEYVAT_ATLAS = {
           "title": "轮旋的冰凌",
           "icon": "UI_Talent_S_Kaeya_04"
         }
-      ]
+      ],
+      "gearProfiles": {
+        "ice": {
+          "base": 0,
+          "name": "后台挂冰 · 直伤与供球",
+          "source": "https://keqingmains.com/q/kaeya-quickguide/",
+          "panelBasis": "角色与武器均为 90 级，按无队友增益、无食物的静态面板估算。临时套装与武器效果按下方条件另算。",
+          "sands": "攻击力% / 元素充能效率",
+          "goblet": "冰元素伤害加成",
+          "circlet": "暴击率 / 暴击伤害",
+          "priority": "爆发循环所需充能 ＞ 双暴 ＞ 攻击力%",
+          "key": "爆发覆盖与冰伤双暴",
+          "note": "按西风剑或伤害武器、每轮爆发估算。单冰给雷泽挂超导时取高端，双冰或持续冻结产球时可下调。元素精通对冻结和冰锥直伤帮助很小。",
+          "weaponNote": "需要供球用西风剑；已有足够充能可用狼牙或五星双暴剑。冰套或冰共鸣只计实际能维持的暴击加成。",
+          "weapon4": [
+            "西风剑",
+            "狼牙"
+          ],
+          "weapon5": [
+            "雾切之回光",
+            "磐岩结绿"
+          ],
+          "stats": [
+            [
+              "元素充能效率",
+              "150–200%"
+            ],
+            [
+              "暴击率",
+              "55–75%"
+            ],
+            [
+              "暴击伤害",
+              "120–165%"
+            ],
+            [
+              "攻击力",
+              "1,450–1,900"
+            ]
+          ]
+        },
+        "melt-enabler": {
+          "base": 0,
+          "name": "后台挂冰 · 给迪卢克创造融化",
+          "source": "https://keqingmains.com/q/kaeya-quickguide/",
+          "panelBasis": "角色与武器均为 90 级，按无队友增益、无食物的静态面板估算。临时套装与武器效果按下方条件另算。",
+          "sands": "元素充能效率 / 攻击力%",
+          "goblet": "冰元素伤害加成",
+          "circlet": "暴击率",
+          "key": "单冰的爆发覆盖",
+          "note": "按单冰西风剑与每轮爆发估算。迪卢克需要敌人带冰，凯亚的任务是给冰锥续航；自己偶发融化时才用得到精通。",
+          "weapon4": [
+            "西风剑",
+            "祭礼剑"
+          ],
+          "weapon5": [
+            "天空之刃",
+            "磐岩结绿"
+          ],
+          "stats": [
+            [
+              "元素充能效率",
+              "175–220%"
+            ],
+            [
+              "暴击率（西风）",
+              "40–60%"
+            ],
+            [
+              "暴击伤害",
+              "100–155%"
+            ]
+          ]
+        }
+      }
     },
     {
       "id": "beidou",
@@ -12627,7 +15371,34 @@ window.TEYVAT_ATLAS = {
           "title": "赫赫雷涌起",
           "icon": "UI_Talent_S_Beidou_01"
         }
-      ]
+      ],
+      "gearProfiles": {
+        "oz": {
+          "base": 0,
+          "name": "双雷弹射 · 奥兹供能",
+          "source": "https://keqingmains.com/q/beidou-quickguide/",
+          "panelBasis": "角色与武器均为 90 级，按无队友增益、无食物的静态面板估算。临时套装与武器效果按下方条件另算。",
+          "note": "按六命菲谢尔、一轮约一次奥兹估算。一次完美弹反加一次短按约 140–160%，两次短按约 155–185%。能续第二次奥兹通常可再降；低命或产球不稳应实测。",
+          "stats": [
+            [
+              "元素充能效率",
+              "140–185%"
+            ],
+            [
+              "暴击率",
+              "60–75%"
+            ],
+            [
+              "暴击伤害",
+              "125–170%"
+            ],
+            [
+              "攻击力",
+              "1,450–1,850"
+            ]
+          ]
+        }
+      }
     },
     {
       "id": "amber",
@@ -12715,7 +15486,84 @@ window.TEYVAT_ATLAS = {
           "title": "一箭双丘丘！",
           "icon": "UI_Talent_S_Ambor_01"
         }
-      ]
+      ],
+      "gearProfiles": {
+        "burgeon": {
+          "base": 0,
+          "name": "蓄力点核 · 烈绽放",
+          "source": "https://keqingmains.com/q/amber-quickguide/",
+          "panelBasis": "角色与武器均为 90 级，按无队友增益、无食物的静态面板估算。临时套装与武器效果按下方条件另算。",
+          "sands": "元素精通",
+          "goblet": "元素精通",
+          "circlet": "元素精通",
+          "set": "乐园遗落之花 4件",
+          "alt": "饰金之梦 4件或两套元素精通两件套。",
+          "priority": "元素精通 ＞ 生存词条",
+          "key": "90 级与草原核触发精通",
+          "note": "按绝弦或风花系精通弓、三件精通主词条估算。瞄准种子，尽量避免直接射怪形成持续燃烧。仅以蓄力点核时，无需每轮开爆发。",
+          "weaponNote": "绝弦提供常驻精通。碎链根据队友条件给予精通。终末提供部分精通和团队增益，若不开爆发，其充能与武器叠层收益有限。",
+          "weapon4": [
+            "绝弦",
+            "碎链"
+          ],
+          "weapon5": [
+            "终末嗟叹之诗"
+          ],
+          "stats": [
+            [
+              "元素精通",
+              "750–950"
+            ],
+            [
+              "元素充能效率",
+              "100% 即可"
+            ],
+            [
+              "角色等级",
+              "90"
+            ]
+          ]
+        },
+        "burst-support": {
+          "base": 0,
+          "name": "速切挂火 · 爆发辅助",
+          "source": "https://keqingmains.com/q/amber-quickguide/",
+          "panelBasis": "角色与武器均为 90 级，按无队友增益、无食物的静态面板估算。临时套装与武器效果按下方条件另算。",
+          "sands": "元素充能效率 / 攻击力%",
+          "goblet": "火元素伤害加成",
+          "circlet": "暴击率",
+          "set": "昔日宗室之仪 4件",
+          "alt": "队里另有人穿宗室时可用教官 4件分享精通，充能沙可留五星散件。",
+          "priority": "充能至每轮挂火 ＞ 暴击率（西风） ＞ 攻击力%",
+          "key": "爆发挂火的充能",
+          "note": "按短时上场、每轮爆发让风系扩火的辅助路线估算。安柏多在后台，兔兔微粒能否接到会改变需求。胡桃承担蒸发输出。",
+          "weaponNote": "终末容易借爆发的多段命中为胡桃提供精通与攻击。西风适合队伍缺能量时，开大后让安柏在场触发产球。",
+          "weapon4": [
+            "西风猎弓",
+            "祭礼弓"
+          ],
+          "weapon5": [
+            "终末嗟叹之诗"
+          ],
+          "roles": [
+            "辅助"
+          ],
+          "stats": [
+            [
+              "元素充能效率",
+              "180–230%"
+            ],
+            [
+              "暴击率（西风）",
+              "40–60%"
+            ],
+            [
+              "暴击伤害",
+              "80–130%"
+            ]
+          ]
+        }
+      }
     },
     {
       "id": "barbara",
@@ -12799,7 +15647,66 @@ window.TEYVAT_ATLAS = {
           "title": "元气迸发",
           "icon": "UI_Talent_S_Barbara_02"
         }
-      ]
+      ],
+      "gearProfiles": {
+        "bloom": {
+          "base": 0,
+          "name": "妮露绽放 · 前台挂水与治疗",
+          "source": "https://keqingmains.com/q/barbara-quickguide/",
+          "panelBasis": "角色与武器均为 90 级，按无队友增益、无食物的静态面板估算。临时套装与武器效果按下方条件另算。",
+          "sands": "元素精通 / 生命值%",
+          "goblet": "元素精通 / 生命值%",
+          "circlet": "治疗加成 / 元素精通",
+          "set": "饰金之梦 4件",
+          "alt": "治疗吃紧时先换海染砗磲 4件与治疗冠；乐园遗落之花 4件适合已能承受自伤、且芭芭拉触发较多种子的情况。",
+          "priority": "足以承受绽放自伤的治疗 ＞ 元素精通 ＞ 生命值%",
+          "key": "兼顾自伤生存与触发精通",
+          "note": "按祭礼残章、两件精通主词条加治疗冠估算。前台水环与普攻在草底上产核。若会被自伤压倒，优先生命或治疗；能稳住全队后才换第三件精通。",
+          "weaponNote": "祭礼残章的精通与重置战技能同时照顾产核和水环。千夜提高种子伤害，金珀或月华偏保命。",
+          "weapon4": [
+            "祭礼残章",
+            "试作金珀"
+          ],
+          "weapon5": [
+            "千夜浮梦",
+            "不灭月华"
+          ],
+          "roles": [
+            "治疗",
+            "站场输出"
+          ],
+          "stats": [
+            [
+              "元素精通",
+              "550–800"
+            ],
+            [
+              "生命值",
+              "20,000–28,000"
+            ],
+            [
+              "治疗加成",
+              "35.9%（治疗冠）"
+            ],
+            [
+              "角色等级",
+              "90"
+            ]
+          ]
+        },
+        "off-heal": {
+          "base": 0,
+          "name": "后台水环 · 治疗辅助",
+          "source": "https://keqingmains.com/q/barbara-quickguide/",
+          "panelBasis": "角色与武器均为 90 级，按无队友增益、无食物的静态面板估算。临时套装与武器效果按下方条件另算。",
+          "key": "水环治疗量",
+          "note": "按试作金珀与治疗冠估算。恰斯卡占场，芭芭拉主要依赖水环周期治疗。紧急全队回血再用爆发，海染泡沫按实际回复量结算。",
+          "roles": [
+            "治疗",
+            "辅助"
+          ]
+        }
+      }
     },
     {
       "id": "fischl",
@@ -12887,7 +15794,39 @@ window.TEYVAT_ATLAS = {
           "title": "永夜之禽",
           "icon": "UI_Talent_S_Fischl_04"
         }
-      ]
+      ],
+      "gearProfiles": {
+        "electro": {
+          "base": 0,
+          "name": "奥兹直伤与供球",
+          "source": "https://keqingmains.com/q/fischl-quickguide/",
+          "panelBasis": "角色与武器均为 90 级，按无队友增益、无食物的静态面板估算。临时套装与武器效果按下方条件另算。",
+          "sands": "攻击力%",
+          "goblet": "雷元素伤害加成",
+          "circlet": "暴击率 / 暴击伤害",
+          "priority": "维持续奥兹所需充能 ＞ 双暴 ＞ 攻击力%",
+          "key": "奥兹直伤双暴与攻击",
+          "note": "按黄金剧团与绝弦或双暴弓估算。战技与爆发交替续奥兹；这些阵容侧重后台直伤与雷微粒。即便队里有草，专职点核角色的精通也另算。",
+          "stats": [
+            [
+              "攻击力",
+              "1,550–2,050"
+            ],
+            [
+              "暴击率",
+              "65–80%"
+            ],
+            [
+              "暴击伤害",
+              "135–185%"
+            ],
+            [
+              "元素充能效率",
+              "110–145%"
+            ]
+          ]
+        }
+      }
     },
     {
       "id": "noelle",
@@ -12978,7 +15917,90 @@ window.TEYVAT_ATLAS = {
           "title": "要一尘不染才行",
           "icon": "UI_Talent_S_Noel_04"
         }
-      ]
+      ],
+      "gearProfiles": {
+        "geo": {
+          "base": 0,
+          "name": "多岩站场 · 防御转攻击",
+          "source": "https://keqingmains.com/q/noelle-quickguide/",
+          "panelBasis": "角色与武器均为 90 级，按无队友增益、无食物的静态面板估算。临时套装与武器效果按下方条件另算。",
+          "sands": "防御力%",
+          "goblet": "岩元素伤害加成",
+          "circlet": "暴击率 / 暴击伤害",
+          "set": "华馆梦醒形骸记 4件",
+          "alt": "月结晶队可用穹境示现之夜 4件，配装时把月兆条件暴击计入上限。",
+          "priority": "充能至爆发不断档 ＞ 暴击率、暴击伤害 ＞ 防御力%",
+          "key": "多岩循环与防御双暴",
+          "note": "按六命白影剑或螭骨剑、无芙宁娜、未叠华馆估算。多岩可用队友战技给诺艾尔接球；能量充足再改防御沙。华馆可通过后台或岩伤逐步叠层。",
+          "weaponNote": "白影与赤角支持防御转攻；螭骨带暴击。检查开大前白影或华馆层数，以及下一轮队友产球。",
+          "weapon4": [
+            "白影剑",
+            "螭骨剑"
+          ],
+          "weapon5": [
+            "赤角石溃杵"
+          ],
+          "stats": [
+            [
+              "防御力",
+              "1,850–2,450"
+            ],
+            [
+              "暴击率",
+              "60–78%"
+            ],
+            [
+              "暴击伤害",
+              "130–185%"
+            ],
+            [
+              "元素充能效率",
+              "120–150%"
+            ]
+          ]
+        },
+        "petra": {
+          "base": 0,
+          "name": "三水驾驶 · 磐岩群疗",
+          "source": "https://keqingmains.com/q/noelle-quickguide/",
+          "panelBasis": "角色与武器均为 90 级，按无队友增益、无食物的静态面板估算。临时套装与武器效果按下方条件另算。",
+          "sands": "元素充能效率 / 防御力%",
+          "goblet": "防御力%",
+          "circlet": "暴击率 / 治疗加成",
+          "set": "悠古的磐岩 4件",
+          "alt": "更看重诺艾尔个人直伤时可用逐影猎人 4件，由芙宁娜协助叠层。",
+          "priority": "每轮能开大 ＞ 暴击率（西风） ＞ 防御力%",
+          "key": "单岩充能与连续群疗",
+          "note": "诺艾尔为唯一岩角色。按西风大剑、站场多次触发产球估算；优先在无击杀掉球时测试爆发。由诺艾尔捡水元素晶片，磐岩才能给三名水队友增伤。",
+          "weaponNote": "西风通常先选，白影只有在副词条已经解决单岩回能时再用。天空之傲可提供充能，但没有西风给全队的白球。",
+          "weapon4": [
+            "西风大剑",
+            "白影剑"
+          ],
+          "weapon5": [
+            "天空之傲"
+          ],
+          "roles": [
+            "治疗",
+            "辅助",
+            "站场输出"
+          ],
+          "stats": [
+            [
+              "元素充能效率",
+              "200% 起"
+            ],
+            [
+              "防御力",
+              "1,650–2,200"
+            ],
+            [
+              "暴击率（西风）",
+              "45–65%"
+            ]
+          ]
+        }
+      }
     },
     {
       "id": "chongyun",
@@ -13074,7 +16096,48 @@ window.TEYVAT_ATLAS = {
           "title": "四灵捧圣",
           "icon": "UI_Talent_S_Chongyun_04"
         }
-      ]
+      ],
+      "gearProfiles": {
+        "cryo-support": {
+          "base": 0,
+          "name": "冰附魔与速切支援",
+          "source": "https://keqingmains.com/q/chongyun-quickguide/",
+          "panelBasis": "角色与武器均为 90 级，按无队友增益、无食物的静态面板估算。临时套装与武器效果按下方条件另算。",
+          "sands": "攻击力% / 元素充能效率",
+          "goblet": "冰元素伤害加成",
+          "circlet": "暴击率 / 暴击伤害",
+          "priority": "爆发与战技覆盖 ＞ 双暴 ＞ 攻击力%",
+          "key": "短上场冰伤与技能覆盖",
+          "note": "以祭礼大剑或西风大剑估算。冰队里没有反向融化，这里主要使用领域与短爆发；给菲米尼附魔时，先对准下落位置铺场。",
+          "weaponNote": "祭礼可重置领域，西风方便替冰系队友补能。已有足够覆盖才用狼末提高个人和条件团队攻击。",
+          "weapon4": [
+            "祭礼大剑",
+            "西风大剑"
+          ],
+          "weapon5": [
+            "狼的末路",
+            "天空之傲"
+          ],
+          "roles": [
+            "辅助",
+            "后台输出"
+          ],
+          "stats": [
+            [
+              "元素充能效率",
+              "110–145%"
+            ],
+            [
+              "暴击率",
+              "55–75%"
+            ],
+            [
+              "暴击伤害",
+              "115–160%"
+            ]
+          ]
+        }
+      }
     },
     {
       "id": "razor",
@@ -13162,7 +16225,91 @@ window.TEYVAT_ATLAS = {
           "title": "撕咬",
           "icon": "UI_Talent_S_Razor_03"
         }
-      ]
+      ],
+      "gearProfiles": {
+        "physical": {
+          "base": 0,
+          "name": "超导物理普攻",
+          "source": "https://keqingmains.com/q/razor-quickguide/",
+          "panelBasis": "角色与武器均为 90 级，按无队友增益、无食物的静态面板估算。临时套装与武器效果按下方条件另算。",
+          "sands": "攻击力%",
+          "goblet": "物理伤害加成",
+          "circlet": "暴击率 / 暴击伤害",
+          "set": "苍白之火 4件",
+          "alt": "苍白之火 2件 + 染血的骑士道 2件。没有合适的四件套时，两套常驻物伤也适用。",
+          "priority": "充能至每轮开大 ＞ 暴击率、暴击伤害 ＞ 攻击力%",
+          "key": "物伤杯与双暴",
+          "note": "以试作古华或螭骨剑、菲谢尔供球、凯亚触发超导估算。苍白之火实战叠层另算，双雷有奥兹时可从基础充能起步。用点按战技续套装，检查下一轮爆发是否转好。",
+          "weaponNote": "螭骨剑给暴击率，辛焱的盾能保护层数。试作古华是锻造选择。五星松籁兼顾物伤与攻速，狼末走攻击力。",
+          "weapon4": [
+            "螭骨剑",
+            "试作古华"
+          ],
+          "weapon5": [
+            "松籁响起之时",
+            "狼的末路"
+          ],
+          "stats": [
+            [
+              "攻击力",
+              "1,650–2,100"
+            ],
+            [
+              "暴击率",
+              "60–75%"
+            ],
+            [
+              "暴击伤害",
+              "130–175%"
+            ],
+            [
+              "元素充能效率",
+              "100–120%"
+            ]
+          ]
+        },
+        "rainbow": {
+          "base": 0,
+          "name": "六命班尼特 · 精通烈绽放",
+          "source": "https://keqingmains.com/q/razor-quickguide/",
+          "panelBasis": "角色与武器均为 90 级，按无队友增益、无食物的静态面板估算。临时套装与武器效果按下方条件另算。",
+          "sands": "元素精通 / 元素充能效率",
+          "goblet": "元素精通",
+          "circlet": "元素精通",
+          "set": "饰金之梦 4件",
+          "alt": "乐园遗落之花 4件可侧重草原核伤害。精通主词条不足时，用饰金之梦 2件 + 流浪大地的乐团 2件过渡。",
+          "priority": "充能至每轮开大 ＞ 元素精通 ＞ 暴击率（仅西风）",
+          "key": "爆发不断档后堆元素精通",
+          "note": "按六命班尼特、行秋、纳西妲，雷泽为单雷并每轮开大。静态精通不计饰金四件、饰铁之花被动或纳西妲爆发。先实测回能，再从充能沙换精通沙。烈绽放等剧变反应看触发者等级与精通。",
+          "weaponNote": "饰铁之花是活动武器，雨裁可提供常驻精通。全队缺能量时用西风并留一些暴击率。五星天空之傲只作为已有的充能选择，它的真空刃不会提高草原核伤害。",
+          "weapon4": [
+            "饰铁之花",
+            "雨裁",
+            "西风大剑"
+          ],
+          "weapon5": [
+            "天空之傲"
+          ],
+          "stats": [
+            [
+              "元素精通（精通武器）",
+              "800–950"
+            ],
+            [
+              "元素精通（充能武器）",
+              "650–800"
+            ],
+            [
+              "元素充能效率",
+              "140–180%"
+            ],
+            [
+              "角色等级",
+              "90"
+            ]
+          ]
+        }
+      }
     }
   ],
   "sets": {
@@ -17622,7 +20769,13 @@ window.TEYVAT_ATLAS = {
         "后台挂雷，补治疗并帮助触发星超导",
         "扩散已有附着，分享精通并用翠绿之影减抗"
       ],
-      "source": "https://www.taptap.cn/moment/837390854883641693"
+      "source": "https://www.taptap.cn/moment/837390854883641693",
+      "gear": {
+        "traveler-cryo": 0,
+        "diona": 0,
+        "alyosha": 0,
+        "sucrose": 0
+      }
     },
     {
       "name": "水奇偶 · 丰穰绽放",
@@ -17642,7 +20795,13 @@ window.TEYVAT_ATLAS = {
         "用月桂补草，血线低时开爆发留场群疗"
       ],
       "source": "https://gamewith.net/genshin-impact/article/show/71084",
-      "adapted": true
+      "adapted": true,
+      "gear": {
+        "manekin": "hydro-bloom",
+        "nilou": 0,
+        "nahida": 0,
+        "yaoyao": "nilou"
+      }
     },
     {
       "name": "草奇偶 · 双水超绽放",
@@ -17662,7 +20821,13 @@ window.TEYVAT_ATLAS = {
         "开爆发，用协同水箭和渐增增伤配合普攻"
       ],
       "source": "https://gamewith.net/genshin-impact/article/show/71084",
-      "adapted": true
+      "adapted": true,
+      "gear": {
+        "manekin": "dendro-driver",
+        "xingqiu": "offfield",
+        "kukishinobu": 0,
+        "yelan": "double"
+      }
     },
     {
       "name": "赛诺站场 · 护盾星超导",
@@ -17681,7 +20846,13 @@ window.TEYVAT_ATLAS = {
         "提前放下三座杀生樱，后续轮次刷新",
         "战技拿盾，攒势能后打特殊重击"
       ],
-      "source": "https://aurumgg.com/genshin/builds/10000071/"
+      "source": "https://aurumgg.com/genshin/builds/10000071/",
+      "gear": {
+        "cyno": 1,
+        "odette": 0,
+        "yaemiko": 0,
+        "valeriy": 0
+      }
     },
     {
       "name": "优菈物理 · 雷主供能",
@@ -17700,7 +20871,13 @@ window.TEYVAT_ATLAS = {
         "用战技打冰微粒，爆发补冰并分享暴击率",
         "在优菈上场前用战技提速，爆发负责治疗"
       ],
-      "source": "https://aurumgg.com/genshin/builds/10000005-electro/"
+      "source": "https://aurumgg.com/genshin/builds/10000005-electro/",
+      "gear": {
+        "eula": 0,
+        "traveler-electro": 0,
+        "rosaria": 0,
+        "mika": 0
+      }
     },
     {
       "name": "雷泽物理 · 辛焱盾辅",
@@ -17719,7 +20896,13 @@ window.TEYVAT_ATLAS = {
         "放奥兹持续挂雷，下一轮用爆发续召",
         "用战技和环绕冰锥给近战目标挂冰"
       ],
-      "source": "https://keqingmains.com/xinyan/"
+      "source": "https://keqingmains.com/xinyan/",
+      "gear": {
+        "xinyan": "shield",
+        "razor": "physical",
+        "fischl": "electro",
+        "kaeya": "ice"
+      }
     },
     {
       "name": "赛索斯激化 · 四星双草",
@@ -17738,7 +20921,13 @@ window.TEYVAT_ATLAS = {
         "用飞叶轮和爆发接续草附着",
         "让灯灵连到赛索斯，为他治疗并回能"
       ],
-      "source": "https://aurumgg.com/genshin/builds/10000097/"
+      "source": "https://aurumgg.com/genshin/builds/10000097/",
+      "gear": {
+        "sethos": 0,
+        "traveler-dendro": 0,
+        "collei": "quicken",
+        "dori": 0
+      }
     },
     {
       "name": "水主站场 · 水伤速切",
@@ -17757,7 +20946,13 @@ window.TEYVAT_ATLAS = {
         "在水主输出前开爆发施加星异",
         "把阳华放在攻击范围内，后台补岩伤"
       ],
-      "source": "https://keqingmains.com/q/vodyanitsa-quickguide/"
+      "source": "https://keqingmains.com/q/vodyanitsa-quickguide/",
+      "gear": {
+        "vodyanitsa": 1,
+        "traveler-hydro": 0,
+        "mona": 0,
+        "albedo": 0
+      }
     },
     {
       "name": "诺艾尔站场 · 四星纯岩",
@@ -17776,7 +20971,13 @@ window.TEYVAT_ATLAS = {
         "爆发给诺艾尔追加普攻伤害",
         "用爆发辅助岩输出，西风触发后及时切人接球"
       ],
-      "source": "https://keqingmains.com/q/gorou-quickguide/"
+      "source": "https://keqingmains.com/q/gorou-quickguide/",
+      "gear": {
+        "gorou": "pure-geo",
+        "noelle": "geo",
+        "yunjin": 0,
+        "illuga": "geo-buff"
+      }
     },
     {
       "name": "瓦雷莎超载 · 火主后台",
@@ -17795,7 +20996,13 @@ window.TEYVAT_ATLAS = {
         "用战技布置随场上角色生效的火附着",
         "开爆发后让瓦雷莎持续移动，维持攻击增益"
       ],
-      "source": "https://keqingmains.com/q/varesa-quickguide/"
+      "source": "https://keqingmains.com/q/varesa-quickguide/",
+      "gear": {
+        "varesa": 0,
+        "chevreuse": 0,
+        "traveler-pyro": 0,
+        "iansan": 0
+      }
     },
     {
       "name": "丝柯克站场 · 四星水冰队",
@@ -17814,7 +21021,13 @@ window.TEYVAT_ATLAS = {
         "用战技与爆发补冰伤和微粒",
         "盾护住普攻窗口，爆发继续挂冰"
       ],
-      "source": "https://keqingmains.com/q/skirk-quickguide/"
+      "source": "https://keqingmains.com/q/skirk-quickguide/",
+      "gear": {
+        "skirk": 0,
+        "aino": "freeze",
+        "chongyun": "cryo-support",
+        "layla": 0
+      }
     },
     {
       "name": "玛拉妮蒸发 · 双岩构造物",
@@ -17833,7 +21046,13 @@ window.TEYVAT_ATLAS = {
         "放净焰剑狱，持续补火并提供抗打断",
         "在转转附近施放战技，放出后台人偶"
       ],
-      "source": "https://keqingmains.com/q/kachina-quickguide/"
+      "source": "https://keqingmains.com/q/kachina-quickguide/",
+      "gear": {
+        "kachina": 0,
+        "mualani": 0,
+        "dehya": 0,
+        "chiori": 0
+      }
     },
     {
       "name": "洛恩挂冰 · 杜林正向融化",
@@ -17852,7 +21071,13 @@ window.TEYVAT_ATLAS = {
         "进入黑化后开爆发，让黑焰打火伤融化",
         "先开护盾并提供魔导队攻击增益"
       ],
-      "source": "https://keqingmains.com/q/prune-quickguide/"
+      "source": "https://keqingmains.com/q/prune-quickguide/",
+      "gear": {
+        "prune": 0,
+        "lohen": 0,
+        "durin": 1,
+        "nicole": 0
+      }
     },
     {
       "name": "伊法驾驶 · 双风感电",
@@ -17871,7 +21096,13 @@ window.TEYVAT_ATLAS = {
         "荒性战技配爆发，维持水附着和增伤",
         "短滚产球，开爆发给全队回血"
       ],
-      "source": "https://keqingmains.com/q/ifa-quickguide/"
+      "source": "https://keqingmains.com/q/ifa-quickguide/",
+      "gear": {
+        "ifa": 0,
+        "ororon": 0,
+        "furina": "solo",
+        "sayu": 0
+      }
     },
     {
       "name": "绫华冻结 · 平藏速切",
@@ -17890,7 +21121,13 @@ window.TEYVAT_ATLAS = {
         "在绫华爆发前提供冰翎和冰抗削减",
         "放水母冻结敌人并治疗，留意水母覆盖范围"
       ],
-      "source": "https://keqingmains.com/q/heizou-quickguide/"
+      "source": "https://keqingmains.com/q/heizou-quickguide/",
+      "gear": {
+        "shikanoinheizou": 0,
+        "kamisatoayaka": 0,
+        "shenhe": 0,
+        "sangonomiyakokomi": 1
+      }
     },
     {
       "name": "魈下落 · 风主充能",
@@ -17909,7 +21146,13 @@ window.TEYVAT_ATLAS = {
         "开大提供治疗与攻击，避免领域偏离目标",
         "长按战技开盾，用贴身减抗保护下落输出"
       ],
-      "source": "https://aurumgg.com/genshin/builds/10000005-anemo/"
+      "source": "https://aurumgg.com/genshin/builds/10000005-anemo/",
+      "gear": {
+        "xiao": 0,
+        "traveler-anemo": "battery",
+        "bennett": "solo",
+        "zhongli": 0
+      }
     },
     {
       "name": "奈芙尔月绽放 · 莉奈娅保生存",
@@ -17928,7 +21171,13 @@ window.TEYVAT_ATLAS = {
         "维持草附着，开爆发增幅月绽放",
         "后台施水并开领域，让月反应持续"
       ],
-      "source": "https://keqingmains.com/q/linnea-quickguide/"
+      "source": "https://keqingmains.com/q/linnea-quickguide/",
+      "gear": {
+        "linnea": "healing",
+        "nefer": 0,
+        "lauma": "nefer-double",
+        "columbina": 0
+      }
     },
     {
       "name": "流浪者对群 · 三风聚怪",
@@ -17947,7 +21196,16 @@ window.TEYVAT_ATLAS = {
         "开爆发给两名风输出增伤减抗",
         "开盾和爆发，让流浪者用普攻叠盾"
       ],
-      "source": "https://keqingmains.com/q/venti-quickguide/"
+      "source": "https://keqingmains.com/q/venti-quickguide/",
+      "gear": {
+        "venti": 0,
+        "wanderer": 0,
+        "faruzan": [
+          "triple-low",
+          1
+        ],
+        "thoma": 0
+      }
     },
     {
       "name": "法尔伽双雷 · 双风扩雷",
@@ -17966,7 +21224,13 @@ window.TEYVAT_ATLAS = {
         "留奥兹在场，保证法尔伽站场时有雷",
         "爆发持续挂雷，并借固有天赋降低防御"
       ],
-      "source": "https://keqingmains.com/q/varka-quickguide/"
+      "source": "https://keqingmains.com/q/varka-quickguide/",
+      "gear": {
+        "varka": "electro",
+        "jahoda": 0,
+        "fischl": "electro",
+        "lisa": "offfield"
+      }
     },
     {
       "name": "娜维娅与雷电将军 · 双核速切",
@@ -17985,7 +21249,13 @@ window.TEYVAT_ATLAS = {
         "用天狗咒雷给下一位输出加攻",
         "战技后普攻打满夜魂，激活对应减抗"
       ],
-      "source": "https://keqingmains.com/q/raiden-quickguide/"
+      "source": "https://keqingmains.com/q/raiden-quickguide/",
+      "gear": {
+        "raidenshogun": 0,
+        "navia": 0,
+        "kujousara": 0,
+        "xilonen": 0
+      }
     },
     {
       "name": "桑多涅射线 · 三冰星超导",
@@ -18004,7 +21274,13 @@ window.TEYVAT_ATLAS = {
         "开战技贴近敌人，治疗站场角色",
         "安置料理机关，用爆发应对群体掉血"
       ],
-      "source": "https://keqingmains.com/q/sandrone-quickguide/"
+      "source": "https://keqingmains.com/q/sandrone-quickguide/",
+      "gear": {
+        "sandrone": 0,
+        "yaemiko": 0,
+        "qiqi": 0,
+        "escoffier": "triple"
+      }
     },
     {
       "name": "那维莱特正蒸发 · 燃烧供火",
@@ -18023,7 +21299,13 @@ window.TEYVAT_ATLAS = {
         "开旋火轮并靠近重击目标持续挂火",
         "先开盾，利用冻结或融化触发辅助效果"
       ],
-      "source": "https://keqingmains.com/q/emilie-quickguide/"
+      "source": "https://keqingmains.com/q/emilie-quickguide/",
+      "gear": {
+        "emilie": 0,
+        "neuvillette": "vape",
+        "xiangling": "neuv",
+        "citlali": 0
+      }
     },
     {
       "name": "嘉明下落蒸发 · 盾辅烟绯",
@@ -18042,7 +21324,13 @@ window.TEYVAT_ATLAS = {
         "开爆发，用普攻触发的水箭维持水底",
         "四命开爆发造盾，带讨龙时对位切人"
       ],
-      "source": "https://keqingmains.com/q/xianyun-quickguide/"
+      "source": "https://keqingmains.com/q/xianyun-quickguide/",
+      "gear": {
+        "xianyun": "vv",
+        "gaming": 0,
+        "yelan": "solo",
+        "yanfei": "shield-double"
+      }
     },
     {
       "name": "甘雨纯冰 · 埃洛伊供球",
@@ -18061,7 +21349,13 @@ window.TEYVAT_ATLAS = {
         "扩散冰元素，聚怪并降低冰抗",
         "用战技产球，爆发打完立即让位"
       ],
-      "source": "https://keqingmains.com/q/aloy-quickguide/"
+      "source": "https://keqingmains.com/q/aloy-quickguide/",
+      "gear": {
+        "ganyu": "mono",
+        "shenhe": 0,
+        "kaedeharakazuha": 0,
+        "aloy": "cryo-battery"
+      }
     },
     {
       "name": "菲林斯月感电 · 坎蒂丝挂水",
@@ -18080,7 +21374,13 @@ window.TEYVAT_ATLAS = {
         "布盾和辅助机，后台参与月感电",
         "扩雷减抗并分享精通，之后交回站场"
       ],
-      "source": "https://keqingmains.com/q/candace-quickguide/"
+      "source": "https://keqingmains.com/q/candace-quickguide/",
+      "gear": {
+        "candace": "single",
+        "flins": 0,
+        "ineffa": 0,
+        "sucrose": 0
+      }
     },
     {
       "name": "兹白月结晶 · 双水护盾",
@@ -18099,7 +21399,13 @@ window.TEYVAT_ATLAS = {
         "让水炮持续命中主目标",
         "给前台套盾，并以攻速辅助普攻"
       ],
-      "source": "https://keqingmains.com/q/illuga-quickguide/"
+      "source": "https://keqingmains.com/q/illuga-quickguide/",
+      "gear": {
+        "illuga": 0,
+        "zibai": 0,
+        "aino": 0,
+        "dahlia": "double"
+      }
     },
     {
       "name": "瑞希站场 · 双风双冰星扩散",
@@ -18118,7 +21424,13 @@ window.TEYVAT_ATLAS = {
         "战技布置辉域后退场，持续提供冰附着",
         "给瑞希护盾，必要时扩冰刷新风套"
       ],
-      "source": "https://keqingmains.com/q/mizuki-quickguide/"
+      "source": "https://keqingmains.com/q/mizuki-quickguide/",
+      "gear": {
+        "yumemizukimizuki": 0,
+        "odette": 0,
+        "traveler-cryo": 1,
+        "lanyan": 0
+      }
     },
     {
       "name": "莱欧斯利冻结 · 枫丹双水",
@@ -18137,7 +21449,13 @@ window.TEYVAT_ATLAS = {
         "维持荒性沙龙，用全队血量变化叠增伤",
         "以风套扩冰，爆发嘲讽协助定住敌群"
       ],
-      "source": "https://keqingmains.com/q/sigewinne-quickguide/"
+      "source": "https://keqingmains.com/q/sigewinne-quickguide/",
+      "gear": {
+        "sigewinne": 0,
+        "wriothesley": 0,
+        "furina": "double",
+        "lynette": 0
+      }
     },
     {
       "name": "一斗纯岩 · 岩主供球",
@@ -18156,7 +21474,13 @@ window.TEYVAT_ATLAS = {
         "开领域为岩输出提供防御与岩伤加成",
         "长按战技保盾，岩脊和造物共鸣"
       ],
-      "source": "https://keqingmains.com/q/itto-quickguide/"
+      "source": "https://keqingmains.com/q/itto-quickguide/",
+      "gear": {
+        "aratakiitto": 0,
+        "traveler-geo": 0,
+        "gorou": "pure-geo",
+        "zhongli": 0
+      }
     },
     {
       "name": "提纳里与赛索斯 · 双核激化",
@@ -18175,7 +21499,13 @@ window.TEYVAT_ATLAS = {
         "施放战技后连打三发快蓄，穿插爆发",
         "提供治疗和抗打断，让两名弓手安全瞄准"
       ],
-      "source": "https://keqingmains.com/q/sethos-quickguide/"
+      "source": "https://keqingmains.com/q/sethos-quickguide/",
+      "gear": {
+        "sethos": 0,
+        "fischl": 0,
+        "tighnari": 0,
+        "baizhu": "regular-double"
+      }
     },
     {
       "name": "达达利亚感电 · 雷主北斗",
@@ -18194,7 +21524,13 @@ window.TEYVAT_ATLAS = {
         "在班尼特领域里开爆发，靠弹射对群",
         "先开大加攻，治疗达达利亚的近战窗口"
       ],
-      "source": "https://aurumgg.com/genshin/builds/10000005-electro/"
+      "source": "https://aurumgg.com/genshin/builds/10000005-electro/",
+      "gear": {
+        "tartaglia": "driver",
+        "traveler-electro": 0,
+        "beidou": 0,
+        "bennett": "solo"
+      }
     },
     {
       "name": "基尼奇燃烧 · 玛薇卡后台",
@@ -18213,7 +21549,13 @@ window.TEYVAT_ATLAS = {
         "提供攻击增益，靠基尼奇位移维持效果",
         "让柔灯之匣覆盖燃烧中的目标"
       ],
-      "source": "https://keqingmains.com/q/mavuika-quickguide/"
+      "source": "https://keqingmains.com/q/mavuika-quickguide/",
+      "gear": {
+        "mavuika": 1,
+        "kinich": 0,
+        "iansan": 0,
+        "emilie": 0
+      }
     },
     {
       "name": "胡桃蒸发 · 安柏风套队",
@@ -18232,7 +21574,13 @@ window.TEYVAT_ATLAS = {
         "维持剑雨和抗打断，及时补水",
         "在行秋覆盖火底前先完成扩火减抗"
       ],
-      "source": "https://keqingmains.com/q/amber-quickguide/"
+      "source": "https://keqingmains.com/q/amber-quickguide/",
+      "gear": {
+        "hutao": 0,
+        "amber": "burst-support",
+        "xingqiu": "offfield",
+        "kaedeharakazuha": 0
+      }
     },
     {
       "name": "芭芭拉前台 · 绮良良丰穰绽放",
@@ -18251,7 +21599,13 @@ window.TEYVAT_ATLAS = {
         "开盾挡草核自伤，短时补草后让位",
         "开爆发维持范围草附着，及时给莲灯染水"
       ],
-      "source": "https://aurumgg.com/genshin/builds/10000061/"
+      "source": "https://aurumgg.com/genshin/builds/10000061/",
+      "gear": {
+        "barbara": "bloom",
+        "nilou": 0,
+        "kirara": 0,
+        "traveler-dendro": 0
+      }
     },
     {
       "name": "迪卢克蒸发下落 · 闲云登龙",
@@ -18270,7 +21624,13 @@ window.TEYVAT_ATLAS = {
         "布置加攻领域，六命可直接给迪卢克附火",
         "爆发给高跳和下落加成，同时为沙龙群疗"
       ],
-      "source": "https://aurumgg.com/genshin/builds/10000016/"
+      "source": "https://aurumgg.com/genshin/builds/10000016/",
+      "gear": {
+        "diluc": "plunge",
+        "furina": "solo",
+        "bennett": "double",
+        "xianyun": "vv"
+      }
     },
     {
       "name": "冰系速切 · 凯亚罗莎莉亚双爆发",
@@ -18289,7 +21649,13 @@ window.TEYVAT_ATLAS = {
         "扩冰降低冰抗，开大群疗",
         "战技给冰队供球，短爆发补伤后退场"
       ],
-      "source": "https://keqingmains.com/q/aloy-quickguide/"
+      "source": "https://keqingmains.com/q/aloy-quickguide/",
+      "gear": {
+        "rosaria": 0,
+        "kaeya": "ice",
+        "jean": 0,
+        "aloy": "cryo-battery"
+      }
     },
     {
       "name": "薇斯纳星扩散 · 双风增幅",
@@ -18308,7 +21674,16 @@ window.TEYVAT_ATLAS = {
         "两段战技布置舞伴，持续供冰",
         "短战技提供团队增益与生存"
       ],
-      "source": "https://aurumgg.com/genshin/builds/10000076/"
+      "source": "https://aurumgg.com/genshin/builds/10000076/",
+      "gear": {
+        "faruzan": [
+          0,
+          "double-high"
+        ],
+        "vesna": 0,
+        "odette": 0,
+        "vodyanitsa": 0
+      }
     },
     {
       "name": "菲米尼冰伤 · 闲云下落",
@@ -18327,7 +21702,13 @@ window.TEYVAT_ATLAS = {
         "保持领域覆盖落点并提供冰附魔",
         "机关持续补伤，爆发给全队治疗"
       ],
-      "source": "https://keqingmains.com/q/freminet-quickguide/"
+      "source": "https://keqingmains.com/q/freminet-quickguide/",
+      "gear": {
+        "freminet": "cryo-plunge",
+        "xianyun": "vv",
+        "chongyun": "cryo-support",
+        "escoffier": "triple"
+      }
     },
     {
       "name": "克洛琳德超载 · 迪希雅抗打断",
@@ -18346,7 +21727,13 @@ window.TEYVAT_ATLAS = {
         "在主输出入场前给攻击，六命进一步增雷暴伤",
         "先打超载再发射超量装药弹头"
       ],
-      "source": "https://keqingmains.com/q/dehya-quickguide/"
+      "source": "https://keqingmains.com/q/dehya-quickguide/",
+      "gear": {
+        "dehya": 0,
+        "clorinde": "direct",
+        "kujousara": 0,
+        "chevreuse": 0
+      }
     },
     {
       "name": "优菈物理 · 夏洛蒂群疗",
@@ -18365,7 +21752,13 @@ window.TEYVAT_ATLAS = {
         "开战技触发超导，优菈退场后用爆发回能",
         "用爆发领域减物抗并补冰"
       ],
-      "source": "https://keqingmains.com/q/charlotte-quickguide/"
+      "source": "https://keqingmains.com/q/charlotte-quickguide/",
+      "gear": {
+        "charlotte": "triple",
+        "eula": 0,
+        "raidenshogun": 0,
+        "shenhe": 0
+      }
     },
     {
       "name": "可莉纯火 · 辛焱护盾",
@@ -18384,7 +21777,13 @@ window.TEYVAT_ATLAS = {
         "在班尼特圈内开旋火轮，并让轮子持续碰到目标",
         "开大加攻，短战技为香菱供球"
       ],
-      "source": "https://keqingmains.com/xinyan/"
+      "source": "https://keqingmains.com/xinyan/",
+      "gear": {
+        "xinyan": "shield",
+        "klee": "pure-pyro",
+        "xiangling": "mono",
+        "bennett": "triple"
+      }
     },
     {
       "name": "恰斯卡多色弹 · 水火雷",
@@ -18403,7 +21802,13 @@ window.TEYVAT_ATLAS = {
         "给空中恰斯卡套盾并提供后台雷",
         "挂水后开爆发，把星异留给第一轮射击"
       ],
-      "source": "https://keqingmains.com/q/mona-quickguide/"
+      "source": "https://keqingmains.com/q/mona-quickguide/",
+      "gear": {
+        "chasca": 0,
+        "durin": 0,
+        "ineffa": 0,
+        "mona": 0
+      }
     },
     {
       "name": "刻晴超载 · 夜魂后台",
@@ -18422,7 +21827,13 @@ window.TEYVAT_ATLAS = {
         "火环持续触发超载，空档打爆发首击",
         "以后台雷伤参与超载，补充夜魂协作"
       ],
-      "source": "https://keqingmains.com/q/keqing-quickguide/"
+      "source": "https://keqingmains.com/q/keqing-quickguide/",
+      "gear": {
+        "keqing": "overload",
+        "chevreuse": 0,
+        "mavuika": 1,
+        "ororon": "nightsoul"
+      }
     },
     {
       "name": "艾尔海森纯激化 · 双草双雷",
@@ -18441,7 +21852,13 @@ window.TEYVAT_ATLAS = {
         "分开用战技和重击补镜，保持投射攻击",
         "靠雷环维持激化并保护近战站场"
       ],
-      "source": "https://keqingmains.com/q/collei-quickguide/"
+      "source": "https://keqingmains.com/q/collei-quickguide/",
+      "gear": {
+        "collei": "quicken",
+        "yaemiko": 1,
+        "alhaitham": 0,
+        "kukishinobu": "healer"
+      }
     },
     {
       "name": "凝光十二秒速切 · 三岩箭羽增攻",
@@ -18460,7 +21877,13 @@ window.TEYVAT_ATLAS = {
         "把阳华放在不易被首领破坏的位置",
         "保盾减抗，岩脊配合其他造物共鸣"
       ],
-      "source": "https://keqingmains.com/q/ningguang-quickguide/"
+      "source": "https://keqingmains.com/q/ningguang-quickguide/",
+      "gear": {
+        "ningguang": "quickswap",
+        "kujousara": 0,
+        "albedo": 0,
+        "zhongli": 0
+      }
     },
     {
       "name": "卡维站场 · 普通绽放",
@@ -18479,7 +21902,13 @@ window.TEYVAT_ATLAS = {
         "用水母产核并承担团队治疗",
         "给整波敌人上标记，维持足够草附着"
       ],
-      "source": "https://keqingmains.com/q/kaveh-quickguide/"
+      "source": "https://keqingmains.com/q/kaveh-quickguide/",
+      "gear": {
+        "kaveh": "nahida",
+        "xingqiu": "offfield",
+        "sangonomiyakokomi": "bloom",
+        "nahida": 0
+      }
     },
     {
       "name": "诺艾尔月结晶 · 岩主爱诺",
@@ -18498,7 +21927,13 @@ window.TEYVAT_ATLAS = {
         "用水炮维持水元素并触发月结晶",
         "战技产球，爆发围出诺艾尔的输出范围"
       ],
-      "source": "https://keqingmains.com/q/linnea-quickguide/"
+      "source": "https://keqingmains.com/q/linnea-quickguide/",
+      "gear": {
+        "linnea": 0,
+        "noelle": "geo",
+        "aino": 0,
+        "traveler-geo": 0
+      }
     },
     {
       "name": "阿蕾奇诺融化 · 尼可护航",
@@ -18517,7 +21952,13 @@ window.TEYVAT_ATLAS = {
         "给站场手加攻，护盾覆盖普攻窗口",
         "扩火降低火抗并分享精通"
       ],
-      "source": "https://keqingmains.com/q/arlecchino-quickguide/"
+      "source": "https://keqingmains.com/q/arlecchino-quickguide/",
+      "gear": {
+        "arlecchino": "melt",
+        "citlali": 0,
+        "nicole": 0,
+        "sucrose": 0
+      }
     },
     {
       "name": "绫人甘雨双范围 · 温迪冻结",
@@ -18536,7 +21977,13 @@ window.TEYVAT_ATLAS = {
         "开盾并给甘雨送冰微粒",
         "聚拢轻敌，让两个范围爆发集中命中"
       ],
-      "source": "https://keqingmains.com/q/ayato-quickguide/"
+      "source": "https://keqingmains.com/q/ayato-quickguide/",
+      "gear": {
+        "kamisatoayato": "freeze",
+        "ganyu": 1,
+        "diona": 0,
+        "venti": 0
+      }
     },
     {
       "name": "丝柯克普攻 · 水冰攻速",
@@ -18555,7 +22002,13 @@ window.TEYVAT_ATLAS = {
         "爆发施加冰附着并分享暴击率",
         "开盾护住站场段，给丝柯克攻速"
       ],
-      "source": "https://keqingmains.com/q/skirk-quickguide/"
+      "source": "https://keqingmains.com/q/skirk-quickguide/",
+      "gear": {
+        "skirk": 0,
+        "vodyanitsa": "team-heal",
+        "rosaria": 0,
+        "dahlia": "double"
+      }
     },
     {
       "name": "公子烈绽放 · 托马点核",
@@ -18574,7 +22027,13 @@ window.TEYVAT_ATLAS = {
         "提供范围草附着，先让莲灯完成水转化",
         "给近战开盾，爆发治疗抵消草核自伤"
       ],
-      "source": "https://keqingmains.com/q/tartaglia-quickguide/"
+      "source": "https://keqingmains.com/q/tartaglia-quickguide/",
+      "gear": {
+        "tartaglia": "driver",
+        "thoma": 1,
+        "traveler-dendro": 0,
+        "diona": 0
+      }
     },
     {
       "name": "玛拉妮蒸发 · 蓝砚风套盾",
@@ -18593,7 +22052,13 @@ window.TEYVAT_ATLAS = {
         "保证旋火轮循环并贴近主目标",
         "用爆发强化元素普攻并提供双水共鸣"
       ],
-      "source": "https://keqingmains.com/q/lan-yan-quickguide/"
+      "source": "https://keqingmains.com/q/lan-yan-quickguide/",
+      "gear": {
+        "lanyan": 0,
+        "mualani": 0,
+        "xiangling": "pyro-app",
+        "candace": "double"
+      }
     },
     {
       "name": "绫人烈绽放 · 火主引爆",
@@ -18612,7 +22077,13 @@ window.TEYVAT_ATLAS = {
         "维持草附着，辅助与绽放相关的伤害",
         "用战技与爆发治疗，减轻近身引爆压力"
       ],
-      "source": "https://keqingmains.com/q/ayato-quickguide/"
+      "source": "https://keqingmains.com/q/ayato-quickguide/",
+      "gear": {
+        "kamisatoayato": "seeds",
+        "traveler-pyro": "burgeon",
+        "lauma": "seed",
+        "baizhu": "regular-double"
+      }
     },
     {
       "name": "宵宫蒸发 · 希格雯双水",
@@ -18631,7 +22102,13 @@ window.TEYVAT_ATLAS = {
         "开战技后尽量打完普攻连段",
         "爆发给高频普攻增加基础伤害"
       ],
-      "source": "https://keqingmains.com/q/sigewinne-quickguide/"
+      "source": "https://keqingmains.com/q/sigewinne-quickguide/",
+      "gear": {
+        "sigewinne": 0,
+        "furina": "double",
+        "yoimiya": 0,
+        "yunjin": 0
+      }
     },
     {
       "name": "娜维娅月结晶 · 三岩速切",
@@ -18650,7 +22127,13 @@ window.TEYVAT_ATLAS = {
         "后台挂水并开启月结晶体系",
         "战技安置人偶，再切给娜维娅"
       ],
-      "source": "https://keqingmains.com/q/illuga-quickguide/"
+      "source": "https://keqingmains.com/q/illuga-quickguide/",
+      "gear": {
+        "illuga": 0,
+        "navia": 0,
+        "columbina": 0,
+        "chiori": 0
+      }
     },
     {
       "name": "赛诺星超导 · 冰主七七",
@@ -18669,7 +22152,13 @@ window.TEYVAT_ATLAS = {
         "布寒病鬼差，靠近敌人补冰和治疗",
         "提供持续雷、治疗与星超导增益"
       ],
-      "source": "https://keqingmains.com/q/alyosha-quickguide/"
+      "source": "https://keqingmains.com/q/alyosha-quickguide/",
+      "gear": {
+        "cyno": 1,
+        "traveler-cryo": "off-cryo",
+        "qiqi": 0,
+        "alyosha": 0
+      }
     },
     {
       "name": "玛拉妮速切蒸发 · 莫娜星异",
@@ -18688,7 +22177,13 @@ window.TEYVAT_ATLAS = {
         "扩水并为水输出提供团队增益",
         "战技铺水，爆发放在主输出窗口前"
       ],
-      "source": "https://keqingmains.com/q/mona-quickguide/"
+      "source": "https://keqingmains.com/q/mona-quickguide/",
+      "gear": {
+        "mualani": 0,
+        "mavuika": 1,
+        "prune": 0,
+        "mona": 0
+      }
     },
     {
       "name": "心海站场 · 月感电弹射",
@@ -18707,7 +22202,13 @@ window.TEYVAT_ATLAS = {
         "弹反产球，爆发对近邻敌人弹射",
         "扩散降低对应元素抗性，嘲讽协助聚敌"
       ],
-      "source": "https://keqingmains.com/q/ineffa-quickguide/"
+      "source": "https://keqingmains.com/q/ineffa-quickguide/",
+      "gear": {
+        "ineffa": 0,
+        "sangonomiyakokomi": 0,
+        "beidou": 0,
+        "lynette": 0
+      }
     },
     {
       "name": "瓦雷莎直伤下落 · 双减抗",
@@ -18726,7 +22227,13 @@ window.TEYVAT_ATLAS = {
         "战技接普攻激活雷采样，按需治疗",
         "聚敌扩雷，把风套减抗留给下落窗口"
       ],
-      "source": "https://keqingmains.com/q/varesa-quickguide/"
+      "source": "https://keqingmains.com/q/varesa-quickguide/",
+      "gear": {
+        "varesa": 0,
+        "ororon": "nightsoul",
+        "xilonen": "single",
+        "kaedeharakazuha": 0
+      }
     },
     {
       "name": "林尼纯火 · 魔导护盾",
@@ -18745,7 +22252,13 @@ window.TEYVAT_ATLAS = {
         "开盾保护瞄准，增攻击力",
         "放人偶后退场，以后台岩伤填充输出"
       ],
-      "source": "https://keqingmains.com/q/chiori-quickguide/"
+      "source": "https://keqingmains.com/q/chiori-quickguide/",
+      "gear": {
+        "lyney": 0,
+        "durin": 0,
+        "nicole": 0,
+        "chiori": 0
+      }
     },
     {
       "name": "那维莱特超绽放 · 绮良良护航",
@@ -18764,7 +22277,13 @@ window.TEYVAT_ATLAS = {
         "每波标记，维持草附着",
         "开盾抗打断，替站场手挡近身伤害"
       ],
-      "source": "https://keqingmains.com/q/neuvillette-quickguide/"
+      "source": "https://keqingmains.com/q/neuvillette-quickguide/",
+      "gear": {
+        "neuvillette": 0,
+        "raidenshogun": 1,
+        "nahida": 0,
+        "kirara": 0
+      }
     },
     {
       "name": "洛恩双冰双岩 · 直伤速切",
@@ -18783,7 +22302,13 @@ window.TEYVAT_ATLAS = {
         "先放阳华，再以后台岩花协同输出",
         "先打冰结晶，战技后普攻激活采样"
       ],
-      "source": "https://keqingmains.com/q/lohen-quickguide/"
+      "source": "https://keqingmains.com/q/lohen-quickguide/",
+      "gear": {
+        "lohen": "cryo",
+        "escoffier": "double",
+        "albedo": 0,
+        "xilonen": 0
+      }
     },
     {
       "name": "诺艾尔三岩 · 哥伦比娅月结晶",
@@ -18802,7 +22327,13 @@ window.TEYVAT_ATLAS = {
         "布置转转产岩球，绘卷辅助岩输出",
         "以三岩编成提供防御和岩伤增益"
       ],
-      "source": "https://keqingmains.com/q/columbina-quickguide/"
+      "source": "https://keqingmains.com/q/columbina-quickguide/",
+      "gear": {
+        "columbina": 0,
+        "noelle": "geo",
+        "kachina": 0,
+        "gorou": 0
+      }
     },
     {
       "name": "瑶瑶水附魔 · 妮露丰穰绽放",
@@ -18821,7 +22352,13 @@ window.TEYVAT_ATLAS = {
         "爆发内穿插普攻、跑跳，站场群疗",
         "维持草附着，用爆发增幅绽放"
       ],
-      "source": "https://keqingmains.com/q/candace-quickguide/"
+      "source": "https://keqingmains.com/q/candace-quickguide/",
+      "gear": {
+        "candace": "double",
+        "nilou": 0,
+        "yaoyao": "nilou",
+        "lauma": "seed"
+      }
     },
     {
       "name": "基尼奇燃烧 · 迪希雅护航",
@@ -18840,7 +22377,13 @@ window.TEYVAT_ATLAS = {
         "提供移动相关攻击增益并补治疗",
         "让柔灯之匣追着主要燃烧目标输出"
       ],
-      "source": "https://keqingmains.com/q/dehya-quickguide/"
+      "source": "https://keqingmains.com/q/dehya-quickguide/",
+      "gear": {
+        "dehya": 0,
+        "kinich": 0,
+        "iansan": 0,
+        "emilie": 0
+      }
     },
     {
       "name": "恰斯卡四色 · 低成本融蒸",
@@ -18859,7 +22402,13 @@ window.TEYVAT_ATLAS = {
         "回血并用近身水环挂水",
         "开爆发增攻，先铺领域再升空"
       ],
-      "source": "https://keqingmains.com/q/chasca-quickguide/"
+      "source": "https://keqingmains.com/q/chasca-quickguide/",
+      "gear": {
+        "chasca": 0,
+        "layla": 0,
+        "barbara": "off-heal",
+        "bennett": "solo"
+      }
     },
     {
       "name": "菲米尼冰伤战技 · 四星冻结",
@@ -18878,7 +22427,13 @@ window.TEYVAT_ATLAS = {
         "短战技产冰微粒，爆发持续补冰",
         "先扩冰减抗，爆发负责治疗"
       ],
-      "source": "https://keqingmains.com/q/freminet-quickguide/"
+      "source": "https://keqingmains.com/q/freminet-quickguide/",
+      "gear": {
+        "freminet": "cryo-skill",
+        "aino": "freeze",
+        "kaeya": "ice",
+        "sayu": 0
+      }
     },
     {
       "name": "菲林斯月感电 · 四星支援",
@@ -18897,7 +22452,13 @@ window.TEYVAT_ATLAS = {
         "保持水炮覆盖，给月感电供水",
         "扩雷触发风套，再切菲林斯接讨龙"
       ],
-      "source": "https://keqingmains.com/q/flins-quickguide/"
+      "source": "https://keqingmains.com/q/flins-quickguide/",
+      "gear": {
+        "flins": 0,
+        "kukishinobu": "healer",
+        "aino": 0,
+        "shikanoinheizou": "support"
+      }
     },
     {
       "name": "桑多涅星超导 · 四星三辅",
@@ -18916,7 +22477,13 @@ window.TEYVAT_ATLAS = {
         "用战技标记补冰，爆发抬起全队血线",
         "扩冰雷降抗并分享精通"
       ],
-      "source": "https://keqingmains.com/q/sandrone-quickguide/"
+      "source": "https://keqingmains.com/q/sandrone-quickguide/",
+      "gear": {
+        "sandrone": 0,
+        "alyosha": 0,
+        "charlotte": "double",
+        "sucrose": 0
+      }
     },
     {
       "name": "刻晴激化 · 布伦妮风辅",
@@ -18935,7 +22502,13 @@ window.TEYVAT_ATLAS = {
         "附魔普重击与爆发穿插，频繁触发激化",
         "开盾挂草，给刻晴近战抗打断"
       ],
-      "source": "https://keqingmains.com/q/prune-quickguide/"
+      "source": "https://keqingmains.com/q/prune-quickguide/",
+      "gear": {
+        "prune": 0,
+        "fischl": 0,
+        "keqing": 0,
+        "kirara": 0
+      }
     },
     {
       "name": "胡桃蒸发 · 托马平藏减抗",
@@ -18954,7 +22527,13 @@ window.TEYVAT_ATLAS = {
         "战技与爆发给盾，让普攻不断续层",
         "爆发提供后台水并强化当前站场手"
       ],
-      "source": "https://keqingmains.com/q/heizou-quickguide/"
+      "source": "https://keqingmains.com/q/heizou-quickguide/",
+      "gear": {
+        "shikanoinheizou": "support",
+        "hutao": 0,
+        "thoma": 0,
+        "yelan": "solo"
+      }
     },
     {
       "name": "阿蕾奇诺普攻 · 双岩云堇",
@@ -18973,7 +22552,13 @@ window.TEYVAT_ATLAS = {
         "铺领域给攻击，别让目标离开圈内",
         "用转转触发火结晶与绘卷增益"
       ],
-      "source": "https://keqingmains.com/q/yunjin-quickguide/"
+      "source": "https://keqingmains.com/q/yunjin-quickguide/",
+      "gear": {
+        "yunjin": 0,
+        "arlecchino": "direct",
+        "bennett": "double",
+        "kachina": 0
+      }
     },
     {
       "name": "魈下落 · 蓝砚盾与讨龙",
@@ -18992,7 +22577,13 @@ window.TEYVAT_ATLAS = {
         "爆发治疗全队并增强下落攻击",
         "以沙龙耗血配合闲云群疗叠气氛值"
       ],
-      "source": "https://keqingmains.com/q/lan-yan-quickguide/"
+      "source": "https://keqingmains.com/q/lan-yan-quickguide/",
+      "gear": {
+        "lanyan": 0,
+        "xiao": 0,
+        "xianyun": "xiao-blue",
+        "furina": "solo"
+      }
     },
     {
       "name": "绫华对群冻结 · 温迪夏洛蒂",
@@ -19011,7 +22602,13 @@ window.TEYVAT_ATLAS = {
         "扩冰聚敌，让霜灭持续命中",
         "荒性沙龙持续挂水，爆发增幅冰水输出"
       ],
-      "source": "https://keqingmains.com/q/charlotte-quickguide/"
+      "source": "https://keqingmains.com/q/charlotte-quickguide/",
+      "gear": {
+        "charlotte": "double",
+        "kamisatoayaka": 0,
+        "venti": 0,
+        "furina": "solo"
+      }
     },
     {
       "name": "那维莱特双水 · 莱依拉护盾",
@@ -19030,7 +22627,13 @@ window.TEYVAT_ATLAS = {
         "维持沙龙与爆发，让全队血量变化转为增伤",
         "用翠绿之影扩水，爆发群疗"
       ],
-      "source": "https://keqingmains.com/q/layla-quickguide/"
+      "source": "https://keqingmains.com/q/layla-quickguide/",
+      "gear": {
+        "layla": 0,
+        "neuvillette": 0,
+        "furina": 0,
+        "jean": 0
+      }
     },
     {
       "name": "流浪者三风 · 伊法短上场",
@@ -19049,7 +22652,16 @@ window.TEYVAT_ATLAS = {
         "战技后少量普攻，主动结束并把增益交给流浪者",
         "开领域提供攻击与治疗"
       ],
-      "source": "https://keqingmains.com/q/ifa-quickguide/"
+      "source": "https://keqingmains.com/q/ifa-quickguide/",
+      "gear": {
+        "wanderer": 0,
+        "faruzan": [
+          "triple-low",
+          1
+        ],
+        "ifa": "short",
+        "bennett": "solo"
+      }
     },
     {
       "name": "莱欧斯利普攻 · 四星冻结",
@@ -19068,7 +22680,13 @@ window.TEYVAT_ATLAS = {
         "开战技提攻速，爆发治疗前台",
         "先扩冰减抗，爆发嘲讽协助控制"
       ],
-      "source": "https://keqingmains.com/q/wriothesley-quickguide/"
+      "source": "https://keqingmains.com/q/wriothesley-quickguide/",
+      "gear": {
+        "wriothesley": 0,
+        "xingqiu": "offfield",
+        "mika": "speed-heal",
+        "lynette": 0
+      }
     },
     {
       "name": "艾尔海森对群激化 · 北斗弹射",
@@ -19087,7 +22705,13 @@ window.TEYVAT_ATLAS = {
         "提供后台雷与微粒，帮助北斗续大",
         "挂草治疗，并提供短时抗打断"
       ],
-      "source": "https://keqingmains.com/q/alhaitham-quickguide/"
+      "source": "https://keqingmains.com/q/alhaitham-quickguide/",
+      "gear": {
+        "alhaitham": 0,
+        "beidou": "oz",
+        "fischl": 0,
+        "baizhu": "regular-double"
+      }
     },
     {
       "name": "法尔伽双雷 · 早柚治疗",
@@ -19106,7 +22730,13 @@ window.TEYVAT_ATLAS = {
         "奥兹持续补雷，下轮用爆发重新召唤",
         "爆发挂雷减防，把增益给法尔伽"
       ],
-      "source": "https://keqingmains.com/q/varka-quickguide/"
+      "source": "https://keqingmains.com/q/varka-quickguide/",
+      "gear": {
+        "varka": "electro",
+        "sayu": 0,
+        "fischl": "electro",
+        "lisa": "offfield"
+      }
     },
     {
       "name": "优菈物理爆发 · 七七群疗",
@@ -19125,7 +22755,13 @@ window.TEYVAT_ATLAS = {
         "开沙龙与爆发，借七七的治疗维持增伤",
         "战技供雷触发超导，空档开大回能"
       ],
-      "source": "https://keqingmains.com/q/qiqi-quickguide/"
+      "source": "https://keqingmains.com/q/qiqi-quickguide/",
+      "gear": {
+        "qiqi": 0,
+        "eula": 0,
+        "furina": "solo",
+        "raidenshogun": 0
+      }
     },
     {
       "name": "甘雨冻结 · 莫娜琴双辅",
@@ -19144,7 +22780,13 @@ window.TEYVAT_ATLAS = {
         "开爆发与战技冻结敌人并施加星异",
         "扩冰减抗，用爆发承担群疗"
       ],
-      "source": "https://aurumgg.com/genshin/builds/10000003/"
+      "source": "https://aurumgg.com/genshin/builds/10000003/",
+      "gear": {
+        "ganyu": 1,
+        "aloy": "cryo-battery",
+        "mona": 0,
+        "jean": 0
+      }
     },
     {
       "name": "林尼蓄力 · 四命烟绯护盾",
@@ -19163,7 +22805,13 @@ window.TEYVAT_ATLAS = {
         "扩火减抗并聚拢敌人",
         "四命开爆发造盾，用生命和充能配装"
       ],
-      "source": "https://keqingmains.com/q/yanfei-quickguide/"
+      "source": "https://keqingmains.com/q/yanfei-quickguide/",
+      "gear": {
+        "lyney": 0,
+        "bennett": "triple",
+        "kaedeharakazuha": 0,
+        "yanfei": "shield-triple"
+      }
     },
     {
       "name": "菲米尼物理 · 芙夜双水",
@@ -19182,7 +22830,13 @@ window.TEYVAT_ATLAS = {
         "协同水箭随菲米尼普攻发射",
         "用灯灵给菲米尼回能、治疗和超导所需雷附着"
       ],
-      "source": "https://keqingmains.com/q/freminet-quickguide/"
+      "source": "https://keqingmains.com/q/freminet-quickguide/",
+      "gear": {
+        "freminet": "physical-solo",
+        "furina": "double",
+        "yelan": "double",
+        "dori": 0
+      }
     },
     {
       "name": "安柏蓄力点核 · 冰草烈绽放",
@@ -19201,7 +22855,13 @@ window.TEYVAT_ATLAS = {
         "留水母持续产核并治疗，按需补普攻",
         "用冰枪补冰、偶尔冻结，抑制过量火附着"
       ],
-      "source": "https://keqingmains.com/q/collei-quickguide/"
+      "source": "https://keqingmains.com/q/collei-quickguide/",
+      "gear": {
+        "collei": 0,
+        "amber": "burgeon",
+        "sangonomiyakokomi": "jellyfish",
+        "rosaria": 0
+      }
     },
     {
       "name": "宵宫普攻 · 塔利雅攻速盾",
@@ -19220,7 +22880,13 @@ window.TEYVAT_ATLAS = {
         "开爆发，用协同水箭为蒸发铺水",
         "提供加攻和治疗，给宵宫留好射击位置"
       ],
-      "source": "https://keqingmains.com/q/dahlia-quickguide/"
+      "source": "https://keqingmains.com/q/dahlia-quickguide/",
+      "gear": {
+        "dahlia": "double",
+        "yoimiya": 0,
+        "yelan": "double",
+        "bennett": "double"
+      }
     },
     {
       "name": "奈芙尔月绽放 · 雅珂达治疗",
@@ -19239,7 +22905,13 @@ window.TEYVAT_ATLAS = {
         "开爆发供水并给近战抗打断",
         "战技与爆发协助维持草底和月绽放增益"
       ],
-      "source": "https://keqingmains.com/q/jahoda-quickguide/"
+      "source": "https://keqingmains.com/q/jahoda-quickguide/",
+      "gear": {
+        "jahoda": "lunar-heal",
+        "nefer": 0,
+        "xingqiu": "offfield",
+        "lauma": "nefer-double"
+      }
     },
     {
       "name": "娜维娅双岩 · 凝光速切",
@@ -19258,7 +22930,13 @@ window.TEYVAT_ATLAS = {
         "开大加攻，根据掉血情况轮流换人治疗",
         "沙龙挂水供结晶，开爆发增幅两名岩输出"
       ],
-      "source": "https://keqingmains.com/q/ningguang-quickguide/"
+      "source": "https://keqingmains.com/q/ningguang-quickguide/",
+      "gear": {
+        "ningguang": "quickswap",
+        "navia": 0,
+        "bennett": "solo",
+        "furina": "solo"
+      }
     },
     {
       "name": "嘉明融化下落 · 移动双攻辅",
@@ -19277,7 +22955,13 @@ window.TEYVAT_ATLAS = {
         "开领域加攻回血，保障嘉明触发刷新",
         "盾与后台冰保护连续下落，辅助减火抗"
       ],
-      "source": "https://keqingmains.com/q/iansan-quickguide/"
+      "source": "https://keqingmains.com/q/iansan-quickguide/",
+      "gear": {
+        "iansan": 0,
+        "gaming": "melt",
+        "bennett": "double",
+        "citlali": 0
+      }
     },
     {
       "name": "一斗三岩 · 辛焱护盾",
@@ -19296,7 +22980,13 @@ window.TEYVAT_ATLAS = {
         "后台阳华补岩伤并提供微粒",
         "以三岩条件提供完整防御与岩伤增益"
       ],
-      "source": "https://keqingmains.com/xinyan/"
+      "source": "https://keqingmains.com/xinyan/",
+      "gear": {
+        "xinyan": "shield",
+        "aratakiitto": 0,
+        "albedo": 0,
+        "gorou": 0
+      }
     },
     {
       "name": "绫华冻结 · 水主短时挂水",
@@ -19315,7 +23005,13 @@ window.TEYVAT_ATLAS = {
         "短时施水冻结，放完技能即退场",
         "给盾和冰微粒，爆发治疗"
       ],
-      "source": "https://aurumgg.com/genshin/builds/10000005-hydro/"
+      "source": "https://aurumgg.com/genshin/builds/10000005-hydro/",
+      "gear": {
+        "kamisatoayaka": 0,
+        "kaedeharakazuha": 0,
+        "traveler-hydro": "freeze-support",
+        "diona": 0
+      }
     },
     {
       "name": "烟绯蒸发 · 双水生存",
@@ -19334,7 +23030,13 @@ window.TEYVAT_ATLAS = {
         "用普攻积印、驱动水剑，再用重击消耗",
         "扩散火元素时减火抗，分享精通增强蒸发"
       ],
-      "source": "https://keqingmains.com/q/sigewinne-quickguide/"
+      "source": "https://keqingmains.com/q/sigewinne-quickguide/",
+      "gear": {
+        "sigewinne": 0,
+        "xingqiu": "offfield",
+        "yanfei": 0,
+        "sucrose": 0
+      }
     },
     {
       "name": "兹白月结晶 · 岩主行秋",
@@ -19353,7 +23055,13 @@ window.TEYVAT_ATLAS = {
         "提供持续水、减伤和抗打断",
         "补岩微粒，利用一命爆发领域分享暴击率"
       ],
-      "source": "https://keqingmains.com/q/illuga-quickguide/"
+      "source": "https://keqingmains.com/q/illuga-quickguide/",
+      "gear": {
+        "illuga": 0,
+        "zibai": 0,
+        "xingqiu": "offfield",
+        "traveler-geo": 0
+      }
     },
     {
       "name": "伊法驾驶 · 雅珂达双风月感电",
@@ -19372,7 +23080,13 @@ window.TEYVAT_ATLAS = {
         "开沙龙和爆发，提供水与直伤增益",
         "站场射击并扩散水雷，保持目标在攻击区内"
       ],
-      "source": "https://keqingmains.com/q/jahoda-quickguide/"
+      "source": "https://keqingmains.com/q/jahoda-quickguide/",
+      "gear": {
+        "jahoda": "double-anemo",
+        "ineffa": 0,
+        "furina": "solo",
+        "ifa": 0
+      }
     },
     {
       "name": "莱欧斯利燃融 · 火主后台",
@@ -19391,7 +23105,13 @@ window.TEYVAT_ATLAS = {
         "标记目标，开领域分享精通",
         "点燃草附着，提供前台攻击和治疗"
       ],
-      "source": "https://keqingmains.com/q/pyro-traveler-quickguide/"
+      "source": "https://keqingmains.com/q/pyro-traveler-quickguide/",
+      "gear": {
+        "traveler-pyro": 0,
+        "wriothesley": 0,
+        "nahida": 0,
+        "bennett": "double"
+      }
     },
     {
       "name": "克洛琳德感电 · 温迪聚怪",
@@ -19410,7 +23130,13 @@ window.TEYVAT_ATLAS = {
         "聚集敌人并触发翠绿之影减抗",
         "沙龙供水制造感电，按队伍血量安排爆发"
       ],
-      "source": "https://aurumgg.com/genshin/builds/10000006/"
+      "source": "https://aurumgg.com/genshin/builds/10000006/",
+      "gear": {
+        "clorinde": "direct",
+        "lisa": "offfield",
+        "venti": 0,
+        "furina": "solo"
+      }
     },
     {
       "name": "一斗月结晶 · 三岩双月",
@@ -19429,7 +23155,13 @@ window.TEYVAT_ATLAS = {
         "提供后台水与月反应领域",
         "后台岩伤与群疗，保障一斗连续站场"
       ],
-      "source": "https://keqingmains.com/q/illuga-quickguide/"
+      "source": "https://keqingmains.com/q/illuga-quickguide/",
+      "gear": {
+        "illuga": 0,
+        "aratakiitto": 0,
+        "columbina": 0,
+        "linnea": 0
+      }
     },
     {
       "name": "公子蒸发 · 风主替位",
@@ -19448,7 +23180,13 @@ window.TEYVAT_ATLAS = {
         "产球给香菱，开领域治疗及加攻",
         "短战技扩散目标元素，谨慎选择龙卷方向"
       ],
-      "source": "https://aurumgg.com/genshin/builds/10000005-anemo/"
+      "source": "https://aurumgg.com/genshin/builds/10000005-anemo/",
+      "gear": {
+        "tartaglia": 0,
+        "xiangling": 0,
+        "bennett": "double",
+        "traveler-anemo": 0
+      }
     },
     {
       "name": "洛恩站场 · 丝柯克速切爆发",
@@ -19467,7 +23205,13 @@ window.TEYVAT_ATLAS = {
         "水沙龙与群疗配合叠气氛值",
         "走速切爆发，集中出伤后交回场地"
       ],
-      "source": "https://keqingmains.com/q/lohen-quickguide/"
+      "source": "https://keqingmains.com/q/lohen-quickguide/",
+      "gear": {
+        "lohen": "cryo",
+        "escoffier": "skirk-three",
+        "furina": "solo",
+        "skirk": "burst"
+      }
     },
     {
       "name": "胡桃蒸发 · 安柏砂糖双扩散",
@@ -19486,7 +23230,13 @@ window.TEYVAT_ATLAS = {
         "先放水元素技能，爆发供胡桃持续蒸发",
         "在火雨与水剑之间扩散，给胡桃减抗和精通"
       ],
-      "source": "https://keqingmains.com/q/amber-quickguide/"
+      "source": "https://keqingmains.com/q/amber-quickguide/",
+      "gear": {
+        "hutao": 0,
+        "amber": "burst-support",
+        "yelan": "solo",
+        "sucrose": 0
+      }
     },
     {
       "name": "刻晴提纳里 · 激化双核速切",
@@ -19505,7 +23255,13 @@ window.TEYVAT_ATLAS = {
         "开战技嘲讽，打三发快速蓄力并及时退场",
         "扩雷和聚敌，提升刻晴与奥兹的雷伤"
       ],
-      "source": "https://aurumgg.com/genshin/builds/10000069/"
+      "source": "https://aurumgg.com/genshin/builds/10000069/",
+      "gear": {
+        "keqing": 0,
+        "fischl": 0,
+        "tighnari": 0,
+        "kaedeharakazuha": 0
+      }
     },
     {
       "name": "兹白月结晶 · 凝光金珀",
@@ -19524,7 +23280,13 @@ window.TEYVAT_ATLAS = {
         "爆发持续挂水，尽量让水炮覆盖主目标",
         "用屏和爆发提供微粒与金珀回复"
       ],
-      "source": "https://keqingmains.com/q/illuga-quickguide/"
+      "source": "https://keqingmains.com/q/illuga-quickguide/",
+      "gear": {
+        "illuga": 0,
+        "zibai": 0,
+        "aino": 0,
+        "ningguang": "amber-support"
+      }
     },
     {
       "name": "宵宫双雷 · 超载烟花",
@@ -19543,7 +23305,13 @@ window.TEYVAT_ATLAS = {
         "弹反产球，开大后在后台弹射",
         "给宵宫加攻治疗，让北斗爆发吃到增益"
       ],
-      "source": "https://aurumgg.com/genshin/builds/10000005-electro/"
+      "source": "https://aurumgg.com/genshin/builds/10000005-electro/",
+      "gear": {
+        "yoimiya": "overload",
+        "traveler-electro": 0,
+        "beidou": 0,
+        "bennett": "double"
+      }
     },
     {
       "name": "阿蕾奇诺超载 · 菲谢尔双攻辅",
@@ -19562,7 +23330,13 @@ window.TEYVAT_ATLAS = {
         "铺领域加攻，站位对准输出目标",
         "打出超载后，长按发射超量装药弹头"
       ],
-      "source": "https://keqingmains.com/q/arlecchino-quickguide/"
+      "source": "https://keqingmains.com/q/arlecchino-quickguide/",
+      "gear": {
+        "arlecchino": "direct",
+        "fischl": "electro",
+        "bennett": "triple",
+        "chevreuse": 0
+      }
     },
     {
       "name": "雷泽精通 · 彩虹烈绽放",
@@ -19581,7 +23355,13 @@ window.TEYVAT_ATLAS = {
         "六命领域供火附魔，尽量把目标留在圈内",
         "开大站在圈内普攻，用火雷共同触发反应"
       ],
-      "source": "https://keqingmains.com/q/nahida-quickguide/"
+      "source": "https://keqingmains.com/q/nahida-quickguide/",
+      "gear": {
+        "nahida": 0,
+        "xingqiu": "offfield",
+        "bennett": "solo",
+        "razor": "rainbow"
+      }
     },
     {
       "name": "卡维单草 · 三水丰穰绽放",
@@ -19600,7 +23380,13 @@ window.TEYVAT_ATLAS = {
         "协同水箭维持水底并补单体伤害",
         "用沙龙维持水附着，视队友血量切换形态"
       ],
-      "source": "https://keqingmains.com/q/kaveh-quickguide/"
+      "source": "https://keqingmains.com/q/kaveh-quickguide/",
+      "gear": {
+        "kaveh": "solo",
+        "nilou": 0,
+        "yelan": "triple",
+        "furina": "triple"
+      }
     },
     {
       "name": "可莉精通 · 烈绽放点核",
@@ -19619,7 +23405,13 @@ window.TEYVAT_ATLAS = {
         "控制火攻击频率，草核聚集后再引爆",
         "给站场手开草盾并补充草附着"
       ],
-      "source": "https://keqingmains.com/q/nahida-quickguide/"
+      "source": "https://keqingmains.com/q/nahida-quickguide/",
+      "gear": {
+        "nahida": 0,
+        "xingqiu": "offfield",
+        "klee": "burgeon",
+        "kirara": 0
+      }
     },
     {
       "name": "瑞希感电 · 双水风驱动",
@@ -19638,7 +23430,13 @@ window.TEYVAT_ATLAS = {
         "用沙龙后台挂水并开启增伤",
         "后台补雷与夜魂伤害，维持感电"
       ],
-      "source": "https://keqingmains.com/q/aino-quickguide/"
+      "source": "https://keqingmains.com/q/aino-quickguide/",
+      "gear": {
+        "aino": 0,
+        "yumemizukimizuki": 1,
+        "furina": "double",
+        "ororon": 0
+      }
     },
     {
       "name": "迪卢克融化 · 凯亚染冰",
@@ -19657,7 +23455,13 @@ window.TEYVAT_ATLAS = {
         "优先安排冰染与扩散，聚敌后切主输出",
         "提供加攻和治疗，留心领域带来的自身火附着"
       ],
-      "source": "https://keqingmains.com/q/diluc-quickguide/"
+      "source": "https://keqingmains.com/q/diluc-quickguide/",
+      "gear": {
+        "diluc": "melt",
+        "kaeya": "melt-enabler",
+        "kaedeharakazuha": 0,
+        "bennett": "double"
+      }
     },
     {
       "name": "凯亚冻结 · 四星风主",
@@ -19676,7 +23480,13 @@ window.TEYVAT_ATLAS = {
         "持续挂水并提供抗打断与减伤",
         "用战技扩冰降抗，控制龙卷的推离方向"
       ],
-      "source": "https://keqingmains.com/q/diona-quickguide/"
+      "source": "https://keqingmains.com/q/diona-quickguide/",
+      "gear": {
+        "diona": 0,
+        "kaeya": "ice",
+        "xingqiu": "offfield",
+        "traveler-anemo": 0
+      }
     },
     {
       "name": "赛索斯月感电 · 双水雷辅助",
@@ -19695,7 +23505,13 @@ window.TEYVAT_ATLAS = {
         "选择快蓄力或爆发普攻，利用护盾安全射击",
         "扩水雷减抗并用群疗叠气氛值"
       ],
-      "source": "https://keqingmains.com/q/ineffa-quickguide/"
+      "source": "https://keqingmains.com/q/ineffa-quickguide/",
+      "gear": {
+        "ineffa": 0,
+        "furina": "solo",
+        "sethos": "lunar",
+        "jean": 0
+      }
     },
     {
       "name": "水主双水 · 香菱后台蒸发",
@@ -19714,7 +23530,13 @@ window.TEYVAT_ATLAS = {
         "在班尼特圈内开大，利用水底蒸发",
         "给香菱供球并照顾前台血量"
       ],
-      "source": "https://keqingmains.com/q/hydro-traveler-quickguide/"
+      "source": "https://keqingmains.com/q/hydro-traveler-quickguide/",
+      "gear": {
+        "traveler-hydro": 0,
+        "furina": "double",
+        "xiangling": 0,
+        "bennett": "double"
+      }
     },
     {
       "name": "提纳里蔓激化 · 伊涅芙盾",
@@ -19733,7 +23555,13 @@ window.TEYVAT_ATLAS = {
         "维持草标记并分享精通",
         "布置杀生樱，持续触发超激化"
       ],
-      "source": "https://keqingmains.com/q/ineffa-quickguide/"
+      "source": "https://keqingmains.com/q/ineffa-quickguide/",
+      "gear": {
+        "ineffa": "shield",
+        "tighnari": 0,
+        "nahida": 0,
+        "yaemiko": 1
+      }
     },
     {
       "name": "罗莎莉亚燃融 · 重云速切",
@@ -19752,7 +23580,13 @@ window.TEYVAT_ATLAS = {
         "短战技多次补火并为全队治疗加攻",
         "开战技与爆发，挑带火目标打多段融化"
       ],
-      "source": "https://keqingmains.com/q/nahida-quickguide/"
+      "source": "https://keqingmains.com/q/nahida-quickguide/",
+      "gear": {
+        "nahida": 0,
+        "rosaria": "melt",
+        "bennett": "solo",
+        "chongyun": 0
+      }
     },
     {
       "name": "芭芭拉驾驶 · 温迪感电聚怪",
@@ -19771,7 +23605,13 @@ window.TEYVAT_ATLAS = {
         "开爆发，利用远程普攻触发闪雷",
         "前台普攻挂水、触发闪雷并群疗"
       ],
-      "source": "https://keqingmains.com/q/venti-quickguide/"
+      "source": "https://keqingmains.com/q/venti-quickguide/",
+      "gear": {
+        "venti": 0,
+        "fischl": "electro",
+        "beidou": "oz",
+        "barbara": 0
+      }
     },
     {
       "name": "赛诺激绽 · 夜兰单水",
@@ -19790,7 +23630,13 @@ window.TEYVAT_ATLAS = {
         "开治疗与护盾，接续草附着",
         "在爆发状态普攻，按真眼提示施放战技"
       ],
-      "source": "https://keqingmains.com/q/yelan-quickguide/"
+      "source": "https://keqingmains.com/q/yelan-quickguide/",
+      "gear": {
+        "yelan": "solo",
+        "nahida": 0,
+        "baizhu": "regular-double",
+        "cyno": 0
+      }
     },
     {
       "name": "可莉直伤 · 尼可双火护盾",
@@ -19809,7 +23655,13 @@ window.TEYVAT_ATLAS = {
         "荒性沙龙挂水和补伤，爆发增幅全队",
         "通过战技普攻激活采样，爆发回血"
       ],
-      "source": "https://keqingmains.com/q/nicole-quickguide/"
+      "source": "https://keqingmains.com/q/nicole-quickguide/",
+      "gear": {
+        "nicole": 0,
+        "klee": "hex-pyro",
+        "furina": "solo",
+        "xilonen": "single"
+      }
     },
     {
       "name": "瑞希月感电 · 双月后台",
@@ -19828,7 +23680,13 @@ window.TEYVAT_ATLAS = {
         "施水开领域，提供后台月反应",
         "战技接普攻激活水雷采样，按需开大治疗"
       ],
-      "source": "https://keqingmains.com/q/mizuki-quickguide/"
+      "source": "https://keqingmains.com/q/mizuki-quickguide/",
+      "gear": {
+        "yumemizukimizuki": 1,
+        "ineffa": 0,
+        "columbina": 0,
+        "xilonen": "single"
+      }
     },
     {
       "name": "迪卢克双岩蒸发 · 阿贝多钟离",
@@ -19847,7 +23705,13 @@ window.TEYVAT_ATLAS = {
         "阳华补伤，爆发可为队伍分享精通",
         "开盾减抗，为近战提供稳定输出环境"
       ],
-      "source": "https://keqingmains.com/q/diluc-quickguide/"
+      "source": "https://keqingmains.com/q/diluc-quickguide/",
+      "gear": {
+        "diluc": 0,
+        "xingqiu": "offfield",
+        "albedo": 0,
+        "zhongli": 0
+      }
     },
     {
       "name": "法尔伽双火 · 温迪杜林",
@@ -19866,7 +23730,13 @@ window.TEYVAT_ATLAS = {
         "以后台火伤和魔导协同支撑双火体系",
         "布领域加攻，给杜林补火微粒"
       ],
-      "source": "https://keqingmains.com/q/venti-quickguide/"
+      "source": "https://keqingmains.com/q/venti-quickguide/",
+      "gear": {
+        "venti": 0,
+        "varka": 0,
+        "durin": 0,
+        "bennett": "double"
+      }
     },
     {
       "name": "菲林斯月感电 · 菲谢尔替雷位",
@@ -19885,7 +23755,13 @@ window.TEYVAT_ATLAS = {
         "留场打强化战技和低耗能爆发",
         "激活水雷采样并针对血线开大"
       ],
-      "source": "https://keqingmains.com/q/columbina-quickguide/"
+      "source": "https://keqingmains.com/q/columbina-quickguide/",
+      "gear": {
+        "columbina": 0,
+        "fischl": "electro",
+        "flins": 0,
+        "xilonen": "single"
+      }
     },
     {
       "name": "奈芙尔月绽放 · 爱诺单水",
@@ -19904,7 +23780,13 @@ window.TEYVAT_ATLAS = {
         "标记目标、开领域分享精通",
         "雷环治疗贴身站场者，按掉血情况选择生命或精通"
       ],
-      "source": "https://keqingmains.com/q/nefer-quickguide/"
+      "source": "https://keqingmains.com/q/nefer-quickguide/",
+      "gear": {
+        "nefer": 0,
+        "aino": 0,
+        "nahida": 0,
+        "kukishinobu": "healer"
+      }
     },
     {
       "name": "基尼奇烈绽放 · 夜兰托马",
@@ -19923,7 +23805,13 @@ window.TEYVAT_ATLAS = {
         "开大加攻并给托马补火球",
         "战技开盾、爆发出火波，靠精通放大草核伤害"
       ],
-      "source": "https://keqingmains.com/q/yelan-quickguide/"
+      "source": "https://keqingmains.com/q/yelan-quickguide/",
+      "gear": {
+        "yelan": "solo",
+        "kinich": 0,
+        "bennett": "double",
+        "thoma": 1
+      }
     },
     {
       "name": "流浪者风驱动 · 四星感电",
@@ -19942,7 +23830,13 @@ window.TEYVAT_ATLAS = {
         "开爆发，利用多目标弹射",
         "开剑雨供水与减伤，避免爆发断档"
       ],
-      "source": "https://keqingmains.com/q/wanderer-quickguide/"
+      "source": "https://keqingmains.com/q/wanderer-quickguide/",
+      "gear": {
+        "wanderer": "driver",
+        "fischl": "electro",
+        "beidou": "oz",
+        "xingqiu": "offfield"
+      }
     },
     {
       "name": "嘉明蒸发 · 莫娜尼可",
@@ -19961,7 +23855,13 @@ window.TEYVAT_ATLAS = {
         "星异留给嘉明首段下落，并给芙宁娜补水球",
         "开盾与攻击增益，让嘉明不易被打断"
       ],
-      "source": "https://keqingmains.com/q/gaming-quickguide/"
+      "source": "https://keqingmains.com/q/gaming-quickguide/",
+      "gear": {
+        "gaming": "nicole",
+        "furina": "double",
+        "mona": 0,
+        "nicole": 0
+      }
     },
     {
       "name": "恰斯卡双核蒸发 · 玛薇卡后台",
@@ -19980,7 +23880,13 @@ window.TEYVAT_ATLAS = {
         "沙龙供水，用爆发提高队伍直伤",
         "战技接普攻消耗夜魂，激活采样并治疗"
       ],
-      "source": "https://keqingmains.com/q/mavuika-quickguide/"
+      "source": "https://keqingmains.com/q/mavuika-quickguide/",
+      "gear": {
+        "mavuika": 1,
+        "chasca": 0,
+        "furina": "solo",
+        "xilonen": "single"
+      }
     },
     {
       "name": "艾尔海森超绽放 · 雷电后台",
@@ -19999,7 +23905,13 @@ window.TEYVAT_ATLAS = {
         "爆发持续挂水并给近战抗打断",
         "战技补草治疗，血线低时开大群疗"
       ],
-      "source": "https://keqingmains.com/q/raiden-quickguide/"
+      "source": "https://keqingmains.com/q/raiden-quickguide/",
+      "gear": {
+        "raidenshogun": 1,
+        "alhaitham": 0,
+        "xingqiu": "offfield",
+        "yaoyao": 0
+      }
     },
     {
       "name": "雷泽魔导超载 · 杜林菲谢尔",
@@ -20018,7 +23930,13 @@ window.TEYVAT_ATLAS = {
         "持续供雷与奥兹伤害，配合魔导队友",
         "超载后长按强化战技，给雷火角色增益"
       ],
-      "source": "https://keqingmains.com/q/durin-quickguide/"
+      "source": "https://keqingmains.com/q/durin-quickguide/",
+      "gear": {
+        "durin": 0,
+        "razor": 0,
+        "fischl": "electro",
+        "chevreuse": 0
+      }
     },
     {
       "name": "多莉回能 · 双雷激化速切",
@@ -20037,7 +23955,13 @@ window.TEYVAT_ATLAS = {
         "用灯灵连线治疗回能，六命可短打附雷普攻",
         "扩雷减抗并聚怪，方便灯灵连线命中"
       ],
-      "source": "https://aurumgg.com/genshin/builds/10000068/"
+      "source": "https://aurumgg.com/genshin/builds/10000068/",
+      "gear": {
+        "fischl": 0,
+        "nahida": 0,
+        "dori": 0,
+        "kaedeharakazuha": 0
+      }
     },
     {
       "name": "克洛琳德激化 · 双雷减抗",
@@ -20056,7 +23980,13 @@ window.TEYVAT_ATLAS = {
         "用奥兹配合前台的高频雷反应",
         "战技接普攻触发减雷抗，爆发按需治疗"
       ],
-      "source": "https://keqingmains.com/q/nahida-quickguide/"
+      "source": "https://keqingmains.com/q/nahida-quickguide/",
+      "gear": {
+        "nahida": 0,
+        "clorinde": 0,
+        "fischl": 0,
+        "xilonen": "single"
+      }
     },
     {
       "name": "薇斯纳星扩散 · 七七砂糖",
@@ -20075,7 +24005,13 @@ window.TEYVAT_ATLAS = {
         "开战技提供近身冰与治疗",
         "扩冰、分享精通并聚拢能移动的敌人"
       ],
-      "source": "https://aurumgg.com/genshin/builds/10000150/"
+      "source": "https://aurumgg.com/genshin/builds/10000150/",
+      "gear": {
+        "odette": 0,
+        "vesna": 0,
+        "qiqi": 0,
+        "sucrose": 0
+      }
     },
     {
       "name": "卡维驾驭丰穰之核 · 菈乌玛",
@@ -20094,7 +24030,13 @@ window.TEYVAT_ATLAS = {
         "以脱手水剑持续供水并保护前台",
         "草附魔普攻造核，用战技适时引爆"
       ],
-      "source": "https://keqingmains.com/q/lauma-quickguide/"
+      "source": "https://keqingmains.com/q/lauma-quickguide/",
+      "gear": {
+        "lauma": "seed",
+        "nilou": 0,
+        "xingqiu": "offfield",
+        "kaveh": "lauma"
+      }
     },
     {
       "name": "魈下落 · 三风班尼特",
@@ -20113,7 +24055,16 @@ window.TEYVAT_ATLAS = {
         "爆发覆盖魈的站场段，六命前适时蓄力供球",
         "在魈开大前铺领域，提高攻击力"
       ],
-      "source": "https://keqingmains.com/q/xianyun-quickguide/"
+      "source": "https://keqingmains.com/q/xianyun-quickguide/",
+      "gear": {
+        "xianyun": "xiao",
+        "xiao": 0,
+        "faruzan": [
+          "triple-low",
+          1
+        ],
+        "bennett": "solo"
+      }
     },
     {
       "name": "桑多涅星超导 · 水系治疗增幅",
@@ -20132,7 +24083,13 @@ window.TEYVAT_ATLAS = {
         "连续战技留下舞伴，稳定挂冰",
         "后台附雷、治疗，持续触发星超导"
       ],
-      "source": "https://keqingmains.com/q/vodyanitsa-quickguide/"
+      "source": "https://keqingmains.com/q/vodyanitsa-quickguide/",
+      "gear": {
+        "vodyanitsa": "single",
+        "sandrone": 0,
+        "odette": 0,
+        "alyosha": 0
+      }
     },
     {
       "name": "林尼超载 · 雷电后台",
@@ -20151,7 +24108,13 @@ window.TEYVAT_ATLAS = {
         "治疗并加攻，将领域放在安全瞄准点",
         "先触发超载，再用强化战技给火雷增益"
       ],
-      "source": "https://keqingmains.com/q/raiden-quickguide/"
+      "source": "https://keqingmains.com/q/raiden-quickguide/",
+      "gear": {
+        "raidenshogun": "skill-support",
+        "lyney": 0,
+        "bennett": "triple",
+        "chevreuse": 0
+      }
     },
     {
       "name": "薇斯纳星扩散 · 冰主双冰",
@@ -20170,7 +24133,16 @@ window.TEYVAT_ATLAS = {
         "战技铺辉域后退场，以后台施冰为主",
         "开爆发减风抗，提高前台风伤部分"
       ],
-      "source": "https://aurumgg.com/genshin/builds/10000143/"
+      "source": "https://aurumgg.com/genshin/builds/10000143/",
+      "gear": {
+        "vesna": 0,
+        "odette": 0,
+        "traveler-cryo": 1,
+        "faruzan": [
+          0,
+          "double-high"
+        ]
+      }
     },
     {
       "name": "米提亚站场 · 迪奥娜砂糖",
@@ -20189,7 +24161,13 @@ window.TEYVAT_ATLAS = {
         "扩冰雷减抗，分享精通",
         "战技攒势能，以特殊重击提供攻斥指令"
       ],
-      "source": "https://www.icy-veins.com/genshin-impact/mitya-team-guide"
+      "source": "https://www.icy-veins.com/genshin-impact/mitya-team-guide",
+      "gear": {
+        "mitya": 0,
+        "diona": 0,
+        "sucrose": 0,
+        "valeriy": 0
+      }
     },
     {
       "name": "赛诺站场 · 米提亚后台星超导",
@@ -20208,7 +24186,13 @@ window.TEYVAT_ATLAS = {
         "舞伴持续挂冰并增幅星烁反应",
         "提前放好杀生樱，换轮时补充"
       ],
-      "source": "https://www.icy-veins.com/genshin-impact/mitya-team-guide"
+      "source": "https://www.icy-veins.com/genshin-impact/mitya-team-guide",
+      "gear": {
+        "mitya": 1,
+        "cyno": 1,
+        "odette": 0,
+        "yaemiko": 0
+      }
     },
     {
       "name": "桑多涅射线 · 米提亚八重双雷",
@@ -20227,7 +24211,13 @@ window.TEYVAT_ATLAS = {
         "两段战技部署舞伴，维持后台冰",
         "三座杀生樱持续挂雷，空档可爆发再重置"
       ],
-      "source": "https://www.icy-veins.com/genshin-impact/mitya-team-guide"
+      "source": "https://www.icy-veins.com/genshin-impact/mitya-team-guide",
+      "gear": {
+        "mitya": 1,
+        "sandrone": 0,
+        "odette": 0,
+        "yaemiko": 0
+      }
     },
     {
       "name": "米提亚三雷 · 冰主挂冰",
@@ -20246,7 +24236,13 @@ window.TEYVAT_ATLAS = {
         "布置辉域，交出场地并持续供冰",
         "放杀生樱作稳定雷源，轮间再刷新"
       ],
-      "source": "https://aurumgg.com/genshin/builds/10000137/"
+      "source": "https://aurumgg.com/genshin/builds/10000137/",
+      "gear": {
+        "valeriy": 0,
+        "mitya": 0,
+        "traveler-cryo": "off-cryo",
+        "yaemiko": 0
+      }
     },
     {
       "name": "胡桃蒸发下落 · 双水闲云",
@@ -20265,7 +24261,13 @@ window.TEYVAT_ATLAS = {
         "开爆发，借普攻动作提供协同水伤",
         "开大提供高跳、下落加成和全队治疗"
       ],
-      "source": "https://keqingmains.com/q/yelan-quickguide/"
+      "source": "https://keqingmains.com/q/yelan-quickguide/",
+      "gear": {
+        "hutao": "plunge",
+        "furina": "double",
+        "yelan": "double",
+        "xianyun": "vv"
+      }
     },
     {
       "name": "诺艾尔双水 · 直伤与群疗",
@@ -20284,7 +24286,13 @@ window.TEYVAT_ATLAS = {
         "用爆发协同水箭补单体输出",
         "双水条件下激活采样并减岩、水抗"
       ],
-      "source": "https://keqingmains.com/q/noelle-quickguide/"
+      "source": "https://keqingmains.com/q/noelle-quickguide/",
+      "gear": {
+        "noelle": 0,
+        "furina": "double",
+        "yelan": "double",
+        "xilonen": 0
+      }
     },
     {
       "name": "那维莱特三反应 · 奥兹护盾队",
@@ -20303,7 +24311,13 @@ window.TEYVAT_ATLAS = {
         "先完成扩水并聚敌，提高水柱覆盖",
         "开盾抗打断，利用岩伤制造水结晶"
       ],
-      "source": "https://keqingmains.com/q/neuvillette-quickguide/"
+      "source": "https://keqingmains.com/q/neuvillette-quickguide/",
+      "gear": {
+        "neuvillette": 0,
+        "fischl": "electro",
+        "kaedeharakazuha": 0,
+        "zhongli": 0
+      }
     },
     {
       "name": "雷电将军集中爆发 · 雷九万班",
@@ -20322,7 +24336,13 @@ window.TEYVAT_ATLAS = {
         "扩雷减抗，尽量把敌人集中在领域内",
         "开领域提高攻击并治疗，确保拔刀在圈内"
       ],
-      "source": "https://keqingmains.com/q/raiden-quickguide/"
+      "source": "https://keqingmains.com/q/raiden-quickguide/",
+      "gear": {
+        "raidenshogun": 0,
+        "kujousara": 0,
+        "kaedeharakazuha": 0,
+        "bennett": "raiden"
+      }
     },
     {
       "name": "达达利亚武装 · 北斗菲谢尔",
@@ -20341,7 +24361,13 @@ window.TEYVAT_ATLAS = {
         "续奥兹给北斗供能，维持后台雷伤",
         "提供治疗和攻击，帮北斗爆发锁定增益"
       ],
-      "source": "https://keqingmains.com/q/tartaglia-quickguide/"
+      "source": "https://keqingmains.com/q/tartaglia-quickguide/",
+      "gear": {
+        "tartaglia": "driver",
+        "beidou": "oz",
+        "fischl": "electro",
+        "bennett": "solo"
+      }
     },
     {
       "name": "绫华冻结爆发 · 爱可菲申鹤",
@@ -20360,7 +24386,13 @@ window.TEYVAT_ATLAS = {
         "持续挂水冻结，靠群疗叠增伤",
         "放料理机关，爆发群疗并配合水冰减抗"
       ],
-      "source": "https://keqingmains.com/q/ayaka-quickguide/"
+      "source": "https://keqingmains.com/q/ayaka-quickguide/",
+      "gear": {
+        "kamisatoayaka": 0,
+        "shenhe": 0,
+        "furina": "solo",
+        "escoffier": "triple"
+      }
     },
     {
       "name": "砂糖驾驶 · 四星国家队",
@@ -20379,7 +24411,13 @@ window.TEYVAT_ATLAS = {
         "在加攻领域里开大，让旋火轮持续命中",
         "开大加攻，轮间多次短战技给香菱送球"
       ],
-      "source": "https://keqingmains.com/q/xingqiu-quickguide/"
+      "source": "https://keqingmains.com/q/xingqiu-quickguide/",
+      "gear": {
+        "sucrose": 0,
+        "xingqiu": "offfield",
+        "xiangling": 0,
+        "bennett": "double"
+      }
     },
     {
       "name": "卡维站场 · 草主久岐忍超绽放",
@@ -20398,7 +24436,13 @@ window.TEYVAT_ATLAS = {
         "以高等级高精通雷环引爆草核并治疗",
         "爆发提供范围草与双草共鸣，先保证充能"
       ],
-      "source": "https://keqingmains.com/q/kaveh-quickguide/"
+      "source": "https://keqingmains.com/q/kaveh-quickguide/",
+      "gear": {
+        "kaveh": "driver",
+        "xingqiu": "offfield",
+        "kukishinobu": 0,
+        "traveler-dendro": 0
+      }
     },
     {
       "name": "甘雨燃烧融化 · 迪希雅抗打断",
@@ -20417,7 +24461,13 @@ window.TEYVAT_ATLAS = {
         "维持草标记，开领域分享精通",
         "给燃烧续火，开加攻领域并治疗"
       ],
-      "source": "https://keqingmains.com/q/ganyu-quickguide/"
+      "source": "https://keqingmains.com/q/ganyu-quickguide/",
+      "gear": {
+        "ganyu": 0,
+        "dehya": 0,
+        "nahida": 0,
+        "bennett": "double"
+      }
     },
     {
       "name": "妮露丰穰绽放 · 免费队友",
@@ -20436,7 +24486,13 @@ window.TEYVAT_ATLAS = {
         "开莲灯维持长时草底，让水先接触莲灯",
         "用战技和爆发补上草主覆盖空档"
       ],
-      "source": "https://keqingmains.com/q/nilou-quickguide/"
+      "source": "https://keqingmains.com/q/nilou-quickguide/",
+      "gear": {
+        "nilou": 0,
+        "barbara": "bloom",
+        "traveler-dendro": 0,
+        "collei": 0
+      }
     },
     {
       "name": "莱欧斯利融蒸 · 香菱芙宁娜",
@@ -20455,7 +24511,13 @@ window.TEYVAT_ATLAS = {
         "开大加攻治疗，短战技给香菱产球",
         "用沙龙制造水附着与血量变化，开大增伤"
       ],
-      "source": "https://keqingmains.com/q/wriothesley-quickguide/"
+      "source": "https://keqingmains.com/q/wriothesley-quickguide/",
+      "gear": {
+        "wriothesley": 0,
+        "xiangling": 0,
+        "bennett": "double",
+        "furina": "solo"
+      }
     },
     {
       "name": "诺艾尔磐岩驾驶 · 三水后台",
@@ -20474,7 +24536,13 @@ window.TEYVAT_ATLAS = {
         "与行秋互相补水微粒，爆发协同攻击",
         "荒性沙龙耗血，由诺艾尔群疗快速叠层"
       ],
-      "source": "https://keqingmains.com/q/yelan-quickguide/"
+      "source": "https://keqingmains.com/q/yelan-quickguide/",
+      "gear": {
+        "noelle": "petra",
+        "xingqiu": 0,
+        "yelan": "triple",
+        "furina": "triple"
+      }
     },
     {
       "name": "瓦雷莎强化下落 · 闲云芙宁娜",
@@ -20493,7 +24561,13 @@ window.TEYVAT_ATLAS = {
         "沙龙与群疗配合叠层，给下落伤害增幅",
         "群疗并开启下落增益，入场前可先扩雷"
       ],
-      "source": "https://keqingmains.com/q/varesa-quickguide/"
+      "source": "https://keqingmains.com/q/varesa-quickguide/",
+      "gear": {
+        "varesa": 0,
+        "iansan": 0,
+        "furina": "solo",
+        "xianyun": "vv"
+      }
     },
     {
       "name": "绫人站场 · 双雷超绽放",
@@ -20512,7 +24586,13 @@ window.TEYVAT_ATLAS = {
         "维持标记，换波立即补草",
         "奥兹补单体雷伤，不占绫人站场时间"
       ],
-      "source": "https://keqingmains.com/q/ayato-quickguide/"
+      "source": "https://keqingmains.com/q/ayato-quickguide/",
+      "gear": {
+        "kamisatoayato": "seeds",
+        "kukishinobu": 0,
+        "nahida": 0,
+        "fischl": "electro"
+      }
     },
     {
       "name": "流浪者攻速 · 米卡三辅",
@@ -20531,7 +24611,16 @@ window.TEYVAT_ATLAS = {
         "爆发覆盖空中输出，风套之外优先充能",
         "提供高额攻击与治疗，领域放在安全位置"
       ],
-      "source": "https://keqingmains.com/q/mika-quickguide/"
+      "source": "https://keqingmains.com/q/mika-quickguide/",
+      "gear": {
+        "mika": "speed-heal",
+        "wanderer": 0,
+        "faruzan": [
+          0,
+          "double-high"
+        ],
+        "bennett": "solo"
+      }
     }
   ]
 };
