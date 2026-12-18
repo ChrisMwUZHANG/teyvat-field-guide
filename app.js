@@ -140,13 +140,14 @@
   }
   function cardProfile(p){
     if(!p)return '';
-    if(!p.owned)return '<span class="card-profile absent">未导入</span>';
-    if(p.conflict)return '<span class="card-profile"><span>已拥有</span><strong class="pending">命座待核对</strong></span>';
+    if(!p.owned)return '<span class="card-profile absent">未拥有</span>';
+    if(p.conflict)return '<span class="card-profile"><span>已拥有</span><strong class="pending">记录冲突</strong></span>';
     return '<span class="card-profile"><span>已拥有 · <b>'+p.cons+'</b></span><strong class="'+p.kind+'">'+p.label+'</strong></span>';
   }
   function guideProfile(c,b){
     const p=account.status(c,b);
-    if(!p?.owned)return '';
+    if(!p)return '';
+    if(!p.owned)return '<div class="guide-profile"><b>未拥有</b></div>';
     return '<div class="guide-profile"><div><b>已拥有</b> '+(p.conflict?'':p.level+' 级 · ')+p.cons+'　<strong class="'+p.kind+'">'+p.label+'</strong></div>'+
       '<div><button class="account-link" data-profile="characters">我的角色 ›</button><button class="account-link" data-profile="advice">搭配五件 ›</button></div></div>';
   }
@@ -154,7 +155,8 @@
     const box=$('profile-filters');
     box.hidden=!account.hasData();
     if(box.hidden){box.replaceChildren();return;}
-    const types=[['','全部'],['owned','已拥有'],['met','面板毕业'],['low','未毕业'],['pending','待核对'],['absent','未导入']];
+    const types=[['','全部'],['owned','已拥有'],['absent','未拥有'],['met','面板毕业'],['low','未毕业'],['pending','待核对'],
+      ['bare','未佩戴圣遗物'],['partial','圣遗物未戴齐']];
     const selected=params.get('own')||'';
     const options=types.map(([k,label])=>{
       const passes=p=>!k||(k==='owned'?p.owned:p.kind===k);
@@ -162,7 +164,7 @@
     });
     box.innerHTML='<div class="profile-tabs" role="group" aria-label="账号筛选">'+options.map(({k,label,n})=>
       '<button type="button" data-own="'+k+'" aria-pressed="'+(k===selected)+'">'+label+' <b>'+n+'</b></button>').join('')+
-      '</div><small>按卡片玩法的静态面板下限判断。缺装备、扫描冲突或条件不明时需核对，未导入不代表未拥有。</small>';
+      '</div><small>按当前玩法的静态面板下限判断毕业。圣遗物没戴齐的角色单独列出。</small>';
     const filter=options.find(o=>o.k===selected);
     if(filter)matches=matches.filter(x=>filter.passes(x.profile));
   }
@@ -175,7 +177,7 @@
       releaseTime(c.released) + '</span>' : '';
     return '<article class="card" data-id="' + c.id + '" style="' + theme(c.element) + '">' +
       '<button class="card-open" type="button" data-open="' + c.id + '" data-build="' + html(ref) +
-      '" data-lineup="' + (choice.build ? '' : html(choice.id)) + '" aria-label="查看' + html(c.name + '的' + b.name + '配装'+(profile?.owned?'，已拥有，'+profile.cons+'，'+profile.label:profile?'，未导入':'')) +
+      '" data-lineup="' + (choice.build ? '' : html(choice.id)) + '" aria-label="查看' + html(c.name + '的' + b.name + '配装'+(profile?.owned?'，已拥有，'+profile.cons+'，'+profile.label:profile?'，未拥有':'')) +
       '"' + (dateRow ? ' aria-describedby="' + dateId + '"' : '') + '>' +
       '<span class="card-visual">' + elementImage(c.element, 'card-watermark') +
       '<img class="card-art' + type + '" src="' + art + '" alt="" loading="' + (priority ? 'eager' : 'lazy') + '" decoding="async">' +

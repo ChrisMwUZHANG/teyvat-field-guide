@@ -404,7 +404,7 @@ button.team-mate:hover{border-color:var(--gold)}
 .account-filter{padding:12px;gap:7px}
 #account input:not([type=file]),#account select{border:1px solid #39475a;background:#111c2c;border-radius:7px;padding:9px;min-width:0;max-width:100%;font-size:.9rem;color:var(--text)}
 #account-search{flex:1;width:0}
-#account #account-scope{width:40%;max-width:158px;font-size:.84rem}
+#account #account-scope{width:48%;max-width:166px;font-size:.82rem}
 .account-layout:not(.inventory) #account-list{max-height:72vh;overflow:auto;scrollbar-width:thin}
 #account-list [data-person]{display:flex;align-items:center;text-align:left;gap:12px;width:100%;padding:11px 14px;border-top:1px solid var(--edge);border-left:3px solid transparent;overflow-wrap:anywhere}
 #account-list [data-person]:hover,#account-list [data-person][aria-pressed=true]{border-left-color:rgb(var(--pale));background:linear-gradient(105deg,rgba(var(--rgb),.21),rgba(var(--rgb),.04))}
@@ -605,13 +605,16 @@ button.team-mate:hover{border-color:var(--gold)}
 .card-profile strong{padding:1px 6px;border-radius:4px;background:#101a28;font-weight:550}
 .card-profile .met{background:#163634}
 .card-profile .low{background:#3b2a28}
-.card-profile.absent,.pending{color:var(--muted)}
+.card-profile.absent,:is(.card-profile,.guide-profile) :is(.pending,.bare){color:var(--muted)}
+:is(.card-profile,.guide-profile) .partial{color:#f4ca8f}
 .guide-profile{justify-content:space-between;flex-wrap:wrap;gap:5px 12px;background:#101c2b;border:1px solid var(--edge);border-radius:8px;padding:8px 12px;margin:0 0 12px;font-size:.87rem}
 .guide-profile b{color:var(--gold-light)}
 .guide-profile>div{gap:10px;flex-wrap:wrap}
 .guide-profile button+button{margin-left:6px}
 @media(max-width:630px){
- .profile-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+ .profile-tabs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:5px}
+ .profile-tabs button{grid-column:span 2}
+ .profile-tabs button:is([data-own="bare"],[data-own="partial"]){grid-column:span 3}
  .profile-tabs button{font-size:.77rem;padding:8px 2px}
  .profile-tabs b{margin-left:2px}
  .card-profile{font-size:.72rem;gap:3px;margin-bottom:7px}

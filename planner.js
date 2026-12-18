@@ -25,8 +25,8 @@ window.TeyvatPlanner = (() => {
     const art=Object.values(c.artifacts), faults=[], unknown=[], pending=[];
     if(c.conflict || c.duplicates.size) unknown.push('扫描归属有冲突');
     else{
-      const missing=Object.entries(G.slots).filter(([s])=>!c.artifacts[s]).map(([,label])=>label);
-      if(missing.length) unknown.push('未读到'+missing.join('、'));
+      const gap=G.artifactGap(c);
+      if(gap)unknown.push(gap.detail);
       if(art.some(x=>!G.lookup(window.TEYVAT_STATS.sets,x.setKey))) unknown.push('有套装未识别');
       if(!unknown.length){
         for(const s of mainSets(b)){

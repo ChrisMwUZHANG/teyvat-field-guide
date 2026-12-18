@@ -170,3 +170,15 @@ const published=TeyvatGood.parse(TEYVAT_PROFILE.data);
 assert.deepEqual(prepare(TEYVAT_PROFILE.data),TEYVAT_PROFILE.data);
 assert(published.roster.size>0);
 console.log('Published snapshot validated',published.roster.size,published.data.weapons.length,published.data.artifacts.length);
+
+// Equipment coverage is based on occupied slots, independent of enhancement level.
+const {artifactGap}=TeyvatGood;
+const unequipped={...raiden,artifacts:{}};
+assert.equal(artifactGap(unequipped).kind,'bare');
+assert(estimate(unequipped,guide).issues.includes('未佩戴圣遗物'));
+const withoutGoblet={...raiden,artifacts:{...raiden.artifacts}};
+delete withoutGoblet.artifacts.goblet;
+assert.equal(artifactGap(withoutGoblet).detail,'圣遗物 4/5 件，缺空之杯');
+const unenhanced={...raiden,artifacts:{...raiden.artifacts,flower:{...raiden.artifacts.flower,level:0}}};
+assert.equal(artifactGap(unenhanced),null);
+assert.equal(estimate(unenhanced,guide).issues.length,0);

@@ -100,18 +100,28 @@ window.TeyvatGood = (() => {
       data.artifacts.push(item);attach(item,a.slotKey);
     }
     if(!data.weapons.length || !data.artifacts.length) warnings.add('武器或圣遗物数据为空，部分面板需要手动填写');
-    const missing=[...roster.values()].filter(c=>!c.weapon || Object.keys(c.artifacts).length<5).length;
-    if(missing) warnings.add(missing+' 位角色装备记录不全，可能未穿戴或低于扫描星级');
+    for(const c of roster.values()){
+      if(!c.weapon)warnings.add(c.name+' 缺少武器记录');
+    }
     return {data,roster,warnings:[...warnings]};
   }
   const percent = new Set(['暴击率','暴击伤害','元素充能效率','治疗加成','物理伤害加成']);
   const editable = ['生命值','攻击力','防御力','元素精通',...percent,'基础攻击力'];
+  function artifactGap(c){
+    const missing=Object.keys(slots).filter(slot=>!c.artifacts[slot]);
+    if(!missing.length)return null;
+    const n=Object.keys(slots).length-missing.length;
+    if(!n)return {kind:'bare',label:'未佩戴圣遗物',detail:'未佩戴圣遗物'};
+    const label='圣遗物 '+n+'/5 件';
+    return {kind:'partial',label,detail:label+'，缺'+missing.map(s=>slots[s]).join('、')};
+  }
   function estimate(c,guide) {
     const w=c.weapon, weapon=w && lookup(tables.weapons,w.key), issues=[...c.issues];
     if(!c.spec) issues.push('未识别角色');
     if(!weapon || weapon.type!==guide.weapon) issues.push(!w?'未读取到武器':'武器未识别或类型不符');
     const artifacts=Object.values(c.artifacts);
-    if(artifacts.length!==5) issues.push('已读取 '+artifacts.length+'/5 件圣遗物');
+    const gap=artifactGap(c);
+    if(gap)issues.push(gap.detail);
     if(artifacts.some(a=>!own(tables.sets,a.setKey))) issues.push('套装未识别');
     const stats=c.conflict ? {} : {'角色等级':c.level,'护盾所需命座':c.constellation};
     if(issues.length) return {stats,issues};
@@ -205,5 +215,5 @@ window.TeyvatGood = (() => {
     if(match[2] && value>Number(match[2])) return {...row,status:'高于区间',tone:'high'};
     return {...row,status:'达标',tone:'met'};
   }
-  return {slots,props,parse,lookup,estimate,baseProps,artifactProps,panel,compare,mainValue,editable,percent};
+  return {slots,props,parse,lookup,artifactGap,estimate,baseProps,artifactProps,panel,compare,mainValue,editable,percent};
 })();

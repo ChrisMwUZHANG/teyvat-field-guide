@@ -42,7 +42,7 @@ window.createAccount = function({$, html:h, icon, normal, portrait, theme, relic
         if(raw.data){
           const parsed=G.parse(raw.data);
           assign({...parsed,time:raw.time,manual:raw.manual||{},element:raw.element,local:true,
-            warnings:Array.isArray(raw.warnings)?raw.warnings:parsed.warnings});
+            warnings:Array.isArray(raw.warnings)?raw.warnings.filter(w=>!String(w).includes('装备记录不全')):parsed.warnings});
         }else if(state){
           assign({...state,manual:raw.manual||{},element:raw.element});
         }
@@ -95,7 +95,7 @@ window.createAccount = function({$, html:h, icon, normal, portrait, theme, relic
       const raw=JSON.parse((await file.text()).replace(/^\uFEFF/,''));
       if(ticket!==request || revision!==generation || $('account').hidden || dialog.open) return;
       const next=G.parse(raw);
-      if(/partial/i.test(file.name)) next.warnings.unshift('这是部分导出，未扫描到的角色和装备不能视为未拥有。');
+      if(/partial/i.test(file.name)) next.warnings.unshift('这是部分导出。缺失角色会显示为未拥有，空的圣遗物部位会显示为未佩戴。');
       if(![...next.roster.values()].some(c=>c.spec)) throw Error('没有匹配到原神角色，请检查导出文件。');
       next.time=Date.now(); next.manual={}; next.local=true; pending=next; message();
       const note=published?'仅在这台设备上替换档案和校准值，不会更改网站或其他设备的档案。可随时恢复网站档案。':
@@ -159,14 +159,17 @@ window.createAccount = function({$, html:h, icon, normal, portrait, theme, relic
       warnings(state.warnings)+'<div id="account-workspace"></div>';
     workspace();
   }
-  function canEstimate(c){
+  function equipmentGroup(c){
     const guide=charactersById.get(c.id);
-    return !!guide && !G.estimate(c,guide).issues.length;
+    if(!guide || c.conflict || c.duplicates.size)return 'incomplete';
+    const gap=G.artifactGap(c);
+    if(gap)return gap.kind;
+    return G.estimate(c,guide).issues.length?'incomplete':'ready';
   }
   let shown=[],pair=null;
   const reviewModes=['training','teams','advice'];
   const imageFor=g=>'<img class="plan-avatar" style="'+theme(g.element)+'" alt="" src="'+portrait(g)+'" loading="lazy">';
-  const titleOf=m=>h(m.g.name)+' <small>'+(m.c.conflict?'待核对':m.c.level+' 级 · '+m.c.constellation+' 命')+'</small>';
+  const titleOf=m=>h(m.g.name)+' <small>'+(m.c.conflict?'记录冲突':m.c.level+' 级 · '+m.c.constellation+' 命')+'</small>';
   let fitMode='set', borrow=true;
   function fitPanel(){
     const root=$('fit-panel');
@@ -234,7 +237,7 @@ window.createAccount = function({$, html:h, icon, normal, portrait, theme, relic
     if(fitMode==='set'&&!fixed)notices.push('凑不齐推荐套装和主词条，已放宽套装限制。');
     if(fitMode!=='free'&&!mainMode)notices.push('推荐主词条不齐，已放宽主词条限制。');
     if(truncated)notices.push('组合较多，展示本次搜索找到的最佳方案，未遍历全部组合。');
-    if(old.issues.length)notices.push('当前装备不全，仅估算配装后面板。');
+    if(old.issues.length)notices.push(old.issues.join('，')+'。仅估算配装后面板。');
     if(Object.keys(manual).length)notices.push('* 当前为手动校准值，配装后按扫描数据重新估算。');
     const summary=gaps.length?'仍有 '+gaps.length+' 项低于下限':rows.some(x=>x.next.tone)?'可比较项均达到下限':'请结合玩法条件判断';
     return '<div class="fit-layout"><div><div class="fit-heading"><h3>毕业面板对比</h3><span class="'+(gaps.length?'low':'met')+'">'+summary+'</span></div>'+
@@ -259,7 +262,9 @@ window.createAccount = function({$, html:h, icon, normal, portrait, theme, relic
     const flags=mode==='training'?[
       ['','全部角色',()=>true],['invest','可培养',m=>m.actions.length],['art','圣遗物待调整',m=>m.checks.faults.length||m.checks.pending.length],
       ['low','面板有差距',m=>m.checks.low.length],['skills','天赋未满',m=>m.unmaxed.length],
-      ['core','核心技能优先',m=>m.priority],['missing','资料待核对',m=>!m.complete||m.missingSkills.length]
+      ['core','核心技能优先',m=>m.priority],['bare','未佩戴圣遗物',m=>G.artifactGap(m.c)?.kind==='bare'],
+      ['partial','圣遗物未戴齐',m=>G.artifactGap(m.c)?.kind==='partial'],
+      ['missing','资料待核对',m=>m.c.issues.length||m.missingSkills.length||(!m.complete&&!G.artifactGap(m.c))]
     ]:mode==='teams'?[
       ['','四人已齐',()=>true],['ready','基础齐备',t=>t.ready===4&&!t.requirements.length],
       ['one','还差一位练度',t=>t.ready===3&&!t.requirements.length],['condition','命座待确认',t=>t.requirements.length]
@@ -276,7 +281,7 @@ window.createAccount = function({$, html:h, icon, normal, portrait, theme, relic
     if(!flags.some(f=>f[0]===scope))scope='';
     const help={
       training:'按「我的角色」当前所选玩法检查，默认用首套。圣遗物核对首选套装、沙杯冠主词条和强化等级，备选套装也可能适用。天赋按基础 10 级核对。部分角色标出优先升到 6 或 9 级的技能，无需全点满。',
-      teams:'只列出扫描中四人都在的图鉴队伍，同四人合并。基础齐备指角色、武器均达到 80 级且装备可估算，不代表伤害达标。仍需核对队伍说明中的命座与机制。',
+      teams:'只列出四名角色均已拥有的图鉴队伍，同四人合并。基础齐备指角色、武器均达到 80 级且装备可估算，不代表伤害达标。仍需核对队伍说明中的命座与机制。',
       advice:'先查符合推荐主词条的闲置 +20 圣遗物，再看培养一位角色能补齐哪些队。换件只比较当前玩法的面板下限，不拆已有两件或四件效果。各方案独立试算，可能推荐同一件，不代表实战伤害必然提高。'
     };
     const available=pair?pool.filter(t=>!t.members.some(m=>pair.members.some(other=>other.g.id===m.g.id))):pool;
@@ -308,8 +313,8 @@ window.createAccount = function({$, html:h, icon, normal, portrait, theme, relic
   function teamCard(t,i){
     const {choice}=t.entry;
     const mates=t.members.map(m=>'<div>'+imageFor(m.g)+'<b>'+h(m.g.name)+'</b><small class="'+(m.trained?'met':'low')+'">'+
-      (m.c.conflict?'待核对':m.c.level+' 级 · '+m.c.constellation+' 命')+'</small></div>').join('');
-    const begin=t.members.filter(m=>!m.trained).map(m=>m.g.name+' · '+(!m.complete?'核对装备':m.c.level<80?'提升角色等级':'提升武器等级'));
+      (m.c.conflict?'记录冲突':m.c.level+' 级 · '+m.c.constellation+' 命')+'</small></div>').join('');
+    const begin=t.members.filter(m=>!m.trained).map(m=>m.g.name+' · '+(!m.complete?(G.artifactGap(m.c)?.label||'核对装备'):m.c.level<80?'提升角色等级':'提升武器等级'));
     return '<article class="plan-card"><div class="plan-title"><strong>'+h(t.name)+'</strong><small>'+t.ready+' / 4 齐备</small></div><div class="plan-mates">'+mates+'</div>'+
       (begin.length||t.requirements.length?'<p class="low">'+h([...t.requirements,...begin].join('，'))+'</p>':'')+
       '<p>'+h(t.notes)+'</p><details><summary>操作与配装</summary><p>'+h(t.tip)+'</p>'+
@@ -330,8 +335,8 @@ window.createAccount = function({$, html:h, icon, normal, portrait, theme, relic
       '<button class="account-link" data-inspect="'+i+'">看面板 ›</button></div>'+
       (tags?'<div class="plan-skills">'+tags+'</div>':'')+
       (m.actions.length?'<p class="plan-action">'+h(m.actions.join('　·　'))+'</p>':'')+
-      next+'<p><b>圣遗物</b>　'+h(art)+'</p>'+
-      (deficits?'<p class="low">面板　'+h(deficits)+'</p>':!m.complete?'<p>资料不全，待核对游戏面板。</p>':'<p>可直接比较的属性没有低于下限，另看玩法条件。</p>')+
+      next+'<p>'+(G.artifactGap(c)?h(art):'<b>圣遗物</b>　'+h(art))+'</p>'+
+      (deficits?'<p class="low">面板　'+h(deficits)+'</p>':!m.complete?(G.artifactGap(c)?'<p>配齐装备后可比较毕业面板。</p>':'<p>请核对角色和武器记录。</p>'):'<p>可直接比较的属性没有低于下限，另看玩法条件。</p>')+
       (!m.trained&&need?'<p>其余三人基础齐备，可补 '+m.near.length+' 队。例　'+h(need.members.map(x=>x.g.name).join('、'))+'</p>':'')+
       '<div class="plan-actions"><button class="account-link" data-ownteams="'+i+'">可组 '+m.teams.length+' 队 ›</button>'+
       '<button class="account-link" data-fit="'+i+'">搭配五件 ›</button></div></article>';
@@ -339,8 +344,10 @@ window.createAccount = function({$, html:h, icon, normal, portrait, theme, relic
   function workspace(){
     if(reviewModes.includes(mode)){reviewView();return;}
     const people=mode==='characters';
-    const ready=people?[...state.roster.values()].filter(canEstimate).length:0;
-    const filters=people?[['','已导入'],['ready','可估算 · '+ready],['incomplete','待核对 · '+(state.roster.size-ready)],['absent','未收录到账号']]:[['','全部'],['worn','已装备'],['free','闲置']];
+    const groups=people?[...state.roster.values()].map(equipmentGroup):[];
+    const filters=people?[['','已拥有'],['ready','可估算'],['bare','未佩戴圣遗物'],['partial','圣遗物未戴齐'],['incomplete','装备待核对'],['absent','未拥有']]
+      .map(([key,label])=>[key,key&&key!=='absent'?label+' · '+groups.filter(x=>x===key).length:label])
+      :[['','全部'],['worn','已装备'],['free','闲置']];
     $('account-workspace').innerHTML='<div class="account-layout '+(people?'':'inventory')+'"><div class="account-browser">'+
       '<div class="account-filter"><input type="search" autocomplete="off" id="account-search" aria-label="搜索账号" placeholder="'+
       (people?'搜索角色或别名':'搜索装备、词条或角色')+'" value="'+h(query)+'"><select id="account-scope" aria-label="显示范围">'+filters.map(([k,v])=>option(k,v,k===scope)).join('')+
@@ -382,16 +389,16 @@ window.createAccount = function({$, html:h, icon, normal, portrait, theme, relic
     if(mode==='characters'){
       let rows=guides.filter(c=>matched.has(c.id)).map(c=>matched.get(c.id));
       rows.push(...[...state.roster.values()].filter(c=>!rows.includes(c)));
-      if(scope==='incomplete'||scope==='ready') rows=rows.filter(c=>canEstimate(c)===(scope==='ready'));
-      if(scope==='absent') rows=guides.filter(c=>!matched.has(c.id) && !(c.id.startsWith('traveler-')&&state.roster.has('Traveler'))).map(c=>({id:c.id,name:c.name}));
+      if(scope && scope!=='absent') rows=rows.filter(c=>equipmentGroup(c)===scope);
+      if(scope==='absent') rows=guides.filter(c=>!matched.has(c.id)).map(c=>({id:c.id,name:c.name}));
       list=rows.filter(c=>normal([c.name,c.key,c.id,charactersById.get(c.id)?.alias].join(' ')).includes(q));
       if(!list.includes(selected)) selected=list[0];
       $('account-list').innerHTML=list.map((c,i)=>{
         const guide=charactersById.get(c.id);
         return '<button data-person="'+i+'" aria-pressed="'+(selected===c)+'" style="'+theme(guide?.element)+'">'+
           (guide?'<img src="'+portrait(guide)+'" loading="lazy" alt="">':icon('users'))+'<span><strong>'+h(c.id==='manekin'?c.name:guide?.name||c.name)+'</strong><small>'+
-          (c.conflict?'角色记录待核对':c.key?c.level+' 级 · '+c.constellation+' 命':'未导入')+'</small></span>'+
-          (c.key?'<small>'+Object.keys(c.artifacts).length+'/5 件</small>':'')+'</button>';
+          (c.conflict?'角色记录冲突':c.key?c.level+' 级 · '+c.constellation+' 命':'未拥有')+'</small></span>'+
+          (c.key?'<small>'+(G.artifactGap(c)?.label||'5/5 件')+'</small>':'')+'</button>';
       }).join('') || '<p class="account-hint">没有符合条件的角色</p>';
     }else{
       list=state.data[mode].filter(x=>{
@@ -420,7 +427,7 @@ window.createAccount = function({$, html:h, icon, normal, portrait, theme, relic
       return h(s.name)+' '+n+'/'+s.pieces+' 件';
     }).join(' + ');
     return '<div class="personal-panel"><div class="personal-heading"><h3>毕业面板对比</h3>'+
-      '<span>'+(c.conflict?'角色记录待核对':c.level+' 级 · '+c.constellation+' 命')+'</span></div>'+
+      '<span>'+(c.conflict?'角色记录冲突':c.level+' 级 · '+c.constellation+' 命')+'</span></div>'+
       (c.conflict?'<p class="account-alert">扫描记录　'+c.records.slice(0,6).map(row=>row.level+' 级 · '+row.constellation+' 命').join(' ／ ')+'</p>':'')+
       '<p class="account-key">'+icon('gem')+' '+h(b.key)+'</p>'+
       (issues.length?'<p class="account-alert">'+h(issues.join('，'))+'。暂停估算，可在「我的账号」校准面板。</p>':'')+
@@ -446,10 +453,10 @@ window.createAccount = function({$, html:h, icon, normal, portrait, theme, relic
       pane.innerHTML='<div class="profile-body"><h2>'+h(c.name)+'</h2><p>暂未匹配到对应的图鉴资料。</p>'+picker(c)+'</div>';return;
     }
     const heading='<div class="profile-head" style="'+theme(guide.element)+'"><img alt="" src="'+portrait(guide)+'"><div><h2>'+h(c.id==='manekin'?c.name:guide.name)+'</h2><small>'+
-      (c.conflict?'重复记录 · 请核对游戏内数据':c.key?'天赋 · 普攻 '+(c.talent.auto??'—')+'　战技 '+(c.talent.skill??'—')+'　爆发 '+(c.talent.burst??'—'):'本次扫描中没有该角色')+'</small></div>'+
+      (c.conflict?'重复记录 · 请核对游戏内数据':c.key?'天赋 · 普攻 '+(c.talent.auto??'—')+'　战技 '+(c.talent.skill??'—')+'　爆发 '+(c.talent.burst??'—'):'未拥有')+'</small></div>'+
       button('guide','查看图鉴 ›')+'</div>';
     choices=index.get(guide.id);
-    if(!c.key){pane.innerHTML=heading+'<p class="account-hint">可能未拥有、未扫描或未识别，无法比较当前面板。</p>';return;}
+    if(!c.key){pane.innerHTML=heading+'<p class="account-hint">尚未拥有该角色，可查看图鉴中的推荐配装。</p>';return;}
     pane.innerHTML=heading+'<div class="profile-body">'+picker(c)+'<label class="play-label">玩法与阵容<select id="account-play">'+
       choices.map(({choice,gear},i)=>option(i,choice.build?gear.name:choice.name+' · '+gear.name,c.play===i)).join('')+
       '</select></label><div id="comparison"></div></div>';
@@ -461,19 +468,19 @@ window.createAccount = function({$, html:h, icon, normal, portrait, theme, relic
     const manual=manualFor(c);
     const {stats}=G.estimate(c,guide);
     const names=choice.members.map(id=>'<span class="'+(matched.has(id)?'':'team-missing')+'">'+
-      h(charactersById.get(id).name)+(matched.has(id)?'':' · 未导入')+'</span>').join('');
+      h(charactersById.get(id).name)+(matched.has(id)?'':' · 未拥有')+'</span>').join('');
     $('comparison').innerHTML='<div class="account-team">'+names+'</div>'+comparison(c,guide,b)+
       '<details id="calibrate"><summary>按游戏面板校准</summary><p class="account-caption">填写无队伍增益时的游戏数值。百分比直接填数字，例如 68.5。留空会恢复估算，校准值随角色保留到下次导入。</p>'+
       '<form id="calibration"><div class="cal-fields">'+G.editable.map((k,i)=>'<label>'+k+(G.percent.has(k)?' (%)':'')+
-      '<input type="number" inputmode="decimal" step="0.1" min="0" max="'+(G.percent.has(k)?1000:999999)+'" name="stat'+i+'" value="'+(manual[k]??'')+'" placeholder="'+(stats[k]??'未读取')+'"></label>').join('')+
+      '<input type="number" inputmode="decimal" step="0.1" min="0" max="'+(G.percent.has(k)?1000:999999)+'" name="stat'+i+'" value="'+(manual[k]??'')+'" placeholder="'+(stats[k]??'手动填写')+'"></label>').join('')+
       '</div><div class="account-controls">'+button('reset-stats','恢复估算')+'<button class="account-main">保存校准</button></div></form></details>'+
-      '<div class="personal-heading"><h3>已装备圣遗物</h3><span>'+Object.keys(c.artifacts).length+' / 5 件</span></div>'+
+      '<div class="personal-heading"><h3>圣遗物</h3><span>'+Object.keys(c.artifacts).length+' / 5 件</span></div>'+
       '<p class="account-caption">推荐副词条　'+h(b.priority)+'</p>'+
-      Object.entries(G.slots).map(([k,name])=>{
+      (G.artifactGap(c)?.kind==='bare'?'<p class="account-caption">未佩戴圣遗物</p>':Object.entries(G.slots).map(([k,name])=>{
         const item=c.artifacts[k];
         if(c.duplicates.has(k)) return '<div class="account-item">'+name+'归属冲突，见圣遗物列表</div>';
-        return item?artifactLine(item,true):'<div class="account-item">'+icon('flower')+name+' · 未读取</div>';
-      }).join('');
+        return item?artifactLine(item,true):'<div class="account-item">'+icon('flower')+name+' · 未佩戴</div>';
+      }).join(''));
   }
   function saveManual(manual){
     const next={...state,manual:{...state.manual,[selected.key]:manual}};
@@ -562,14 +569,17 @@ window.createAccount = function({$, html:h, icon, normal, portrait, theme, relic
   function status(guide,b){
     if(!state)return null;
     const c=matched.get(guide.id);
-    if(!c)return {kind:'absent',label:'未导入'};
+    if(!c)return {kind:'absent',label:'未拥有'};
     const {stats,issues}=G.estimate(c,guide);
     const manual=manualFor(c);
     const rows=b.stats.map(pair=>G.compare(pair,stats,manual,c)).filter(r=>r.status!=='不适用');
     const info={owned:true,level:c.level,cons:c.conflict?'命座待核对':c.constellation+' 命',conflict:c.conflict};
-    if(c.conflict || issues.length || !rows.length)return {...info,kind:'pending',label:'待核对'};
+    if(c.conflict||c.duplicates.size)return {...info,kind:'pending',label:'记录冲突'};
+    const gap=G.artifactGap(c);
+    if(gap)return {...info,...gap};
+    if(issues.length||!rows.length)return {...info,kind:'pending',label:!c.weapon?'缺武器记录':'待核对'};
     if(rows.some(r=>r.tone==='low'))return {...info,kind:'low',label:'未毕业'};
-    if(rows.some(r=>!r.tone))return {...info,kind:'pending',label:'待核对'};
+    if(rows.some(r=>!r.tone))return {...info,kind:'pending',label:'需看实战条件'};
     return {...info,kind:'met',label:'面板毕业'};
   }
   function focus(guide,choice,ref,view){
