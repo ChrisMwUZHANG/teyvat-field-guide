@@ -338,7 +338,7 @@
       '<div class="guide-note">' + icon('info') + '<div><strong>面板适用条件</strong><p>' + html(b.note) + '</p></div></div>';
   }
   function weaponPanel(b) {
-    return '<div class="weapon-columns">' + [4,5].map((rarity) =>
+    return '<div class="weapon-columns">' + [5,4].map((rarity) =>
       '<section class="weapon-column rarity-' + rarity + '">' + sectionTitle((rarity === 4 ? '四星' : '五星') + '武器') +
       b['weapon' + rarity].map((name) => {
         const w = atlas.weapons[name];
