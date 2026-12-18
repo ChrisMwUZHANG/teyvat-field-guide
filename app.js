@@ -100,7 +100,7 @@
     return [c.id, entries];
   }));
   const pinyin = new Intl.Collator('zh-CN-u-co-pinyin');
-  function filtered(params, sortOrder) {
+  function filtered(params, sortOrder,personalize=false) {
     const element = params.get('e');
     const rarity = params.get('r');
     const weapon = params.get('w');
@@ -115,12 +115,14 @@
       if (element && c.element !== '共鸣' && c.element !== element) continue;
       if (rarity && c.rarity !== Number(rarity)) continue;
       if (weapon && c.weapon !== weapon) continue;
-      const match = index.get(c.id).find(({ gear, text }) => {
+      const entries=index.get(c.id);
+      const preferred=personalize && entries[account.play(c.id)];
+      const match = (preferred?[preferred,...entries]:entries).find(({ gear, text }) => {
         if (role && !gear.roles.includes(role)) return false;
         if (c.element === '共鸣' && element && gear.resonance && gear.resonance !== element) return false;
         return tokens.every((token) => text.includes(token));
       });
-      if (match) result.push({ c, ...match });
+      if (match) result.push({ c, ...match,profile:personalize?account.status(c,match.gear):null });
     }
     return result.sort(({ c: a }, { c: b }) => {
       if (a.rarity !== b.rarity) return b.rarity - a.rarity;
@@ -159,7 +161,35 @@
     const date = html(value);
     return '<time datetime="' + date + '">' + date + '</time>';
   }
-  function card({ c, choice, ref, gear:b }, priority) {
+  function cardProfile(p){
+    if(!p)return '';
+    if(!p.owned)return '<span class="card-profile absent">未导入</span>';
+    if(p.conflict)return '<span class="card-profile"><span>已拥有</span><strong class="pending">命座待核对</strong></span>';
+    return '<span class="card-profile"><span>已拥有 · <b>'+p.cons+'</b></span><strong class="'+p.kind+'">'+p.label+'</strong></span>';
+  }
+  function guideProfile(c,b){
+    const p=account.status(c,b);
+    if(!p?.owned)return '';
+    return '<div class="guide-profile"><div><b>已拥有</b> '+(p.conflict?'':p.level+' 级 · ')+p.cons+'　<strong class="'+p.kind+'">'+p.label+'</strong></div>'+
+      '<div><button class="account-link" data-profile="characters">我的角色 ›</button><button class="account-link" data-profile="advice">搭配五件 ›</button></div></div>';
+  }
+  function profileFilters(params){
+    const box=$('profile-filters');
+    box.hidden=!account.hasData();
+    if(box.hidden){box.replaceChildren();return;}
+    const types=[['','全部'],['owned','已拥有'],['met','面板毕业'],['low','未毕业'],['pending','待核对'],['absent','未导入']];
+    const selected=params.get('own')||'';
+    const options=types.map(([k,label])=>{
+      const passes=p=>!k||(k==='owned'?p.owned:p.kind===k);
+      return {k,label,passes,n:matches.filter(x=>passes(x.profile)).length};
+    });
+    box.innerHTML='<div class="profile-tabs" role="group" aria-label="账号筛选">'+options.map(({k,label,n})=>
+      '<button type="button" data-own="'+k+'" aria-pressed="'+(k===selected)+'">'+label+' <b>'+n+'</b></button>').join('')+
+      '</div><small>按卡片玩法的静态面板下限判断。缺装备、扫描冲突或条件不明时需核对，未导入不代表未拥有。</small>';
+    const filter=options.find(o=>o.k===selected);
+    if(filter)matches=matches.filter(x=>filter.passes(x.profile));
+  }
+  function card({ c, choice, ref, gear:b,profile }, priority) {
     const set = mainSets(b)[0];
     const art = c.art ? 'assets/art/' + c.art + '.webp' : portrait(c);
     const type = c.art ? '' : ' is-icon';
@@ -168,13 +198,13 @@
       releaseTime(c.released) + '</span>' : '';
     return '<article class="card" data-id="' + c.id + '" style="' + theme(c.element) + '">' +
       '<button class="card-open" type="button" data-open="' + c.id + '" data-build="' + html(ref) +
-      '" data-lineup="' + (choice.build ? '' : html(choice.id)) + '" aria-label="查看' + html(c.name + '的' + b.name + '配装') +
+      '" data-lineup="' + (choice.build ? '' : html(choice.id)) + '" aria-label="查看' + html(c.name + '的' + b.name + '配装'+(profile?.owned?'，已拥有，'+profile.cons+'，'+profile.label:profile?'，未导入':'')) +
       '"' + (dateRow ? ' aria-describedby="' + dateId + '"' : '') + '>' +
       '<span class="card-visual">' + elementImage(c.element, 'card-watermark') +
       '<img class="card-art' + type + '" src="' + art + '" alt="" loading="' + (priority ? 'eager' : 'lazy') + '" decoding="async">' +
       '<span class="element-medal" title="' + c.element + '">' + elementImage(c.element) + '</span>' +
       '<span class="card-name-block">' + stars(c.rarity) + '<span class="card-name">' + html(c.name) + '</span></span></span>' +
-      '<span class="card-body"><span class="card-meta"><span class="role">' + html(b.roles[0]) + '</span><span class="sep"></span><span>' +
+      '<span class="card-body">'+cardProfile(profile)+'<span class="card-meta"><span class="role">' + html(b.roles[0]) + '</span><span class="sep"></span><span>' +
       (c.element === '共鸣' ? '共鸣' : c.element) + ' · ' + c.weapon + '</span></span>' +
       '<span class="card-set">' + relicImage(set.name) + '<span>' + html(b.set) + '</span></span>' +
       '<span class="card-key"><span class="key-label">关键词条</span><span class="key-value">' + html(b.key) + '</span></span>' +
@@ -195,7 +225,7 @@
     open:(entry,trigger,tab='panel')=>openGuide(entry.c.id,entry.ref,trigger,entry.choice.build?null:entry.choice.id,tab) });
   function drawCatalog(params) {
     const favorites = params.get('f') === '1';
-    const active = ['q', 'e', 'r', 'w', 'p'].some((k) => params.get(k));
+    const active = ['own','q', 'e', 'r', 'w', 'p'].some((k) => params.get(k));
     const personal = params.has('account');
     $('account').hidden = !personal;
     $('public-guide').hidden = personal;
@@ -221,7 +251,8 @@
       button.classList.toggle('selected', selected);
       button.setAttribute('aria-pressed', String(selected));
     });
-    matches = filtered(params, sortOrder);
+    matches = filtered(params, sortOrder,true);
+    profileFilters(params);
     $('result-count').textContent = matches.length + ' 份';
     drawCards();
     $('empty').hidden = matches.length !== 0;
@@ -257,10 +288,10 @@
     }
     notice(saved.has(id) ? '已收藏 ' + c.name + (persisted ? '' : '（本次浏览）') : '已取消收藏 ' + c.name);
   }
-  function resetFilters() { setParams({ q:null, e:null, r:null, w:null, p:null }); }
+  function resetFilters() { setParams({ own:null, q:null, e:null, r:null, w:null, p:null }); }
   function navigate(savedOnly) {
     limit = pageSize;
-    setParams({ account:null, f:savedOnly ? '1' : null, q:null, e:null, r:null, w:null, p:null, c:null, b:null, t:null, l:null });
+    setParams({ account:null, f:savedOnly ? '1' : null, own:null, q:null, e:null, r:null, w:null, p:null, c:null, b:null, t:null, l:null });
     window.scrollTo(0,0);
   }
 
@@ -549,7 +580,7 @@
       ? guideReference('祈愿记录更新于 ' + atlas.wishes.updated, atlas.wishes.source, '查看历期祈愿')
       : guideReference('资料版本 ' + (c.guideVersion || atlas.meta.baseline), b.sources?.[tab] || (tab === 'cons' ? c.constellationSource : c.source),
         tab === 'cons' ? '查看命座参考资料' : '查看角色参考资料');
-    panel.innerHTML = render[tab]() + (tab === 'team' ? '' : reference);
+    panel.innerHTML = guideProfile(c,b) + render[tab]() + (tab === 'team' ? '' : reference);
     panel.setAttribute('aria-labelledby','tab-' + tab);
     panel.scrollTop = 0;
     if (!dialog.open) dialog.showModal();
@@ -558,7 +589,7 @@
   }
   function sync() {
     const params = route();
-    const fields = ['account','f','q','e','r','w','p','s'];
+    const fields = ['account','f','q','e','r','w','p','s','own'];
     const filterKey = JSON.stringify(fields.map((key) => params.get(key)));
     if (filterKey !== lastFilterKey) {
       limit = pageSize;
@@ -614,17 +645,33 @@
     const firstNew = limit; limit += pageSize; drawCards();
     if (event.detail === 0) $('cards').querySelectorAll('.card-open')[firstNew]?.focus();
   });
+  $('profile-filters').addEventListener('click',event=>{
+    const control=event.target.closest('[data-own]');
+    if(control)setParams({own:control.dataset.own});
+  });
   $('cards').addEventListener('click', (event) => {
     const bookmark = event.target.closest('[data-save]');
     if (bookmark) { toggleSave(bookmark.dataset.save); return; }
     const button = event.target.closest('[data-open]');
-    if (button) openGuide(button.dataset.open, button.dataset.build, button, button.dataset.lineup);
+    if (button) openGuide(button.dataset.open, button.dataset.build, button, button.dataset.lineup,
+      button.querySelector('.card-profile:not(.absent)')?'panel':null);
   });
   $('featured-open').addEventListener('click', (event) => openGuide('venti',0,event.currentTarget));
   $('detail-dialog').addEventListener('click', (event) => {
     if (event.target.closest('[data-close]')) { closeGuide(); return; }
     const button = event.target.closest('button');
     if (!button) return;
+    if(button.dataset.profile){
+      const {c,choice,ref}=guideState(route());
+      const view=button.dataset.profile;
+      if(!account.focus(c,choice,ref,view))return;
+      history.pushState({atlasSession:sessionId,depth:0},'',location.pathname+location.search+'#account');
+      lastFilterKey=null;
+      sync();
+      if(view==='characters')$('account-list').querySelector('[aria-pressed=true]')?.scrollIntoView({block:'nearest',inline:'nearest'});
+      $(view==='advice'?'fit-panel':'account-detail').scrollIntoView({block:'start'});
+      return;
+    }
     if (button.dataset.play !== undefined) {
       setParams({ b:button.dataset.play === '0' ? null : button.dataset.play });
       $('detail-inner').querySelector('[data-play="' + button.dataset.play + '"]')?.focus({preventScroll:true});
@@ -667,7 +714,7 @@
   });
   window.addEventListener('hashchange', sync);
   window.addEventListener('storage', (event) => {
-    if (event.key === account.storageKey || event.key === null) { account.reload(); sync(); }
+    if (event.key === account.storageKey || event.key === null) { account.reload(); lastFilterKey=null;sync(); }
     if (event.key === bookmarkKey || event.key === null) {
       saved = readSaved(); drawCatalog(route()); activeGuide = ''; sync();
     }

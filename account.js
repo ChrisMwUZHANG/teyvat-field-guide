@@ -525,8 +525,30 @@ window.createAccount = function({$, html:h, icon, normal, portrait, theme, relic
     if(action==='reset-stats')saveManual({});
     if(action==='guide')open({...choices[selected.play||0],c:charactersById.get(selected.id)},btn);
   });
+  function status(guide,b){
+    if(!state)return null;
+    const c=matched.get(guide.id);
+    if(!c)return {kind:'absent',label:'未导入'};
+    const {stats,issues}=G.estimate(c,guide);
+    const manual=manualFor(c);
+    const rows=b.stats.map(pair=>G.compare(pair,stats,manual,c)).filter(r=>r.status!=='不适用');
+    const info={owned:true,level:c.level,cons:c.conflict?'命座待核对':c.constellation+' 命',conflict:c.conflict};
+    if(c.conflict || issues.length || !rows.length)return {...info,kind:'pending',label:'待核对'};
+    if(rows.some(r=>r.tone==='low'))return {...info,kind:'low',label:'未毕业'};
+    if(rows.some(r=>!r.tone))return {...info,kind:'pending',label:'待核对'};
+    return {...info,kind:'met',label:'面板毕业'};
+  }
+  function focus(guide,choice,ref,view){
+    const c=matched.get(guide.id);
+    if(!c)return false;
+    selected=c;
+    const i=index.get(c.id).findIndex(e=>e.choice.id===choice.id&&e.ref===ref);
+    selected.play=Math.max(0,i);
+    mode=view;query='';scope='';pair=null;limit=view==='characters'?state.roster.size:18;
+    return true;
+  }
   reload();
-  return {show,reload,storageKey,panel(guide,b){
+  return {show,reload,storageKey,status,focus,hasData:()=>!!state,play:id=>matched.get(id)?.play,panel(guide,b){
     const c=matched.get(guide.id);
     return c?comparison(selected?.id===guide.id && selected.key ? selected : c,guide,b,true):'';
   }};
