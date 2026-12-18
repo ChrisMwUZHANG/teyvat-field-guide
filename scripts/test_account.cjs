@@ -157,3 +157,16 @@ async function testLoadout(){
   console.log('Five-slot optimization and exhaustive reference tests passed.');
 }
 testLoadout().catch(e=>{console.error(e);process.exitCode=1;});
+
+// Public snapshot uses only normalized guide data, never scanner metadata or arbitrary identifiers.
+const prepare=require('./prepare_profile.cjs');
+const exported=prepare({...input,account:'ignore-me',characters:input.characters.map(c=>({...c,nickname:'ignore-me'}))});
+assert(!JSON.stringify(exported).includes('ignore-me'));
+assert(!('lock' in exported.artifacts[0]));
+assert.throws(()=>prepare({...input,weapons:[{...weapon,location:'unverified-owner'}]}));
+assert.throws(()=>prepare({...input,characters:[character('unverified-name')]}));
+require('../data/profile.js');
+const published=TeyvatGood.parse(TEYVAT_PROFILE.data);
+assert.deepEqual(prepare(TEYVAT_PROFILE.data),TEYVAT_PROFILE.data);
+assert(published.roster.size>0);
+console.log('Published snapshot validated',published.roster.size,published.data.weapons.length,published.data.artifacts.length);

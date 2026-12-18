@@ -222,7 +222,6 @@
   }
   const account = window.createAccount({ $, html, icon, normal, portrait, theme, relicImage, mainSets,
     guides:filtered(new URLSearchParams(),defaultSort).map(entry=>entry.c), charactersById, index,
-    onRestore:()=>{setParams({account:null,own:'owned'});window.scrollTo(0,0);notice('已导入这台设备');},
     open:(entry,trigger,tab='panel')=>openGuide(entry.c.id,entry.ref,trigger,entry.choice.build?null:entry.choice.id,tab) });
   function drawCatalog(params) {
     const favorites = params.get('f') === '1';
@@ -591,11 +590,9 @@
   function sync() {
     const params = route();
     if(params.has('restore')){
-      const token=params.get('restore');
-      history.replaceState({atlasSession:sessionId,depth:0},'',location.pathname+location.search+'#account');
-      sync();
-      account.restore(token);
-      return;
+      // Old mobile links now open the published roster without keeping the fragment token.
+      history.replaceState({atlasSession:sessionId,depth:0},'',location.pathname+'#own=owned');
+      return sync();
     }
     const fields = ['account','f','q','e','r','w','p','s','own'];
     const filterKey = JSON.stringify(fields.map((key) => params.get(key)));
