@@ -148,8 +148,22 @@ window.createAccount = function({$, html:h, icon, normal, portrait, theme, relic
     return '<div class="account-item">'+picture+'<div><strong>'+h(name)+' · '+G.slots[a.slotKey]+'</strong> <small>'+a.rarity+'★ +'+a.level+'</small><div>'+main+'</div>'+
       (subs?'<small>'+subs+'</small>':'')+'</div>'+(detail?'':owner(a))+'</div>';
   }
+  function wearer(item) {
+    const person=state.roster.get(item.location);
+    const spec=G.lookup(T.characters,item.location);
+    const guide=charactersById.get(person?.id || spec?.guide);
+    const name=guide?.id==='manekin'?spec.name:guide?.name || spec?.name || item.location;
+    return {person,guide,name};
+  }
   function owner(item) {
-    return '<span class="item-owner">'+h(item.location?(state.roster.get(item.location)?.name||item.location):'闲置')+'</span>';
+    if(!item.location) return '<span class="item-owner owner-free">闲置</span>';
+    const {person,guide,name}=wearer(item);
+    const uncertain=!guide || person?.duplicates.has(item.slotKey || 'weapon');
+    const label=h(name+(uncertain?' · 待核对':''));
+    return '<button type="button" class="item-owner owner-portrait" style="'+theme(guide?.element)+
+      '" aria-label="装备者：'+label+'" data-wearer="'+label+'">'+
+      (guide?'<img src="'+portrait(guide)+'" alt="" loading="lazy">':icon('users'))+
+      (uncertain?'<span aria-hidden="true">?</span>':'')+'</button>';
   }
   function weaponLine(w){
     const name=weaponName(w), item=G.lookup(window.TEYVAT_ATLAS.weapons,name);
@@ -176,7 +190,8 @@ window.createAccount = function({$, html:h, icon, normal, portrait, theme, relic
       list=state.data[mode].filter(x=>{
         if(scope==='free'&&x.location || scope==='worn'&&!x.location) return false;
         const terms=mode==='weapons'?weaponName(x):[setName(x),G.slots[x.slotKey],G.props[x.mainStatKey][1],...x.substats.map(s=>G.props[s.key][1])].join(' ');
-        return normal(terms+' '+(state.roster.get(x.location)?.name||'')).includes(q);
+        const {name,guide}=wearer(x);
+        return normal([terms,name,guide?.alias,x.location].join(' ')).includes(q);
       });
       $('account-list').innerHTML='<div class="item-grid">'+list.slice(0,limit).map(x=>mode==='weapons'?weaponLine(x):artifactLine(x)).join('')+
         '</div><div class="account-hint">显示 '+Math.min(limit,list.length)+' / '+list.length+' 件 '+(limit<list.length?button('more','查看更多'):'')+'</div>';
@@ -292,6 +307,10 @@ window.createAccount = function({$, html:h, icon, normal, portrait, theme, relic
   $('account').addEventListener('click',e=>{
     const btn=e.target.closest('button');
     if(!btn)return;
+    if(btn.hasAttribute('data-wearer')){
+      btn.focus({preventScroll:true});
+      return;
+    }
     const {action,view,person}=btn.dataset;
     if(action==='import') $('account-file').click();
     if(action==='clear'){

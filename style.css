@@ -454,7 +454,15 @@ button.team-mate:hover{border-color:var(--gold)}
 .account-item strong{color:var(--text)}
 .account-item img,.account-item>.icon{width:46px;height:46px;flex-shrink:0;border-radius:8px;background:#111b29}
 .account-item>.icon{padding:10px;color:var(--gold)}
-.item-owner{margin-left:auto;font-size:.82rem;color:var(--gold);min-width:44px}
+.item-owner{margin-left:auto;flex:0 0 40px;text-align:center}
+.owner-free{font-size:.78rem;color:var(--subtle);white-space:nowrap}
+.owner-portrait{display:grid;place-items:center;position:relative;width:40px;height:40px;padding:0;border-radius:50%;color:var(--muted);background:linear-gradient(145deg,rgba(var(--rgb),.38),#131c28);border:1px solid rgba(var(--pale),.54)}
+.account-item .owner-portrait img{width:100%;height:100%;min-width:0;border-radius:50%;background:transparent}
+.owner-portrait span{position:absolute;bottom:-2px;right:-2px;background:var(--gold);color:var(--bg);border-radius:50%;width:15px;height:15px;font-size:.7rem;font-weight:bold}
+.owner-portrait:hover,.owner-portrait:focus{border-color:var(--gold-light)}
+.owner-portrait::after{content:attr(data-wearer);display:none;position:absolute;top:50%;right:calc(100% + 8px);transform:translateY(-50%);z-index:2;padding:5px 10px;border-radius:6px;background:#0c1421;border:1px solid #536175;color:var(--text);font-size:.82rem;width:max-content;max-width:min(180px,54vw);box-shadow:0 4px 12px #09111c77;pointer-events:none}
+.owner-portrait:focus::after{display:block}
+@media(hover:hover){.owner-portrait:hover::after{display:block}}
 @media(max-width:820px){
  .account-layout{grid-template-columns:1fr;gap:14px}
  .account-steps{gap:20px;grid-template-columns:1fr}
