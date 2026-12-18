@@ -29,10 +29,12 @@ jobs:
         if: steps.branch.outputs.current == 'true'
         run: |
           node --check app.js
+          node --check account.js
+          node scripts/test_account.cjs
           python3 -m unittest discover -s scripts -p 'test_*.py'
           python3 scripts/atlas_data.py
           mkdir "$RUNNER_TEMP/site"
-          cp -R index.html app.js style.css data assets licenses "$RUNNER_TEMP/site/"
+          cp -R index.html app.js account.js good.js style.css data assets licenses "$RUNNER_TEMP/site/"
           python3 scripts/version_assets.py "$RUNNER_TEMP/site"
           git rev-parse HEAD > "$RUNNER_TEMP/site/revision.txt"
       - uses: actions/upload-pages-artifact@v5.0.0

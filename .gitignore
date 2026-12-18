@@ -1,3 +1,8 @@
 .DS_Store
 ._*
 __pycache__/
+
+# Personal scanner exports
+GOODv3*.json
+good_export_*.json
+genshin_export_*.json

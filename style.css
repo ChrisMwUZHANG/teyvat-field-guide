@@ -366,3 +366,128 @@ button.team-mate:hover{border-color:var(--gold)}
 
 .detail-title small{font:400 .76rem/1.5 var(--sans);letter-spacing:0;color:var(--subtle);margin-left:auto}
 @media(max-width:600px){.close-btn{min-width:39px;min-height:39px}}
+
+/* Local traveler profiles */
+#account {padding:32px 0 48px;min-height:70vh}
+.account-head,.personal-heading,.profile-head,.account-controls,.account-counts,#account-actions,.account-switch,.account-filter,.account-team{display:flex;align-items:center;gap:12px}
+.account-head,.personal-heading,.account-counts{justify-content:space-between}
+.account-head{margin-bottom:24px;flex-wrap:wrap}
+.account-head h1,#account h2,#account h3,.personal-heading h3{font-family:var(--serif);margin:0;color:#f8f2e7}
+.account-head h1{font-size:clamp(1.8rem,3vw,2.5rem);line-height:1.32;letter-spacing:.06em}
+#account-meta,.account-steps p,.account-privacy,.account-caption,.account-hint,.personal-heading span,#account small,.personal-loadout small{color:var(--muted);font-size:.86rem;line-height:1.7}
+#account-meta{margin:7px 0 0;font-size:.94rem}
+.account-intro{position:relative;isolation:isolate;border-radius:16px;padding:16px;border:1px solid #5a5d56;background:linear-gradient(90deg,#111e30b8,#1221347a,#111e30bc),url('assets/mondstadt.webp') center 52%/cover}
+.account-drop{display:flex;align-items:center;flex-direction:column;justify-content:center;border:1px dashed #ddc79888;border-radius:10px;text-align:center;padding:36px 16px;background:radial-gradient(ellipse at center,#0e1929e8,#101b2b9c 57%,#111d2a5c)}
+.dragging{outline:2px dashed var(--gold);outline-offset:5px;border-radius:15px}
+.drop-emblem{width:66px;height:66px;display:grid;place-items:center;color:var(--gold-light);border:1px solid #cfba9266;border-radius:50%;margin:0 0 15px;box-shadow:0 0 0 6px #e6cb9010}
+.drop-emblem .icon{width:43px;height:43px}
+.account-drop h2{letter-spacing:.04em;font-size:1.6rem}
+.account-drop p{margin:7px 0 21px;color:#d5dfe9;font-size:.95rem}
+#account .account-drop small{margin-top:11px;color:#cfdae4;font-size:.8rem}
+.account-main{padding:10px 22px;display:inline-flex;align-items:center;justify-content:center;gap:9px;background:linear-gradient(100deg,#efd9b0,#ddbe8a);color:#192130;font-weight:650;border-radius:7px;box-shadow:0 3px 10px #1119}
+.account-main:hover{filter:brightness(1.09)}
+.account-link{color:var(--gold);font-size:.88rem;line-height:1.5;padding:5px 0;white-space:nowrap}
+.account-link:hover{text-decoration:underline}
+#account-actions{gap:20px}
+#account-actions .account-link{color:var(--muted)}
+.account-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:4%;padding:30px 0;border-bottom:1px solid var(--edge)}
+.account-steps>div{display:flex;gap:14px}
+.account-steps .icon{color:var(--gold);width:24px;height:24px}
+.account-steps h3{font-size:1.02rem}
+.account-steps p,.account-caption{margin:6px 0}
+.account-privacy{text-align:center;margin-top:20px}
+#account-message,.account-warnings,.account-alert{padding:10px 15px;border-radius:7px;color:#f3ce99;background:#d2a36514;font-size:.88rem;margin-bottom:14px;overflow-wrap:anywhere}
+#account summary,#import-dialog summary{cursor:pointer}
+#import-dialog{width:min(470px,93vw);padding:24px}
+#import-dialog p{color:var(--muted);overflow-wrap:anywhere}
+.account-controls{justify-content:flex-end;margin-top:18px}
+.account-counts{background:var(--bg);padding:15px 12px;border-radius:9px;font-size:.9rem;margin-bottom:15px;flex-wrap:wrap}
+.account-counts b,.account-switch b{color:var(--gold-light);font-variant-numeric:tabular-nums}
+.account-switch{border-bottom:1px solid var(--edge);margin-bottom:20px;gap:30px}
+.account-switch button{color:var(--muted);border-bottom:2px solid transparent;padding:8px 0 13px;font-size:1rem}
+.account-switch b{margin-left:5px;font-size:.91em}
+.account-switch button[aria-pressed=true]{border-color:var(--gold);color:var(--gold-light)}
+.account-layout{display:grid;grid-template-columns:minmax(270px,28%) minmax(0,1fr);gap:22px;align-items:start}
+.account-browser,#account-detail{border:1px solid var(--edge);background:var(--surface);border-radius:13px;min-width:0;overflow:hidden}
+.account-filter{padding:12px;gap:7px}
+#account input:not([type=file]),#account select{border:1px solid #39475a;background:#111c2c;border-radius:7px;padding:9px;min-width:0;max-width:100%;font-size:.9rem;color:var(--text)}
+#account-search{flex:1;width:0}
+#account #account-scope{width:40%;max-width:158px;font-size:.84rem}
+.account-layout:not(.inventory) #account-list{max-height:72vh;overflow:auto;scrollbar-width:thin}
+#account-list [data-person]{display:flex;align-items:center;text-align:left;gap:12px;width:100%;padding:11px 14px;border-top:1px solid var(--edge);border-left:3px solid transparent;overflow-wrap:anywhere}
+#account-list [data-person]:hover,#account-list [data-person][aria-pressed=true]{border-left-color:rgb(var(--pale));background:linear-gradient(105deg,rgba(var(--rgb),.21),rgba(var(--rgb),.04))}
+#account-list [data-person] img,.profile-head img{width:46px;height:46px;border-radius:50%;background:rgba(var(--rgb),.18);border:1px solid rgba(var(--pale),.4)}
+#account-list [data-person] strong{display:block}
+#account-list [data-person]>small{margin-left:auto;white-space:nowrap;font-size:.77rem}
+.account-hint{padding:12px;text-align:center}
+.profile-head{background:linear-gradient(105deg,rgba(var(--rgb),.24),transparent);border-bottom:1px solid var(--edge);padding:20px 24px}
+.profile-head img{width:64px;height:64px}
+.profile-head button{margin-left:auto}
+.profile-body{padding:18px 24px 25px}
+.profile-body label,#account-detail>label{display:flex;align-items:center;gap:14px;color:var(--muted);font-size:.9rem}
+.profile-body label+label{margin-top:10px}
+.profile-body select{flex:1;text-overflow:ellipsis}
+.account-team{flex-wrap:wrap;gap:6px 15px;color:var(--gold-light);font-size:.86rem;margin:12px 0}
+.team-missing{color:var(--subtle)}
+.personal-heading{margin:20px 0 9px}
+.personal-heading h3{font-size:1.13rem}
+.account-key{color:var(--gold);font-size:.9rem;margin:4px 0 12px}
+.compare{width:100%;border-spacing:0;font-size:.91rem;table-layout:fixed;font-variant-numeric:tabular-nums}
+.compare th,.compare td{border-bottom:1px solid var(--edge);padding:12px 8px;overflow-wrap:anywhere;text-align:right}
+.compare th{text-align:left;font-weight:500}
+.compare thead th{font-size:.84rem;color:var(--muted);background:#111b29;text-align:right}
+.compare thead th:first-child{text-align:left;width:28%}
+.compare td:nth-child(2){font-weight:650}
+.compare td:nth-child(3){color:#c3cede}
+.met{color:#86ddbe}.low{color:#ffb596}.high{color:#a5cef8}
+.personal-notes,.personal-loadout{font-size:.88rem;margin:14px 0;color:#cbd5e0;line-height:1.72}
+.personal-notes{padding:12px 15px;border-left:2px solid #877352;background:#e5c48a09}
+.personal-notes strong,.personal-loadout strong{color:var(--gold-light);margin-right:4px}
+.personal-loadout{display:grid;grid-template-columns:1fr 1fr;gap:14px;overflow-wrap:anywhere}
+#calibrate{border-block:1px solid var(--edge);margin:14px 0;padding:13px 0}
+#calibrate summary{color:var(--gold);font-size:.92rem}
+.cal-fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(128px,1fr));gap:12px}
+#calibrate .cal-fields label{display:grid;margin:0;gap:5px;font-size:.8rem}
+.inventory{display:block}
+.item-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(360px,100%),1fr));column-gap:24px;padding:0 16px}
+.account-item{display:flex;align-items:center;gap:13px;border-top:1px solid var(--edge);padding:13px 0;color:#cdd6e0;font-size:.9rem;overflow-wrap:anywhere}
+.account-item strong{color:var(--text)}
+.account-item img,.account-item>.icon{width:46px;height:46px;flex-shrink:0;border-radius:8px;background:#111b29}
+.account-item>.icon{padding:10px;color:var(--gold)}
+.item-owner{margin-left:auto;font-size:.82rem;color:var(--gold);min-width:44px}
+@media(max-width:820px){
+ .account-layout{grid-template-columns:1fr;gap:14px}
+ .account-steps{gap:20px;grid-template-columns:1fr}
+ .account-layout:not(.inventory) #account-list{display:flex;max-height:none;overflow:auto}
+ #account-list [data-person]{width:auto;flex-shrink:0;white-space:nowrap;padding:10px;gap:8px}
+ #account-list [data-person]>small{display:none}
+ #account-list [data-person] img{width:39px;height:39px}
+ .main-nav{gap:15px}.primary-nav{gap:13px}.nav-item{white-space:nowrap}
+ .about-open span{display:none}
+}
+@media(max-width:630px){
+ .brand small,.nav-item .icon,.saved-count{display:none!important}
+ .main-nav{gap:9px}.primary-nav{margin-left:auto;gap:10px}
+ .about-open{min-width:20px;margin:0}.nav-item{padding-inline:0;font-size:.8rem}
+ .brand strong{font-size:.92rem}
+ #account{padding:19px 0 26px}
+ .account-head{margin-bottom:17px}
+ .account-intro{padding:8px}.account-drop{padding:26px 12px}.account-drop h2{font-size:1.3rem}
+ .account-drop p,#account-meta{font-size:.87rem}.account-steps{padding:22px 4px}
+ .account-head .overline{font-size:.65rem}
+ .account-switch{gap:15px;justify-content:space-between;margin-bottom:13px}
+ .account-switch button{font-size:.87rem}.account-switch b{margin-left:1px}
+ .profile-head,.profile-body{padding:13px}.profile-head img{width:45px;height:45px}
+ .profile-head h2{font-size:1.1rem}.profile-head .account-link{font-size:.76rem}
+ #account .profile-head small{font-size:.72rem}
+ .account-team,.account-caption,.personal-notes,#account .account-item small,.personal-loadout small{font-size:.78rem}
+ .personal-loadout{grid-template-columns:1fr;gap:8px}
+ .compare,.compare thead th{font-size:.79rem}
+ .compare th,.compare td{padding:10px 3px}
+ .compare thead th:first-child{width:25%}
+ .account-item{gap:8px}.account-item img,.account-item>.icon{width:37px;height:37px}
+ .account-filter{padding:10px}.cal-fields{grid-template-columns:1fr 1fr}
+ .account-counts{font-size:.8rem;gap:5px}
+}
+@media(max-width:465px){.brand>span{display:none}.main-nav{justify-content:space-between}.primary-nav{margin:0;gap:clamp(9px,4vw,18px)}.nav-item{font-size:.84rem}}
+@media(max-width:345px){.primary-nav{gap:8px}.nav-item{font-size:.75rem}.main-nav{gap:4px}.account-switch{gap:6px}.account-switch button{font-size:.8rem}}

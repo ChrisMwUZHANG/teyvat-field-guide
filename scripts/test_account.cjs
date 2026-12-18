@@ -1,0 +1,61 @@
+'use strict';
+const assert=require('node:assert/strict');
+global.window=global;
+require('../data/atlas.js');
+require('../data/stats.js');
+require('../good.js');
+const {parse,estimate,compare}=TeyvatGood;
+const character=key=>({key,level:90,ascension:6,constellation:3,talent:{auto:8,skill:10,burst:10}});
+const person=character('RaidenShogun');
+const weapon={key:'EngulfingLightning',level:90,ascension:6,refinement:1,location:person.key,lock:true};
+const artifacts=Object.keys(TeyvatGood.slots).map((slotKey,i)=>({
+  setKey:'EmblemOfSeveredFate',slotKey,level:20,rarity:5,mainStatKey:['hp','atk','enerRech_','atk_','critRate_'][i],
+  substats:[{key:'critDMG_',value:18.7},{key:'eleMas',value:42}],location:person.key,lock:true
+}));
+const input={format:'GOOD',version:3,source:'yas-GOODScanner',characters:[person,{...character('Traveler'),element:'cryo'}],
+  weapons:[weapon],artifacts:artifacts.concat({...artifacts[0],location:''}),metadata:{uid:'ignore-me'}};
+const profile=parse(input);
+assert(!JSON.stringify(profile.data).includes('ignore-me'));
+assert.equal(profile.data.artifacts.length,6);
+assert.equal(profile.roster.get('Traveler').id,'traveler-cryo');
+const raiden=profile.roster.get(person.key);
+const guide=TEYVAT_ATLAS.characters.find(c=>c.id===raiden.id);
+const {stats,issues}=estimate(raiden,guide);
+assert.deepEqual(issues,[]);
+assert.equal(stats.暴击率,36.1);
+assert.equal(stats.元素充能效率,258.9);
+assert.equal(stats.元素精通,210);
+assert.equal(stats.攻击力,2117);
+assert.equal(stats.暴击伤害,143.5);
+assert.equal(compare(['攻击力','1,800–2,000'],stats).tone,'high');
+assert.equal(compare(['暴击率','60–70%'],stats).status,'差 23.9%');
+assert.equal(compare(['暴击率','60–70%'],stats,{暴击率:64}).tone,'met');
+assert.equal(compare(['暴击率（西风）','60%'],stats).status,'看条件');
+assert.equal(compare(['元素充能效率','150%（两次战技）'],stats).status,'看条件');
+assert.throws(()=>parse({characters:[]}));
+assert.throws(()=>parse({...input,characters:[person,person]}));
+assert.throws(()=>parse({...input,characters:[{...person,constellation:10}]}));
+for(const change of [{weapons:null},{artifacts:artifacts.slice(1)},{artifacts:artifacts.concat(artifacts[0])},
+  {weapons:[{...weapon,key:'__proto__'}]},{artifacts:[{...artifacts[0],slotKey:'invalid'}]}]){
+  const incomplete=estimate(parse({...input,...change}).roster.get(person.key),guide);
+  assert(incomplete.issues.length);
+  assert.equal(compare(['暴击率','60%'],incomplete.stats).status,'待补充');
+}
+const table=TEYVAT_STATS;
+const all=parse({...input,characters:Object.keys(table.characters).map(character),weapons:[],artifacts:[]});
+assert.equal(all.roster.size,Object.keys(table.characters).length);
+for(const [key,c] of all.roster){
+  if(key==='Traveler') continue;
+  const g=TEYVAT_ATLAS.characters.find(x=>x.id===c.id);
+  if(!g) continue;
+  const w=Object.keys(table.weapons).find(k=>table.weapons[k].type===g.weapon);
+  if(!w) continue;
+  const equipped={...c,level:100,weapon:{...weapon,key:w},artifacts:raiden.artifacts};
+  const v=estimate(equipped,g);
+  assert.equal(v.issues.length,0,key);
+  assert(Object.values(v.stats).every(Number.isFinite),key);
+}
+console.log('GOOD import, stat calculation, target comparison and incomplete data tests passed.');
+assert.equal(compare(['元素精通（充能武器）','650–800'],stats,{},raiden).tone,'low');
+assert.equal(compare(['元素精通（精通武器）','800–950'],stats,{},raiden).status,'不适用');
+assert.equal(compare(['护盾所需命座','4命'],stats,{},raiden).status,'差 1命');

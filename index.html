@@ -9,6 +9,9 @@
   <link rel="icon" type="image/svg+xml" href="assets/compass.svg">
   <link rel="stylesheet" href="style.css">
   <script defer src="data/atlas.js"></script>
+  <script defer src="data/stats.js"></script>
+  <script defer src="good.js"></script>
+  <script defer src="account.js"></script>
   <script defer src="app.js"></script>
 </head>
 <body>
@@ -43,11 +46,23 @@
       <nav class="primary-nav" aria-label="主导航">
         <button type="button" id="nav-all" class="nav-item active" aria-pressed="true"><svg class="icon"><use href="#i-book"/></svg><span>角色图鉴</span></button>
         <button type="button" id="nav-saved" class="nav-item" aria-pressed="false"><svg class="icon"><use href="#i-bookmark"/></svg><span>我的收藏</span><span id="saved-count" class="saved-count" hidden></span></button>
+        <button type="button" id="nav-account" class="nav-item" aria-pressed="false"><svg class="icon"><use href="#i-users"/></svg><span>我的账号</span></button>
       </nav>
       <button id="about-open" type="button" class="about-open" aria-label="图鉴说明"><svg class="icon"><use href="#i-info"/></svg><span>图鉴说明</span></button>
     </div>
   </header>
   <main class="wrap">
+    <section id="account" aria-labelledby="account-title" hidden>
+      <div class="account-head">
+        <div><p class="overline"><span></span><svg class="icon"><use href="#i-spark"/></svg>TRAVELER PROFILE</p>
+          <h1 id="account-title" tabindex="-1">我的账号</h1><p id="account-meta"></p></div>
+        <div id="account-actions"></div>
+      </div>
+      <input type="file" id="account-file" accept=".json,application/json" hidden>
+      <div role="status" id="account-message" hidden></div>
+      <div id="account-body"></div>
+    </section>
+    <div id="public-guide">
     <section class="hero" aria-labelledby="page-title">
       <div class="hero-landscape"></div><div class="hero-orbit" aria-hidden="true"></div>
       <img class="hero-figure" src="assets/venti-feature.webp" alt="" fetchpriority="high">
@@ -89,7 +104,11 @@
       <div id="empty" class="empty" hidden></div>
       <div class="load-row" id="load-row" hidden><button type="button" id="load-more" class="secondary-btn">查看更多角色</button><span id="page-count"></span></div>
     </section>
+    </div>
   </main>
+  <dialog id="import-dialog" class="dialog" aria-labelledby="import-title">
+    <form method="dialog" id="import-preview"></form>
+  </dialog>
   <footer class="wrap footer"><span class="footer-brand"><svg class="icon"><use href="#i-compass"/></svg>提瓦特档案馆</span><span id="data-edition"></span><button type="button" id="footer-info">资料来源</button></footer>
   <dialog id="detail-dialog" class="dialog guide-dialog" aria-labelledby="guide-name"><div id="detail-inner"></div></dialog>
   <dialog id="info-dialog" class="dialog info-dialog" aria-labelledby="info-title">

@@ -190,13 +190,23 @@
     $('saved-count').textContent = saved.size;
     $('saved-count').hidden = saved.size === 0;
   }
+  const account = window.createAccount({ $, html, icon, normal, portrait, theme, relicImage, mainSets,
+    guides:filtered(new URLSearchParams(),defaultSort).map(entry=>entry.c), charactersById, index,
+    open:(entry,trigger)=>openGuide(entry.c.id,entry.ref,trigger,entry.choice.build?null:entry.choice.id,'panel') });
   function drawCatalog(params) {
     const favorites = params.get('f') === '1';
     const active = ['q', 'e', 'r', 'w', 'p'].some((k) => params.get(k));
+    const personal = params.has('account');
+    $('account').hidden = !personal;
+    $('public-guide').hidden = personal;
+    $('nav-account').classList.toggle('active',personal);
+    $('nav-account').setAttribute('aria-pressed',String(personal));
+    updateBookmarksNav();
     $('nav-saved').classList.toggle('active', favorites);
-    $('nav-all').classList.toggle('active', !favorites);
+    $('nav-all').classList.toggle('active', !favorites && !personal);
     $('nav-saved').setAttribute('aria-pressed', String(favorites));
-    $('nav-all').setAttribute('aria-pressed', String(!favorites));
+    $('nav-all').setAttribute('aria-pressed', String(!favorites && !personal));
+    if (personal) { account.show(); return; }
     $('catalog-heading').textContent = favorites ? '我的收藏' : '角色档案';
     const query = params.get('q') || '';
     if ($('search').value !== query) $('search').value = query;
@@ -213,7 +223,6 @@
     });
     matches = filtered(params, sortOrder);
     $('result-count').textContent = matches.length + ' 份';
-    updateBookmarksNav();
     drawCards();
     $('empty').hidden = matches.length !== 0;
     if (!matches.length) {
@@ -251,15 +260,15 @@
   function resetFilters() { setParams({ q:null, e:null, r:null, w:null, p:null }); }
   function navigate(savedOnly) {
     limit = pageSize;
-    setParams({ f:savedOnly ? '1' : null, q:null, e:null, r:null, w:null, p:null, c:null, b:null, t:null, l:null });
+    setParams({ account:null, f:savedOnly ? '1' : null, q:null, e:null, r:null, w:null, p:null, c:null, b:null, t:null, l:null });
     window.scrollTo(0,0);
   }
 
-  function openGuide(id, buildIndex = 0, trigger = null, lineup = null) {
+  function openGuide(id, buildIndex = 0, trigger = null, lineup = null, tab = null) {
     if (!charactersById.has(id)) return;
     if (!$('detail-dialog').open) lastTrigger = trigger || document.activeElement;
     const depth = history.state?.atlasSession === sessionId ? history.state.depth || 0 : 0;
-    setParams({ c:id, b:buildIndex && buildIndex !== '0' ? buildIndex : null, t:null, l:lineup }, depth + 1);
+    setParams({ c:id, b:buildIndex && buildIndex !== '0' ? buildIndex : null, t:tab, l:lineup }, depth + 1);
   }
   function closeGuide() {
     if (history.state?.atlasSession === sessionId && history.state.depth > 0) history.go(-history.state.depth);
@@ -512,6 +521,7 @@
         origin.focus({ preventScroll:true });
         lastTrigger = null;
       }
+      $('detail-inner').replaceChildren();
       activeGuide = '';
       document.title = '角色养成图鉴 · 提瓦特档案馆';
       return;
@@ -534,7 +544,7 @@
       button.tabIndex = selected ? 0 : -1;
     });
     const panel = $('guide-panel');
-    const render = { build:() => buildPanel(b), panel:() => statsPanel(b), arms:() => weaponPanel(b), team:() => teamPanel(c,choice), cons:() => constellationPanel(c), reruns:() => rerunPanel(c) };
+    const render = { build:() => buildPanel(b), panel:() => account.panel(c,b) || statsPanel(b), arms:() => weaponPanel(b), team:() => teamPanel(c,choice), cons:() => constellationPanel(c), reruns:() => rerunPanel(c) };
     const reference = tab === 'reruns'
       ? guideReference('祈愿记录更新于 ' + atlas.wishes.updated, atlas.wishes.source, '查看历期祈愿')
       : guideReference('资料版本 ' + (c.guideVersion || atlas.meta.baseline), b.sources?.[tab] || (tab === 'cons' ? c.constellationSource : c.source),
@@ -548,7 +558,7 @@
   }
   function sync() {
     const params = route();
-    const fields = ['f','q','e','r','w','p','s'];
+    const fields = ['account','f','q','e','r','w','p','s'];
     const filterKey = JSON.stringify(fields.map((key) => params.get(key)));
     if (filterKey !== lastFilterKey) {
       limit = pageSize;
@@ -556,6 +566,7 @@
       drawCatalog(params);
     }
     renderGuide(guideState(params));
+    if (params.has('account') && !$('detail-dialog').open) document.title='我的账号 · 提瓦特档案馆';
   }
 
   $('hero-version').textContent = atlas.meta.version;
@@ -580,11 +591,18 @@
       setParams({[key]: id === 'sort' && value === defaultSort ? null : value});
     });
   }
+  $('nav-account').addEventListener('click', () => {
+    if (!route().has('account')) {
+      history.pushState({atlasSession:sessionId,depth:0},'',location.pathname+location.search+'#account');
+      sync();
+    }
+    window.scrollTo(0,0);
+  });
   $('nav-all').addEventListener('click', () => navigate(false));
   $('nav-saved').addEventListener('click', () => navigate(true));
   $('brand-home').addEventListener('click', (event) => { event.preventDefault(); navigate(false); });
   document.querySelector('.skip-link').addEventListener('click', (event) => {
-    event.preventDefault(); $('catalog-heading').focus(); $('catalog-heading').scrollIntoView({block:'start'});
+    event.preventDefault(); if (route().has('account')) { $('account-title').focus(); return; } $('catalog-heading').focus(); $('catalog-heading').scrollIntoView({block:'start'});
   });
   $('reset').addEventListener('click', resetFilters);
   $('empty').addEventListener('click', (event) => {
@@ -649,6 +667,7 @@
   });
   window.addEventListener('hashchange', sync);
   window.addEventListener('storage', (event) => {
+    if (event.key === account.storageKey || event.key === null) { account.reload(); sync(); }
     if (event.key === bookmarkKey || event.key === null) {
       saved = readSaved(); drawCatalog(route()); activeGuide = ''; sync();
     }

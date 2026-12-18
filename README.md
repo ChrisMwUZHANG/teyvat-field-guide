@@ -31,3 +31,11 @@
 ## 资料与素材
 
 游戏角色与装备图像版权归米哈游 / HoYoverse 所有。游戏资料与配装参考链接可在站内「图鉴说明」和各角色档案中查看。数据与字体的上游许可收录在 [licenses](./licenses/) 目录。
+
+## 我的账号
+
+从 [我的账号](https://chrismwuzhang.github.io/teyvat-field-guide/#account) 导入 [GGScanner OCR](https://github.com/Anyrainel/GGScanner) 的 GOOD v3 JSON。导入前核对角色、武器、圣遗物数量和异常提示。确认会替换本机旧档案及校准值。网站只在浏览器内处理，使用 localStorage 存储比对所需字段，不保存 UID、昵称、文件名或成就。保留原始导出文件以便换设备或浏览器后恢复。请勿把个人导出文件放在网站目录中。
+
+角色按扫描文件里的装备归属匹配，闲置装备单列。等级、突破、武器属性、可识别的常驻增益、两件套和圣遗物词条用于估算静态面板。缺件或归属冲突时暂停估算，游戏内数值可手动校准。按当前玩法的区间下限计算差距，队伍、层数或其他条件无法确认时请参考面板说明。
+
+更新图鉴后可用 `python3 scripts/account_data.py` 手动重建 `data/stats.js`。公开数据来自 [GGArtifact 的扫描映射](https://ggartifact.com/good/genshin_scanner_data.json) 和 [Enka 的等级、装备与属性表](https://github.com/EnkaNetwork/API-docs/tree/master/store/gi)。使用 `node scripts/test_account.cjs` 验证导入、属性换算与条件判断。
