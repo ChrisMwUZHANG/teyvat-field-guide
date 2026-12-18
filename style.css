@@ -499,3 +499,49 @@ button.team-mate:hover{border-color:var(--gold)}
 }
 @media(max-width:465px){.brand>span{display:none}.main-nav{justify-content:space-between}.primary-nav{margin:0;gap:clamp(9px,4vw,18px)}.nav-item{font-size:.84rem}}
 @media(max-width:345px){.primary-nav{gap:8px}.nav-item{font-size:.75rem}.main-nav{gap:4px}.account-switch{gap:6px}.account-switch button{font-size:.8rem}}
+
+/* Account planning */
+.account-switch{flex-wrap:wrap;gap:4px clamp(12px,2.6vw,42px)}
+.plan-head{display:flex;align-items:center;gap:24px;justify-content:space-between;background:#182333;padding:15px 18px;border:1px solid var(--edge);border-radius:11px}
+.plan-head p{margin:0;color:var(--muted);font-size:.87rem;line-height:1.75}
+.plan-head .account-filter{padding:0;min-width:min(400px,100%)}
+#plan-query{width:0;flex:1}.plan-head select{width:46%}
+.plan-count{color:var(--muted);margin:16px 0 10px;font-size:.87rem}
+.plan-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,430px),1fr));gap:16px;align-items:start}
+.plan-card{background:var(--surface);border:1px solid var(--edge);border-radius:12px;padding:18px 21px;min-width:0;font-size:.9rem;line-height:1.7;color:#c8d6e3;overflow-wrap:anywhere}
+.plan-card p{margin:8px 0}
+.plan-card strong{font-family:var(--serif);color:var(--text);font-size:1.12rem;letter-spacing:.02em}
+.plan-card b{font-weight:550;color:var(--text)}
+.plan-title,.plan-person,.plan-actions,.plan-skills{display:flex;gap:12px;align-items:center;justify-content:space-between}
+.plan-person{justify-content:start}.plan-person button{margin-left:auto}
+.plan-person div>small{display:block}.plan-person strong small{font:400 .82rem var(--sans);margin-left:7px}
+.plan-skills{justify-content:start;flex-wrap:wrap;gap:8px 18px;margin:14px 0 9px;padding:7px 12px;border-radius:6px;background:#101b29;font-variant-numeric:tabular-nums}
+.plan-action,.plan-card summary{color:var(--gold-light)}
+.plan-mates{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:15px 0}
+.plan-mates>div{text-align:center;min-width:0}.plan-mates b{display:block;margin-top:3px}
+#account .plan-mates .met{color:#86ddbe}
+#account .plan-mates .low{color:#ffb596}
+.plan-avatar{display:block;width:52px;height:52px;flex-shrink:0;border-radius:50%;margin:auto;background:linear-gradient(140deg,rgba(var(--rgb),.43),#121b29);border:1px solid rgba(var(--pale),.52)}
+.plan-person .plan-avatar{margin:0;width:46px;height:46px}
+.plan-card summary{padding:5px 0}
+.plan-actions{margin-top:12px;border-top:1px solid var(--edge);padding-top:10px}
+.swap-block{background:#101c29;border-radius:9px;padding:11px 15px;margin-top:10px}
+.swap-block .account-item{border:0;padding:6px 0}
+.swap-block p{color:#acd8c8;margin:0;font-size:.85rem}
+#plan-results>.secondary-btn{display:block;margin:20px auto}
+#plan-results>.account-alert{margin-top:14px}
+@media(max-width:900px){.plan-head{display:block}.plan-head .account-filter{margin-top:12px}}
+@media(max-width:760px){
+ .account-switch{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px 7px}
+ .account-switch button{font-size:.85rem;padding:8px 0}
+ .plan-card,.plan-head{padding:13px}
+ .plan-title{align-items:baseline}
+ .plan-title small{flex-shrink:0}
+ .plan-card strong{font-size:1rem}
+ .plan-card p,.plan-head p{font-size:.82rem}
+ .plan-avatar{width:43px;height:43px}
+ .plan-mates{gap:4px}.plan-mates b{font-size:.8rem}
+ #account .plan-mates small,#account .plan-actions small{font-size:.72rem}
+ #account .plan-head input,#account .plan-head select{font-size:.8rem;padding:9px 5px}
+ #account .plan-head select{width:48%}
+}

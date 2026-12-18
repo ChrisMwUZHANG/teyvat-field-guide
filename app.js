@@ -192,7 +192,7 @@
   }
   const account = window.createAccount({ $, html, icon, normal, portrait, theme, relicImage, mainSets,
     guides:filtered(new URLSearchParams(),defaultSort).map(entry=>entry.c), charactersById, index,
-    open:(entry,trigger)=>openGuide(entry.c.id,entry.ref,trigger,entry.choice.build?null:entry.choice.id,'panel') });
+    open:(entry,trigger,tab='panel')=>openGuide(entry.c.id,entry.ref,trigger,entry.choice.build?null:entry.choice.id,tab) });
   function drawCatalog(params) {
     const favorites = params.get('f') === '1';
     const active = ['q', 'e', 'r', 'w', 'p'].some((k) => params.get(k));

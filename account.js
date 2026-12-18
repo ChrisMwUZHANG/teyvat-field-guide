@@ -17,7 +17,7 @@ window.createAccount = function({$, html:h, icon, normal, portrait, theme, relic
     $('account-message').hidden=!text;
   }
   function assign(snapshot) {
-    state=snapshot; matched=new Map();
+    state=snapshot; matched=new Map(); pair=null;shown=[];
     for(const c of state?.roster.values() || []) {
       if(c.key==='Traveler' && elements.includes(state.element)) c.id='traveler-'+state.element;
       if(c.id) matched.set(c.id,c);
@@ -121,8 +121,8 @@ window.createAccount = function({$, html:h, icon, normal, portrait, theme, relic
         '<p class="account-privacy">文件在浏览器内解析，不会上传到服务器或 GitHub。清除网站数据也会删除本地档案。</p>';
       return;
     }
-    body.innerHTML='<div class="account-switch">'+[['characters','我的角色'],['weapons','武器'],['artifacts','圣遗物']].map(([id,name])=>
-      '<button data-view="'+id+'" aria-pressed="'+(id===mode)+'">'+name+' <b>'+countOf(state,id)+'</b></button>').join('')+'</div>'+
+    body.innerHTML='<div class="account-switch">'+[['characters','我的角色'],['training','培养清单'],['teams','可组阵容'],['advice','提升建议'],['weapons','武器'],['artifacts','圣遗物']].map(([id,name])=>
+      '<button data-view="'+id+'" aria-pressed="'+(id===mode)+'">'+name+(reviewModes.includes(id)?'':' <b>'+countOf(state,id)+'</b>')+'</button>').join('')+'</div>'+
       warnings(state.warnings)+'<div id="account-workspace"></div>';
     workspace();
   }
@@ -130,7 +130,92 @@ window.createAccount = function({$, html:h, icon, normal, portrait, theme, relic
     const guide=charactersById.get(c.id);
     return !!guide && !G.estimate(c,guide).issues.length;
   }
+  let shown=[],pair=null;
+  const reviewModes=['training','teams','advice'];
+  const imageFor=g=>'<img class="plan-avatar" style="'+theme(g.element)+'" alt="" src="'+portrait(g)+'" loading="lazy">';
+  const titleOf=m=>h(m.g.name)+' <small>'+(m.c.conflict?'待核对':m.c.level+' 级 · '+m.c.constellation+' 命')+'</small>';
+  function reviewView(){
+    const review=window.TeyvatPlanner.plan({guides,index,matched,manualFor,mainSets,setName});
+    const {rows,teams}=review;
+    const idle=state.data.artifacts.filter(a=>!a.location&&a.level===20);
+    const pool=mode==='teams'?teams:rows;
+    const flags=mode==='training'?[
+      ['','全部角色',()=>true],['invest','可培养',m=>m.actions.length],['art','圣遗物待调整',m=>m.checks.faults.length||m.checks.pending.length],
+      ['low','面板有差距',m=>m.checks.low.length],['skills','天赋未满',m=>m.unmaxed.length],
+      ['core','核心技能优先',m=>m.priority],['missing','资料待核对',m=>!m.complete||m.missingSkills.length]
+    ]:mode==='teams'?[
+      ['','四人已齐',()=>true],['ready','基础齐备',t=>t.ready===4&&!t.requirements.length],
+      ['one','还差一位练度',t=>t.ready===3&&!t.requirements.length],['condition','命座待确认',t=>t.requirements.length]
+    ]:[
+      ['','全部建议',m=>m.actions.length||m.swap||m.checks.low.length||m.checks.pending.length||m.checks.faults.length],
+      ['unlock','练一人补齐队伍',m=>!m.trained&&m.near.length&&m.actions.length],
+      ['swap','可试闲置装备',m=>m.swap],['skill','核心技能',m=>m.priority]
+    ];
+    if(mode==='advice'){
+      for(const m of rows)m.swap=window.TeyvatPlanner.replacement(m,idle,setName,mainSets);
+      const score=m=>m.swap?300+Math.min(m.swap.gain,1)*100:!m.trained&&m.near.length&&m.actions.length?200+Math.min(m.near.length,80):m.priority?150+m.near.length:m.trained?100+m.teams.length:m.teams.length;
+      rows.sort((a,b)=>score(b)-score(a));
+    }
+    if(!flags.some(f=>f[0]===scope))scope='';
+    const help={
+      training:'按「我的角色」当前所选玩法检查，默认用首套。圣遗物核对首选套装、沙杯冠主词条和强化等级，备选套装也可能适用。天赋按基础 10 级核对。部分角色标出优先升到 6 或 9 级的技能，无需全点满。',
+      teams:'只列出扫描中四人都在的图鉴队伍，同四人合并。基础齐备指角色、武器均达到 80 级且装备可估算，不代表伤害达标。仍需核对队伍说明中的命座与机制。',
+      advice:'先查符合推荐主词条的闲置 +20 圣遗物，再看培养一位角色能补齐哪些队。换件只比较当前玩法的面板下限，不拆已有两件或四件效果。各方案独立试算，可能推荐同一件，不代表实战伤害必然提高。'
+    };
+    const available=pair?pool.filter(t=>!t.members.some(m=>pair.members.some(other=>other.g.id===m.g.id))):pool;
+    const options=flags.map(([k,title,fn])=>option(k,title+' · '+available.filter(fn).length,k===scope)).join('');
+    $('account-workspace').innerHTML='<div class="plan-head"><p>'+help[mode]+'</p><div class="account-filter"><input id="plan-query" type="search" autocomplete="off" placeholder="'+(mode==='teams'?'搜索队员、阵容或反应':'搜索角色、玩法或属性')+'" aria-label="搜索培养建议或阵容" value="'+h(query)+'"><select id="plan-filter" aria-label="筛选">'+options+'</select></div></div><div id="plan-results"></div>';
+    const render=()=>{
+      const filter=flags.find(f=>f[0]===scope)[2],term=normal(query);
+      list=available.filter(filter).filter(x=>{
+        if(mode==='teams')return normal([x.name,x.notes,x.tip,...x.members.map(m=>m.g.name+' '+m.g.alias)].join(' ')).includes(term);
+        return normal([x.g.name,x.g.alias,x.b.name,x.b.set,x.b.key,...x.checks.low.map(r=>r.label),...x.actions].join(' ')).includes(term);
+      });
+      if(mode==='training')list.sort((a,b)=>Number(!!b.priority)-Number(!!a.priority)||b.near.length-a.near.length||b.c.level-a.c.level);
+      shown=list.slice(0,limit);
+      const rowsHtml=shown.map((m,i)=>mode==='teams'?teamCard(m,i):planCard(m,i)).join('');
+      $('plan-results').innerHTML=(pair?'<div class="account-alert">已避开 '+h(pair.members.map(m=>m.g.name).join('、'))+' '+button('unpair','取消避开')+'</div>':'')+
+        '<div class="plan-count" role="status">共 '+list.length+(mode==='teams'?' 支阵容':' 位角色')+'</div><div class="plan-grid">'+rowsHtml+'</div>'+
+        (!list.length?'<p class="account-hint">没有符合条件的结果，试试其他筛选条件。</p>':'')+
+        (limit<list.length?button('more','继续查看','secondary-btn'):'');
+    };
+    $('plan-filter').onchange=e=>{scope=e.target.value;limit=18;render();};
+    $('plan-query').oninput=e=>{query=e.target.value;limit=18;render();};
+    render();
+  }
+  function teamCard(t,i){
+    const {choice}=t.entry;
+    const mates=t.members.map(m=>'<div>'+imageFor(m.g)+'<b>'+h(m.g.name)+'</b><small class="'+(m.trained?'met':'low')+'">'+
+      (m.c.conflict?'待核对':m.c.level+' 级 · '+m.c.constellation+' 命')+'</small></div>').join('');
+    const begin=t.members.filter(m=>!m.trained).map(m=>m.g.name+' · '+(!m.complete?'核对装备':m.c.level<80?'提升角色等级':'提升武器等级'));
+    return '<article class="plan-card"><div class="plan-title"><strong>'+h(t.name)+'</strong><small>'+t.ready+' / 4 齐备</small></div><div class="plan-mates">'+mates+'</div>'+
+      (begin.length||t.requirements.length?'<p class="low">'+h([...t.requirements,...begin].join('，'))+'</p>':'')+
+      '<p>'+h(t.notes)+'</p><details><summary>操作与配装</summary><p>'+h(t.tip)+'</p>'+
+      t.members.map(m=>{
+        const e=index.get(m.g.id).find(x=>x.choice.members.every(k=>choice.members.includes(k)));
+        return '<p><b>'+h(m.g.name)+'</b>　'+(e?h(e.gear.name+' · '+e.gear.set):'查看角色常用配装')+'</p>';
+      }).join('')+'</details><div class="plan-actions">'+'<button class="account-link" data-row="'+i+'" data-action="pair">找不重复的第二队</button>'+
+      '<button class="account-link" data-team="'+i+'">查看阵容 ›</button></div></article>';
+  }
+  function planCard(m,i){
+    const {c,g,b,checks,skills,swap}=m;
+    const tags=skills.map(s=>'<span class="'+(s.value===10?'met':s.value==null?'':'low')+'">'+s.name+' '+(s.value??'—')+'</span>').join('');
+    const deficits=checks.low.map(r=>r.label+r.status).join('、');
+    const art=checks.unknown.length?checks.unknown.join('、'):[...checks.faults,...checks.pending].join('、') || '首选套装、主词条与强化等级相符';
+    const need=m.near[0];
+    const next=mode==='advice'&&swap?'<div class="swap-block"><b>试换闲置'+G.slots[swap.a.slotKey]+'</b>'+artifactLine(swap.a,true)+'<p>'+h(swap.changes.join('，'))+'</p></div>':'';
+    return '<article class="plan-card"><div class="plan-person">'+imageFor(g)+'<div><strong>'+titleOf(m)+'</strong><small>'+h(b.name)+'</small></div>'+
+      '<button class="account-link" data-inspect="'+i+'">看面板 ›</button></div>'+
+      (tags?'<div class="plan-skills">'+tags+'</div>':'')+
+      (m.actions.length?'<p class="plan-action">'+h(m.actions.join('　·　'))+'</p>':'')+
+      next+'<p><b>圣遗物</b>　'+h(art)+'</p>'+
+      (deficits?'<p class="low">面板　'+h(deficits)+'</p>':!m.complete?'<p>资料不全，待核对游戏面板。</p>':'<p>可直接比较的属性没有低于下限，另看玩法条件。</p>')+
+      (!m.trained&&need?'<p>其余三人基础齐备，可补 '+m.near.length+' 队。例　'+h(need.members.map(x=>x.g.name).join('、'))+'</p>':'')+
+      '<div class="plan-actions"><button class="account-link" data-ownteams="'+i+'">可组 '+m.teams.length+' 队 ›</button>'+
+      '<small>缺口按当前玩法估算</small></div></article>';
+  }
   function workspace(){
+    if(reviewModes.includes(mode)){reviewView();return;}
     const people=mode==='characters';
     const ready=people?[...state.roster.values()].filter(canEstimate).length:0;
     const filters=people?[['','已导入'],['ready','可估算 · '+ready],['incomplete','待核对 · '+(state.roster.size-ready)],['absent','未收录到账号']]:[['','全部'],['worn','已装备'],['free','闲置']];
@@ -317,8 +402,26 @@ window.createAccount = function({$, html:h, icon, normal, portrait, theme, relic
       pending='delete';
       confirmAction('清除本地档案','<p>将移除本浏览器里的账号数据和手动校准值。收藏和电脑里的原文件会保留。</p>','确定清除');
     }
-    if(view && mode!==view){mode=view;query='';scope='';limit=60;show();}
-    if(action==='more'){limit+=60;drawList();}
+    if(view && mode!==view){mode=view;query='';scope='';pair=null;limit=reviewModes.includes(view)?18:60;show();}
+    if(btn.dataset.team!==undefined){
+      const t=shown[Number(btn.dataset.team)];
+      open({...t.entry,c:t.owner.g},btn,'team');return;
+    }
+    if(btn.dataset.inspect!==undefined){
+      const m=shown[Number(btn.dataset.inspect)];
+      selected=m.c;mode='characters';limit=state.roster.size;scope='';query='';pair=null;show();
+      body.querySelector('[data-person][aria-pressed=true]')?.scrollIntoView({block:'nearest',inline:'nearest'});
+      $('account-detail').scrollIntoView({block:'start'});return;
+    }
+    if(btn.dataset.ownteams!==undefined){
+      mode='teams';scope='';pair=null;query=shown[Number(btn.dataset.ownteams)].g.name;limit=18;show();
+      $('account-workspace').scrollIntoView({block:'start'});return;
+    }
+    if(action==='pair'||action==='unpair'){
+      pair=action==='pair'?shown[Number(btn.dataset.row)]:null;
+      query='';if(scope!=='ready')scope='';limit=18;reviewView();$('account-workspace').scrollIntoView({block:'start'});return;
+    }
+    if(action==='more'){if(reviewModes.includes(mode)){limit+=18;reviewView();}else{limit+=60;drawList();}}
     if(person!==undefined){
       selected=list[Number(person)];
       for(const item of body.querySelectorAll('[data-person]')) item.setAttribute('aria-pressed',String(item===btn));
