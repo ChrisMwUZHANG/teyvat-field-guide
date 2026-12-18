@@ -1,7 +1,7 @@
 'use strict';
 // A local-only view. The guide supplies the same gear choices as the character dialog.
 window.createAccount = function({$, html:h, icon, normal, portrait, theme, relicImage, mainSets,
-  guides, charactersById, index, open}) {
+  guides, charactersById, index, open, onRestore}) {
   const G=window.TeyvatGood, T=window.TEYVAT_STATS;
   const storageKey='teyvat-field-guide:account:v1';
   const body=$('account-body'), dialog=$('import-dialog');
@@ -62,7 +62,7 @@ window.createAccount = function({$, html:h, icon, normal, portrait, theme, relic
       '<button class="account-main" value="confirm">'+confirm+'</button></div>';
     dialog.showModal();
   }
-  async function readFile(file){
+  async function readFile(file,transferred=false){
     if(!file || dialog.open) return;
     const ticket=++request, revision=generation;
     message('正在本地读取…');
@@ -73,8 +73,8 @@ window.createAccount = function({$, html:h, icon, normal, portrait, theme, relic
       const next=G.parse(raw);
       if(/partial/i.test(file.name)) next.warnings.unshift('这是部分导出，未扫描到的角色和装备不能视为未拥有。');
       if(![...next.roster.values()].some(c=>c.spec)) throw Error('没有匹配到原神角色，请检查导出文件。');
-      next.time=Date.now(); next.manual={}; pending=next; message();
-      confirmAction('确认导入', '<p class="account-filename">'+h(file.name)+'</p><div class="account-counts">'+counts(next)+'</div>'+
+      next.time=Date.now(); next.manual={}; next.transferred=transferred; pending=next; message();
+      confirmAction(transferred?'导入到这台设备':'确认导入', '<p class="account-filename">'+(transferred?'角色档案已在本机解密，请核对数量。确认后可直接查看已拥有的角色。':h(file.name))+'</p><div class="account-counts">'+counts(next)+'</div>'+
         warnings(next.warnings,true)+'<p>'+(state?'将替换上次导入的全部记录和手动校准值。请先保留旧的 JSON 文件。':'数据仅保存在当前浏览器，请保留原文件以便换设备后恢复。')+'</p>',state?'替换并导入':'确认导入');
     }catch(e){
       if(ticket===request && revision===generation) message(e instanceof SyntaxError?'无法解析 JSON，请检查文件是否完整。':e.message);
@@ -92,6 +92,7 @@ window.createAccount = function({$, html:h, icon, normal, portrait, theme, relic
       assign(next);
     }
     generation++; message(); show();
+    if(next.transferred)onRestore();
   });
   $('account-file').addEventListener('change',e=>{
     const file=e.target.files[0]; e.target.value=''; readFile(file);
@@ -118,7 +119,7 @@ window.createAccount = function({$, html:h, icon, normal, portrait, theme, relic
           ['layer','把文件传到 Mac','选择 good_export_日期时间.json 或 GOODv3.json。建议保留完整文件，方便换设备后恢复。'],
           ['stats','按玩法查看差距','查看当前词条、推荐武器与毕业区间。缺少的数值可以按游戏面板补录。']
         ].map(([i,title,copy])=>'<div>'+icon(i)+'<div><h3>'+title+'</h3><p>'+copy+'</p></div></div>').join('')+'</div>'+
-        '<p class="account-privacy">文件在浏览器内解析，不会上传到服务器或 GitHub。清除网站数据也会删除本地档案。</p>';
+        '<p class="account-privacy">选择的文件只在浏览器中解析，不会自动上传。跨设备导入码能解密对应档案，请勿分享。清除网站数据也会删除本地存档。</p>';
       return;
     }
     body.innerHTML='<div class="account-switch">'+[['characters','我的角色'],['training','培养清单'],['teams','可组阵容'],['advice','提升建议'],['weapons','武器'],['artifacts','圣遗物']].map(([id,name])=>
@@ -525,6 +526,33 @@ window.createAccount = function({$, html:h, icon, normal, portrait, theme, relic
     if(action==='reset-stats')saveManual({});
     if(action==='guide')open({...choices[selected.play||0],c:charactersById.get(selected.id)},btn);
   });
+  // Only QR imports read from the network. The browser never sends the fragment key.
+  async function restore(token){
+    if(dialog.open)return;
+    const ticket=++request, revision=generation;
+    const active=()=>ticket===request && revision===generation && !$('account').hidden && !dialog.open;
+    const parts=/^([0-9a-f]{16})\.([a-zA-Z0-9_-]{43})$/.exec(token);
+    if(!parts){message('导入码不完整，请重新扫描原码。');return;}
+    if(!window.crypto?.subtle){message('请用系统浏览器打开安全链接，再扫描导入码。');return;}
+    message('正在下载加密档案并在本机解密…');
+    const controller=new AbortController();
+    const timeout=setTimeout(()=>controller.abort(),25000);
+    try{
+      const response=await fetch('data/profile-'+parts[1]+'.bin',{
+        credentials:'omit',mode:'same-origin',redirect:'error',referrerPolicy:'no-referrer',signal:controller.signal
+      });
+      if(!response.ok)throw Error();
+      const bytes=new Uint8Array(await response.arrayBuffer());
+      if(!active())return;
+      if(bytes.length<29 || bytes.length>20*1024*1024+28)throw Error();
+      const rawKey=Uint8Array.from(atob(parts[2].replace(/-/g,'+').replace(/_/g,'/')+'='),x=>x.charCodeAt(0));
+      const key=await crypto.subtle.importKey('raw',rawKey,'AES-GCM',false,['decrypt']);
+      const plain=await crypto.subtle.decrypt({name:'AES-GCM',iv:bytes.subarray(0,12)},key,bytes.subarray(12));
+      if(active())await readFile(new File([plain],'跨设备角色档案.json',{type:'application/json'}),true);
+    }catch{
+      if(active())message('未能读取加密档案。请检查网络后重新扫码，或改用原始 JSON。现有档案已保留。');
+    }finally{clearTimeout(timeout);}
+  }
   function status(guide,b){
     if(!state)return null;
     const c=matched.get(guide.id);
@@ -548,7 +576,7 @@ window.createAccount = function({$, html:h, icon, normal, portrait, theme, relic
     return true;
   }
   reload();
-  return {show,reload,storageKey,status,focus,hasData:()=>!!state,play:id=>matched.get(id)?.play,panel(guide,b){
+  return {show,reload,restore,storageKey,status,focus,hasData:()=>!!state,play:id=>matched.get(id)?.play,panel(guide,b){
     const c=matched.get(guide.id);
     return c?comparison(selected?.id===guide.id && selected.key ? selected : c,guide,b,true):'';
   }};

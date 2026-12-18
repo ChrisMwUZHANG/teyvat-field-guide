@@ -6,3 +6,9 @@ __pycache__/
 GOODv3*.json
 good_export_*.json
 genshin_export_*.json
+
+# Keep device transfer credentials outside the public site
+*.url.txt
+*导入码*
+*手机导入*
+*角色档案*.json
