@@ -33,7 +33,15 @@ assert.equal(compare(['暴击率','60–70%'],stats,{暴击率:64}).tone,'met');
 assert.equal(compare(['暴击率（西风）','60%'],stats).status,'看条件');
 assert.equal(compare(['元素充能效率','150%（两次战技）'],stats).status,'看条件');
 assert.throws(()=>parse({characters:[]}));
-assert.throws(()=>parse({...input,characters:[person,person]}));
+const duplicate=parse({...input,characters:[person,person]});
+assert.equal(duplicate.roster.size,1);
+assert.equal(duplicate.data.characters.length,2);
+assert.deepEqual(estimate(duplicate.roster.get(person.key),guide).issues,[]);
+const conflict=parse({...input,characters:[person,{...person,level:50}],weapons:[weapon,weapon]});
+const restored=parse(conflict.data).roster.get(person.key);
+assert.equal(restored.records.length,2);
+assert(restored.conflict && restored.duplicates.has('weapon'));
+assert.deepEqual(estimate(restored,guide).stats,{});
 assert.throws(()=>parse({...input,characters:[{...person,constellation:10}]}));
 for(const change of [{weapons:null},{artifacts:artifacts.slice(1)},{artifacts:artifacts.concat(artifacts[0])},
   {weapons:[{...weapon,key:'__proto__'}]},{artifacts:[{...artifacts[0],slotKey:'invalid'}]}]){

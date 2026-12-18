@@ -42,23 +42,38 @@ window.TeyvatGood = (() => {
       if(!obj(c)||!text(c.key)||!isInt(c.level,1,100)||!isInt(c.constellation,0,6)||!isInt(c.ascension,0,6))
         throw Error('第 '+(i+1)+' 位角色缺少有效的名称、等级、命座或突破数据。请检查扫描结果。');
       const key=charKey(c.key), spec=lookup(tables.characters,key);
-      if(roster.has(key)) throw Error('角色重复，请检查扫描结果后重试。');
       const element=elemental(text(c.element)?c.element:c.key.replace(/^Traveler/i,'')) || '';
       const talent=Object.fromEntries(['auto','skill','burst'].map(k=>[k,isInt(c.talent?.[k],0,20)?c.talent[k]:null]));
       const row={key,level:c.level,ascension:c.ascension,constellation:c.constellation,talent,element};
       data.characters.push(row);
+      const previous=roster.get(key);
+      if(previous){
+        // Keep every scan in the saved export. Conflicting rows share one unresolved entry.
+        previous.records.push(row);
+        warnings.add(previous.name+' 有重复角色记录，按一个角色计数。');
+        if(!previous.conflict && JSON.stringify(previous.records[0])!==JSON.stringify(row)){
+          previous.conflict=true;
+          previous.issues.push('角色记录不一致');
+          warnings.add(previous.name+' 的等级、命座、元素或天赋不一致，已暂停自动估算。');
+        }
+        continue;
+      }
       const id=key==='Traveler' ? 'traveler-'+element : spec?.guide;
       if(!spec || !id) warnings.add('未匹配角色 '+c.key);
       if(key==='Traveler' && !element) warnings.add('旅行者没有元素记录，请手动选择形态');
-      roster.set(key,{...row,id,name:spec?.name || key, spec, weapon:null,artifacts:{},issues:[]});
+      roster.set(key,{...row,records:[row],duplicates:new Set(),id,name:spec?.name || key, spec, weapon:null,artifacts:{},issues:[]});
     }
     function attach(item,slot) {
       if(!item.location) return;
       const person=roster.get(item.location);
       if(!person) {warnings.add('装备归属未匹配到角色 '+item.location);return;}
       if(slot==='weapon' ? person.weapon : person.artifacts[slot]){
-        person.issues.push('同一部位出现重复装备');
-        warnings.add(person.name+' 的装备记录重复');
+        if(!person.duplicates.has(slot)){
+          const label=slot==='weapon'?'武器':slots[slot];
+          person.duplicates.add(slot);
+          person.issues.push(label+'归属冲突');
+          warnings.add(person.name+'有多件'+label+'记录，已保留全部装备，未自动选用。');
+        }
       } else if(slot==='weapon') person.weapon=item;
       else person.artifacts[slot]=item;
     }
@@ -98,7 +113,7 @@ window.TeyvatGood = (() => {
     const artifacts=Object.values(c.artifacts);
     if(artifacts.length!==5) issues.push('已读取 '+artifacts.length+'/5 件圣遗物');
     if(artifacts.some(a=>!own(tables.sets,a.setKey))) issues.push('套装未识别');
-    const stats={'角色等级':c.level,'护盾所需命座':c.constellation};
+    const stats=c.conflict ? {} : {'角色等级':c.level,'护盾所需命座':c.constellation};
     if(issues.length) return {stats,issues};
     const p={23:1};
     function add(block) {
@@ -132,7 +147,7 @@ window.TeyvatGood = (() => {
   }
   // Only resolve conditions we can infer from the equipped item or constellation.
   function conditionFor(label,c) {
-    if(!c) return null;
+    if(!c || c.conflict || c.duplicates?.size) return null;
     const w=c.weapon && lookup(tables.weapons,c.weapon.key);
     const cons=c.constellation;
     const condition=label.match(/（(.+)）/)?.[1] || (label==='西风暴击率'?'西风':'');
