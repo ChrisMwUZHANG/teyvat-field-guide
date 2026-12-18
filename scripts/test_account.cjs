@@ -101,3 +101,59 @@ assert.equal(pending.people.get(guide.id).checks.faults.length,0);
 matched.delete(members[3]);
 assert.equal(review().teams.length,0);
 console.log('Training, team availability and idle artifact tests passed.');
+
+require('../optimizer.js');
+async function testLoadout(){
+  const {pool,solve}=TeyvatOptimizer;
+  const loan={...idle,location:'Xiangling',level:18};
+  const zero={...idle,level:0,substats:[{key:'critRate_',value:50}]};
+  const snapshot=parse({...input,characters:[person,character('Xiangling')],artifacts:artifacts.concat(loan,zero)});
+  const c=snapshot.roster.get(person.key);
+  const before=JSON.stringify(snapshot.data);
+  const items=pool(snapshot,c,true);
+  assert.equal(items.length,6);
+  assert.equal(pool(snapshot,c,false).length,5);
+  const request={c,g:guide,b:gear,items,required:mainSets()};
+  const result=await solve(request);
+  assert.equal(result.after.artifacts.flower.location,'Xiangling');
+  assert.equal(result.after.artifacts.flower.level,18);
+  assert.equal(Object.keys(result.after.artifacts).length,5);
+  assert.equal(result.fixed,true);
+  assert.deepEqual(result.stats,estimate(result.after,guide).stats);
+  assert.equal(JSON.stringify(snapshot.data),before);
+  const free=await solve({...request,items:items.concat({...loan,location:''})});
+  assert.equal(free.after.artifacts.flower.location,'');
+  const absent=await solve({...request,items:items.filter(x=>x.slotKey!=='flower').concat(zero)});
+  assert.match(absent.error,/生之花/);
+  const partial=await solve({...request,c:{...c,artifacts:{}}});
+  assert.deepEqual(partial.stats,result.stats);
+  const conflict=await solve({...request,c:restored});
+  assert(conflict.error);
+  // Compare against all 3^5 combinations, including two separate 2-piece bonuses.
+  const variants=artifacts.map((a,i)=>[a,
+    {...a,setKey:'GladiatorsFinale',location:'',substats:[{key:'critRate_',value:5+i}]},
+    {...a,setKey:'WanderersTroupe',location:'Xiangling',substats:[{key:'critDMG_',value:20+i}]}
+  ]);
+  const b={...gear,stats:[['暴击率','64%'],['暴击伤害','160%'],['元素充能效率','250%'],['攻击力','2400']]};
+  const required=['GladiatorsFinale','WanderersTroupe'].map(key=>({name:table.sets[key].name,pieces:2}));
+  for(const mode of ['free','set']){
+    let best=Infinity;
+    function visit(pieces){
+      if(pieces.length<5){
+        for(const piece of variants[pieces.length])visit([...pieces,piece]);
+        return;
+      }
+      if(mode==='set' && required.some(s=>pieces.filter(x=>setName(x)===s.name).length<2))return;
+      const {stats}=estimate({...c,artifacts:Object.fromEntries(pieces.map(x=>[x.slotKey,x]))},guide);
+      const loss=b.stats.reduce((v,[k,t])=>v+Math.max(0,1-stats[k]/parseFloat(t))**2,0);
+      best=Math.min(best,loss);
+    }
+    visit([]);
+    const r=await solve({...request,b,required,mode,items:variants.flat()});
+    assert(!r.truncated);
+    assert.equal(r.loss,best);
+    assert.deepEqual(r.stats,estimate(r.after,guide).stats);
+  }
+  console.log('Five-slot optimization and exhaustive reference tests passed.');
+}
+testLoadout().catch(e=>{console.error(e);process.exitCode=1;});

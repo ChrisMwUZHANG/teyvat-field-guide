@@ -115,24 +115,41 @@ window.TeyvatGood = (() => {
     if(artifacts.some(a=>!own(tables.sets,a.setKey))) issues.push('套装未识别');
     const stats=c.conflict ? {} : {'角色等级':c.level,'护盾所需命座':c.constellation};
     if(issues.length) return {stats,issues};
-    const p={23:1};
-    function add(block) {
-      for(const [key,v] of Object.entries(block||{})) p[key]=(p[key]||0)+v;
+    const p=baseProps(c);
+    const pieces=new Map();
+    for(const a of artifacts){
+      const n=(pieces.get(a.setKey)||0)+1;
+      pieces.set(a.setKey,n);
+      if(n===2) addProps(p,tables.sets[a.setKey].bonus);
+      addProps(p,artifactProps(a));
     }
+    return {stats:panel(c,p,stats),issues};
+  }
+  function addProps(p,block){
+    for(const [k,v] of Object.entries(block||{})) p[k]=(p[k]||0)+v;
+  }
+  function artifactProps(a){
+    const p={[props[a.mainStatKey][0]]:mainValue(a)};
+    for(const sub of a.substats){
+      const k=props[sub.key][0];
+      p[k]=(p[k]||0)+sub.value/(sub.key.endsWith('_')?100:1);
+    }
+    return p;
+  }
+  function baseProps(c){
+    const w=c.weapon,weapon=tables.weapons[w.key];
+    const p={23:1};
+    const add=block=>addProps(p,block);
     function grow(spec,lv) {
       for(const [key,v] of Object.entries(spec.base))
         add({[key]:v*(tables.curves[spec.growth[key]]?.[lv-1]??1)});
     }
     grow(c.spec,c.level); add(c.spec.asc[c.ascension]);
     grow(weapon,w.level); add({4:weapon.asc[w.ascension]}); add(weapon.refine[w.refinement-1]);
-    const pieces=new Map();
-    for(const a of artifacts){
-      const n=(pieces.get(a.setKey)||0)+1;
-      pieces.set(a.setKey,n);
-      if(n===2) add(tables.sets[a.setKey].bonus);
-      add({[props[a.mainStatKey][0]]:mainValue(a)});
-      for(const sub of a.substats) add({[props[sub.key][0]]:sub.value/(sub.key.endsWith('_')?100:1)});
-    }
+    return p;
+  }
+  function panel(c,p,stats={}){
+    const w=c.weapon;
     const total=k=>p[k]*(1+(p[k+2]||0))+(p[k+1]||0);
     const hp=total(1), r=w.refinement-1;
     let atk=total(4);
@@ -143,7 +160,7 @@ window.TeyvatGood = (() => {
     Object.assign(stats,{'生命值':Math.round(hp),'攻击力':Math.round(atk),'基础攻击力':Math.round(p[4]),
       '防御力':Math.round(total(7)),'暴击率':pct(20),'暴击伤害':pct(22),'元素充能效率':pct(23),
       '元素精通':Math.round(p[28]||0),'治疗加成':pct(26),'物理伤害加成':pct(30)});
-    return {stats,issues};
+    return stats;
   }
   // Only resolve conditions we can infer from the equipped item or constellation.
   function conditionFor(label,c) {
@@ -181,10 +198,12 @@ window.TeyvatGood = (() => {
     const match=target.replace(/,/g,'').replace(/^约\s*/,'').replace(/^(\d)命$/,'$1').match(/^(\d+(?:\.\d+)?)%?(?:\s*[–~—-]\s*(\d+(?:\.\d+)?)%?)?\s*(?:起|即可|\+)?$/);
     if(!match || (label!==stat && condition==null)) return {...row,status:'看条件'};
     if(current==='—') return {...row,status:'待补充'};
-    const diff=Math.round((Number(match[1])-value)*10)/10;
+    row.stat=stat;
+    row.goal=Number(match[1]);
+    const diff=Math.round((row.goal-value)*10)/10;
     if(diff>0) return {...row,status:'差 '+diff+unit,tone:'low'};
     if(match[2] && value>Number(match[2])) return {...row,status:'高于区间',tone:'high'};
     return {...row,status:'达标',tone:'met'};
   }
-  return {slots,props,parse,lookup,estimate,compare,mainValue,editable,percent};
+  return {slots,props,parse,lookup,estimate,baseProps,artifactProps,panel,compare,mainValue,editable,percent};
 })();

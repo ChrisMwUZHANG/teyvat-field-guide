@@ -153,5 +153,5 @@ window.TeyvatPlanner = (() => {
     }
     return best;
   }
-  return {plan,replacement};
+  return {plan,replacement,allowed};
 })();

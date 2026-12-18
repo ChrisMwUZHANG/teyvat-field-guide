@@ -134,6 +134,90 @@ window.createAccount = function({$, html:h, icon, normal, portrait, theme, relic
   const reviewModes=['training','teams','advice'];
   const imageFor=g=>'<img class="plan-avatar" style="'+theme(g.element)+'" alt="" src="'+portrait(g)+'" loading="lazy">';
   const titleOf=m=>h(m.g.name)+' <small>'+(m.c.conflict?'待核对':m.c.level+' 级 · '+m.c.constellation+' 命')+'</small>';
+  let fitMode='set', borrow=true;
+  function fitPanel(){
+    const root=$('fit-panel');
+    const people=guides.filter(g=>matched.has(g.id));
+    if(!people.length){root.innerHTML='<p>请先导入图鉴中可识别的角色。</p>';return;}
+    let g=people.find(g=>g.id===selected?.id)||people[0];
+    let entry,run=0;
+    root.innerHTML='<div class="fit-title"><h2>圣遗物整套搭配</h2><label><input type="checkbox" id="fit-borrow" '+(borrow?'checked':'')+'> 包含其他角色的装备</label></div>'+
+      '<div class="fit-controls"><label>选择角色<select id="fit-person">'+people.map(x=>option(x.id,x.name,x===g)).join('')+'</select></label>'+
+      '<label>玩法与阵容<select id="fit-play"></select></label>'+
+      '<label>搭配偏好<select id="fit-mode">'+[['set','优先推荐套装和主词条'],['main','优先主词条 · 不限套装'],['free','只看面板 · 不限套装和主词条']].map(([k,v])=>option(k,v,fitMode===k)).join('')+'</select></label></div>'+
+      '<div id="fit-info"></div><div id="fit-result" aria-live="polite"></div>';
+    function select(){
+      g=charactersById.get($('fit-person').value);
+      const c=matched.get(g.id);
+      $('fit-play').innerHTML=index.get(g.id).map(({choice,gear},i)=>option(i,choice.build?gear.name:choice.name+' · '+gear.name,(c.play||0)===i)).join('');
+      update();
+    }
+    async function update(exhaustive=false){
+      const serial=++run, cancelled=()=>!root.isConnected||serial!==run;
+      const c=matched.get(g.id);
+      entry=index.get(g.id)[Number($('fit-play').value)];
+      const b=entry.gear;
+      const items=window.TeyvatOptimizer.pool(state,c,borrow);
+      const extra=items.filter(a=>a.location&&a.location!==c.key).length;
+      $('fit-info').innerHTML='<div class="plan-person">'+imageFor(g)+'<div><strong>'+titleOf({g,c})+'</strong>'+
+        '<small>'+h(c.weapon&&!c.duplicates.has('weapon')?weaponName(c.weapon)+' · '+c.weapon.level+' 级':'武器待核对')+'　'+h(b.set)+'</small></div>'+
+        '<button type="button" class="account-link" id="fit-guide">看图鉴 ›</button></div>'+
+        '<small>已强化 '+items.length+' 件可选，含他人装备 '+extra+' 件。排除 +0、未识别套装与归属冲突的圣遗物。</small>';
+      $('fit-guide').onclick=e=>open({...entry,c:g},e.currentTarget);
+      $('fit-result').innerHTML='<p class="account-caption">正在比较五个部位的组合…</p>';
+      await new Promise(done=>setTimeout(done,20));
+      if(cancelled())return;
+      if(exhaustive){
+        $('fit-result').innerHTML='<p class="account-caption">正在完整搜索，组合较多时可能耗时较长。<button class="account-link" id="fit-stop">停止并返回快速结果</button></p>';
+        $('fit-stop').onclick=()=>update();
+      }
+      try{
+        const result=await window.TeyvatOptimizer.solve({c,g,b,items,required:mainSets(b),mode:fitMode,cancelled,exhaustive});
+        if(cancelled())return;
+        $('fit-result').innerHTML=result.error?'<p class="account-alert">'+h(result.error)+'</p>':fitResult(c,g,b,result);
+        if(result.truncated)$('fit-complete').onclick=()=>update(true);
+      }catch(error){
+        if(!cancelled())$('fit-result').innerHTML='<p class="account-alert">未能完成计算，请检查导入数据或切换玩法。</p>';
+        console.error(error);
+      }
+    }
+    $('fit-person').onchange=select;
+    $('fit-play').onchange=()=>update();
+    $('fit-mode').onchange=e=>{fitMode=e.target.value;update();};
+    $('fit-borrow').onchange=e=>{borrow=e.target.checked;update();};
+    select();
+  }
+  function fitResult(c,g,b,{after,stats,fixed,mainMode,truncated}){
+    const old=G.estimate(c,g),manual=manualFor(c);
+    const rows=b.stats.map(pair=>({now:G.compare(pair,old.stats,manual,c),next:G.compare(pair,stats,{},after)}));
+    const gaps=rows.filter(x=>x.next.tone==='low');
+    const pieces=Object.values(after.artifacts);
+    const loans=pieces.filter(a=>a.location && a.location!==c.key);
+    const keep=pieces.filter(a=>a.location===c.key).length;
+    const counts=new Map();
+    for(const a of pieces)counts.set(setName(a),(counts.get(setName(a))||0)+1);
+    const sets=[...counts].filter(([,n])=>n>=2).map(([name,n])=>h(name)+' '+(n>=4?4:2)+'件').join(' + ');
+    const notices=[];
+    if(fitMode==='set'&&!fixed)notices.push('凑不齐推荐套装和主词条，已放宽套装限制。');
+    if(fitMode!=='free'&&!mainMode)notices.push('推荐主词条不齐，已放宽主词条限制。');
+    if(truncated)notices.push('组合较多，展示本次搜索找到的最佳方案，未遍历全部组合。');
+    if(old.issues.length)notices.push('当前装备不全，仅估算配装后面板。');
+    if(Object.keys(manual).length)notices.push('* 当前为手动校准值，配装后按扫描数据重新估算。');
+    const summary=gaps.length?'仍有 '+gaps.length+' 项低于下限':rows.some(x=>x.next.tone)?'可比较项均达到下限':'请结合玩法条件判断';
+    return '<div class="fit-layout"><div><div class="fit-heading"><h3>毕业面板对比</h3><span class="'+(gaps.length?'low':'met')+'">'+summary+'</span></div>'+
+      '<table class="compare"><thead><tr><th>属性</th><th>当前</th><th>配装后</th><th>图鉴目标</th></tr></thead><tbody>'+
+      rows.map(({now,next})=>'<tr><th>'+h(next.label)+'</th><td>'+h(now.current)+(now.manual?' *':'')+'</td><td class="'+next.tone+'"><b>'+h(next.current)+'</b><small>'+h(next.status)+'</small></td><td>'+h(next.target)+'</td></tr>').join('')+
+      '</tbody></table><p class="account-key">'+(sets||'散件 · 无两件套效果')+'</p>'+
+      (notices.length?'<p class="account-alert">'+notices.join(' ')+(truncated?' <button class="account-link" id="fit-complete">完整搜索 ›</button>':'')+'</p>':'')+
+      '<p class="account-caption">保留 '+keep+' 件 · 闲置 '+(5-keep-loans.length)+' 件 · 借用 '+loans.length+' 件</p>'+
+      (loans.length?'<p class="fit-warning">会拆下 '+[...new Set(loans.map(a=>h(wearer(a).name)))].join('、')+' 的装备，可能影响原有套装。</p>':'')+
+      '<details class="fit-about"><summary>如何比较面板</summary><p>按当前等级、武器和强化数值试算。将每项低于图鉴下限的差值除以下限，平方后相加，越小越好。高于区间不扣分。差距相同时，先少借用，再少换件。</p>'+
+      '<p>只比较能确定条件的静态属性，百分比差值为百分点。未计入临时增益和四件套触发效果，实际伤害还取决于玩法。'+h(b.panelBasis||'')+'</p></details></div>'+
+      '<div><div class="fit-heading"><h3>推荐五件</h3><span>当前佩戴者</span></div>'+
+      pieces.map(a=>'<div class="fit-piece">'+artifactLine(a,true)+'<div class="fit-owner">'+(a.location?owner(a)+'<span>'+h(wearer(a).name)+'</span>':'<span>闲置</span>')+
+        (a.location?'<small class="'+(a.location===c.key?'met':'low')+'">'+(a.location===c.key?'保留':'借用')+'</small>':'')+'</div></div>').join('')+
+      '<small>仅模拟搭配，不会更改游戏或导入的装备记录。</small></div></div>';
+  }
   function reviewView(){
     const review=window.TeyvatPlanner.plan({guides,index,matched,manualFor,mainSets,setName});
     const {rows,teams}=review;
@@ -165,6 +249,10 @@ window.createAccount = function({$, html:h, icon, normal, portrait, theme, relic
     const available=pair?pool.filter(t=>!t.members.some(m=>pair.members.some(other=>other.g.id===m.g.id))):pool;
     const options=flags.map(([k,title,fn])=>option(k,title+' · '+available.filter(fn).length,k===scope)).join('');
     $('account-workspace').innerHTML='<div class="plan-head"><p>'+help[mode]+'</p><div class="account-filter"><input id="plan-query" type="search" autocomplete="off" placeholder="'+(mode==='teams'?'搜索队员、阵容或反应':'搜索角色、玩法或属性')+'" aria-label="搜索培养建议或阵容" value="'+h(query)+'"><select id="plan-filter" aria-label="筛选">'+options+'</select></div></div><div id="plan-results"></div>';
+    if(mode==='advice'){
+      $('account-workspace').insertAdjacentHTML('afterbegin','<section id="fit-panel"></section><h2 class="fit-more">单件试换与培养建议</h2>');
+      fitPanel();
+    }
     const render=()=>{
       const filter=flags.find(f=>f[0]===scope)[2],term=normal(query);
       list=available.filter(filter).filter(x=>{
@@ -179,6 +267,7 @@ window.createAccount = function({$, html:h, icon, normal, portrait, theme, relic
         (!list.length?'<p class="account-hint">没有符合条件的结果，试试其他筛选条件。</p>':'')+
         (limit<list.length?button('more','继续查看','secondary-btn'):'');
     };
+    $('plan-filter').addEventListener('refresh',render);
     $('plan-filter').onchange=e=>{scope=e.target.value;limit=18;render();};
     $('plan-query').oninput=e=>{query=e.target.value;limit=18;render();};
     render();
@@ -212,7 +301,7 @@ window.createAccount = function({$, html:h, icon, normal, portrait, theme, relic
       (deficits?'<p class="low">面板　'+h(deficits)+'</p>':!m.complete?'<p>资料不全，待核对游戏面板。</p>':'<p>可直接比较的属性没有低于下限，另看玩法条件。</p>')+
       (!m.trained&&need?'<p>其余三人基础齐备，可补 '+m.near.length+' 队。例　'+h(need.members.map(x=>x.g.name).join('、'))+'</p>':'')+
       '<div class="plan-actions"><button class="account-link" data-ownteams="'+i+'">可组 '+m.teams.length+' 队 ›</button>'+
-      '<small>缺口按当前玩法估算</small></div></article>';
+      '<button class="account-link" data-fit="'+i+'">搭配五件 ›</button></div></article>';
   }
   function workspace(){
     if(reviewModes.includes(mode)){reviewView();return;}
@@ -407,6 +496,12 @@ window.createAccount = function({$, html:h, icon, normal, portrait, theme, relic
       const t=shown[Number(btn.dataset.team)];
       open({...t.entry,c:t.owner.g},btn,'team');return;
     }
+    if(btn.dataset.fit!==undefined){
+      selected=shown[Number(btn.dataset.fit)].c;
+      if(mode!=='advice'){mode='advice';query='';scope='';limit=18;show();}
+      else{$('fit-person').value=selected.id;$('fit-person').onchange();}
+      $('fit-panel').scrollIntoView({block:'start'});return;
+    }
     if(btn.dataset.inspect!==undefined){
       const m=shown[Number(btn.dataset.inspect)];
       selected=m.c;mode='characters';limit=state.roster.size;scope='';query='';pair=null;show();
@@ -421,7 +516,7 @@ window.createAccount = function({$, html:h, icon, normal, portrait, theme, relic
       pair=action==='pair'?shown[Number(btn.dataset.row)]:null;
       query='';if(scope!=='ready')scope='';limit=18;reviewView();$('account-workspace').scrollIntoView({block:'start'});return;
     }
-    if(action==='more'){if(reviewModes.includes(mode)){limit+=18;reviewView();}else{limit+=60;drawList();}}
+    if(action==='more'){if(reviewModes.includes(mode)){limit+=18;$('plan-filter').dispatchEvent(new Event('refresh'));}else{limit+=60;drawList();}}
     if(person!==undefined){
       selected=list[Number(person)];
       for(const item of body.querySelectorAll('[data-person]')) item.setAttribute('aria-pressed',String(item===btn));
