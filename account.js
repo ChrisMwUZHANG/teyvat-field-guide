@@ -522,8 +522,8 @@ window.createAccount = function({$, html:h, icon, normal, portrait, theme, relic
     if(action==='import') $('account-file').click();
     if(action==='clear'){
       pending='delete';
-      if(published)confirmAction('恢复网站档案','<p>将清除本机导入的档案和校准值，重新显示网站上发布的角色和装备。收藏不受影响。</p>','恢复网站档案');
-      else confirmAction('清除本地档案','<p>将移除本浏览器里的账号数据和手动校准值。收藏和电脑里的原文件会保留。</p>','确定清除');
+      if(published)confirmAction('恢复网站档案','<p>将清除本机导入的档案和校准值，重新显示网站上发布的角色和装备。</p>','恢复网站档案');
+      else confirmAction('清除本地档案','<p>将移除本浏览器里的账号数据和手动校准值。电脑里的原文件会保留。</p>','确定清除');
     }
     if(view && mode!==view){mode=view;query='';scope='';pair=null;limit=reviewModes.includes(view)?18:60;show();}
     if(btn.dataset.team!==undefined){

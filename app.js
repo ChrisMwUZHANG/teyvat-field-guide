@@ -28,15 +28,12 @@
   };
   const pageSize = 24;
   const defaultSort = 'new';
-  const bookmarkKey = 'teyvat-atlas:bookmarks:v1';
   const sessionId = String(Math.random());
   let limit = pageSize;
   let matches = [];
   let lastFilterKey = '';
   let lastTrigger = null;
   let activeGuide = '';
-  let noticeTimeout;
-  let saved = readSaved();
 
   function html(value) {
     return String(value ?? '').replace(/[&<>"']/g, (ch) => ({
@@ -55,18 +52,6 @@
   function theme(el) {
     const [, rgb, pale] = colors[el] || colors['共鸣'];
     return '--rgb:' + rgb + ';--pale:' + pale;
-  }
-  function readSaved() {
-    try {
-      const entries = JSON.parse(localStorage.getItem(bookmarkKey) || '[]');
-      return new Set(Array.isArray(entries) ? entries.filter((id) => charactersById.has(id)) : []);
-    } catch { return new Set(); }
-  }
-  function notice(message) {
-    clearTimeout(noticeTimeout);
-    $('toast').textContent = message;
-    $('toast').classList.add('on');
-    noticeTimeout = setTimeout(() => $('toast').classList.remove('on'), 1500);
   }
   function route() { return new URLSearchParams(location.hash.slice(1)); }
   function setParams(changes, pushDepth) {
@@ -111,7 +96,6 @@
     });
     const result = [];
     for (const c of atlas.characters) {
-      if (params.get('f') === '1' && !saved.has(c.id)) continue;
       if (element && c.element !== '共鸣' && c.element !== element) continue;
       if (rarity && c.rarity !== Number(rarity)) continue;
       if (weapon && c.weapon !== weapon) continue;
@@ -146,13 +130,6 @@
   }
   function portrait(c) {
     return 'assets/portraits/' + c.portrait + '.' + (c.portraitExt || 'webp');
-  }
-  function favoriteButton(c, inDetail = false) {
-    const marked = saved.has(c.id);
-    const label = (marked ? '取消收藏' : '收藏') + c.name;
-    return '<button type="button" class="' + (inDetail ? 'bookmark-detail' : 'card-save') +
-      '" data-save="' + c.id + '" aria-label="' + html(label) + '" title="' + html(label) +
-      '" aria-pressed="' + marked + '">' + icon('bookmark') + (inDetail ? '<span>' + (marked ? '已收藏' : '收藏') + '</span>' : '') + '</button>';
   }
   function stars(rarity) {
     return '<span class="stars" aria-label="' + rarity + '星">' + '★'.repeat(rarity) + '</span>';
@@ -208,7 +185,7 @@
       (c.element === '共鸣' ? '共鸣' : c.element) + ' · ' + c.weapon + '</span></span>' +
       '<span class="card-set">' + relicImage(set.name) + '<span>' + html(b.set) + '</span></span>' +
       '<span class="card-key"><span class="key-label">关键词条</span><span class="key-value">' + html(b.key) + '</span></span>' +
-      dateRow + '</span></button>' + favoriteButton(c) + '</article>';
+      dateRow + '</span></button></article>';
   }
   function drawCards() {
     const entries = matches.slice(0, limit);
@@ -216,28 +193,19 @@
     $('load-row').hidden = matches.length <= limit;
     $('page-count').textContent = '已显示 ' + entries.length + ' / ' + matches.length + ' 份档案';
   }
-  function updateBookmarksNav() {
-    $('saved-count').textContent = saved.size;
-    $('saved-count').hidden = saved.size === 0;
-  }
   const account = window.createAccount({ $, html, icon, normal, portrait, theme, relicImage, mainSets,
     guides:filtered(new URLSearchParams(),defaultSort).map(entry=>entry.c), charactersById, index,
     open:(entry,trigger,tab='panel')=>openGuide(entry.c.id,entry.ref,trigger,entry.choice.build?null:entry.choice.id,tab) });
   function drawCatalog(params) {
-    const favorites = params.get('f') === '1';
     const active = ['own','q', 'e', 'r', 'w', 'p'].some((k) => params.get(k));
     const personal = params.has('account');
     $('account').hidden = !personal;
     $('public-guide').hidden = personal;
     $('nav-account').classList.toggle('active',personal);
     $('nav-account').setAttribute('aria-pressed',String(personal));
-    updateBookmarksNav();
-    $('nav-saved').classList.toggle('active', favorites);
-    $('nav-all').classList.toggle('active', !favorites && !personal);
-    $('nav-saved').setAttribute('aria-pressed', String(favorites));
-    $('nav-all').setAttribute('aria-pressed', String(!favorites && !personal));
+    $('nav-all').classList.toggle('active', !personal);
+    $('nav-all').setAttribute('aria-pressed', String(!personal));
     if (personal) { account.show(); return; }
-    $('catalog-heading').textContent = favorites ? '我的收藏' : '角色档案';
     const query = params.get('q') || '';
     if ($('search').value !== query) $('search').value = query;
     $('clear-query').hidden = !query;
@@ -256,42 +224,11 @@
     $('result-count').textContent = matches.length + ' 份';
     drawCards();
     $('empty').hidden = matches.length !== 0;
-    if (!matches.length) {
-      const noFavorites = favorites && !saved.size;
-      $('empty').innerHTML = icon(noFavorites ? 'bookmark' : 'search') + '<h3>' +
-        (noFavorites ? '还没有收藏角色' : '未找到匹配的角色') + '</h3><p>' +
-        (noFavorites ? '点按角色卡右上角的书签，就能在这台设备上随时查看。' : '试试其他角色名、装备名，或放宽筛选条件。') +
-        '</p><button class="secondary-btn" data-empty-action="' + (noFavorites ? 'browse' : 'reset') + '">' +
-        (noFavorites ? '浏览角色图鉴' : '清空筛选') + '</button>';
-    }
-  }
-  function toggleSave(id) {
-    const c = charactersById.get(id);
-    if (!c) return;
-    if (saved.has(id)) saved.delete(id); else saved.add(id);
-    let persisted = true;
-    try { localStorage.setItem(bookmarkKey, JSON.stringify([...saved])); }
-    catch { persisted = false; }
-    const focusWasCard = document.activeElement?.dataset.save === id && !$('detail-dialog').open;
-    drawCatalog(route());
-    if ($('detail-dialog').open) {
-      const button = $('detail-inner').querySelector('.bookmark-detail');
-      if (button) {
-        button.setAttribute('aria-pressed', String(saved.has(id)));
-        button.setAttribute('aria-label', (saved.has(id) ? '取消收藏' : '收藏') + c.name);
-        button.title = button.getAttribute('aria-label');
-        button.querySelector('span').textContent = saved.has(id) ? '已收藏' : '收藏';
-      }
-    } else if (focusWasCard) {
-      const next = $('cards').querySelector('[data-save="' + id + '"]') || $('cards').querySelector('[data-save]') || $('nav-saved');
-      next.focus({ preventScroll: true });
-    }
-    notice(saved.has(id) ? '已收藏 ' + c.name + (persisted ? '' : '（本次浏览）') : '已取消收藏 ' + c.name);
   }
   function resetFilters() { setParams({ own:null, q:null, e:null, r:null, w:null, p:null }); }
-  function navigate(savedOnly) {
+  function navigate() {
     limit = pageSize;
-    setParams({ account:null, f:savedOnly ? '1' : null, own:null, q:null, e:null, r:null, w:null, p:null, c:null, b:null, t:null, l:null });
+    setParams({ account:null, own:null, q:null, e:null, r:null, w:null, p:null, c:null, b:null, t:null, l:null });
     window.scrollTo(0,0);
   }
 
@@ -333,7 +270,7 @@
       '<div class="detail-portrait"><img src="' + portrait(c) + '" alt=""></div>' +
       '<div class="detail-identity">' + stars(c.rarity) + '<h2 id="guide-name">' + html(c.name) + '</h2>' +
       '<p>' + elementImage(c.element) + html(c.element === '共鸣' ? '元素随旅行者' : c.element + '元素') +
-      '<i>·</i>' + html(c.weapon) + '<i>·</i>' + html(c.region) + '</p>' + releaseDate + '</div>' + favoriteButton(c, true) + '</header>' +
+      '<i>·</i>' + html(c.weapon) + '<i>·</i>' + html(c.region) + '</p>' + releaseDate + '</div></header>' +
       '<div id="detail-selection"></div>' +
       '<div class="detail-tabs" role="tablist" aria-label="角色档案分类">' + tabs.map(([id, title, symbol, shortTitle]) =>
         '<button type="button" role="tab" id="tab-' + id + '" data-tab="' + id + '" aria-label="' + title + '" aria-controls="guide-panel">' +
@@ -589,12 +526,17 @@
   }
   function sync() {
     const params = route();
+    if(params.has('f')){
+      params.delete('f');
+      const hash=params.toString();
+      history.replaceState(history.state,'',location.pathname+location.search+(hash?'#'+hash:''));
+    }
     if(params.has('restore')){
       // Old mobile links now open the published roster without keeping the fragment token.
       history.replaceState({atlasSession:sessionId,depth:0},'',location.pathname+'#own=owned');
       return sync();
     }
-    const fields = ['account','f','q','e','r','w','p','s','own'];
+    const fields = ['account','q','e','r','w','p','s','own'];
     const filterKey = JSON.stringify(fields.map((key) => params.get(key)));
     if (filterKey !== lastFilterKey) {
       limit = pageSize;
@@ -634,18 +576,13 @@
     }
     window.scrollTo(0,0);
   });
-  $('nav-all').addEventListener('click', () => navigate(false));
-  $('nav-saved').addEventListener('click', () => navigate(true));
-  $('brand-home').addEventListener('click', (event) => { event.preventDefault(); navigate(false); });
+  $('nav-all').addEventListener('click', navigate);
+  $('brand-home').addEventListener('click', (event) => { event.preventDefault(); navigate(); });
   document.querySelector('.skip-link').addEventListener('click', (event) => {
     event.preventDefault(); if (route().has('account')) { $('account-title').focus(); return; } $('catalog-heading').focus(); $('catalog-heading').scrollIntoView({block:'start'});
   });
   $('reset').addEventListener('click', resetFilters);
-  $('empty').addEventListener('click', (event) => {
-    const action = event.target.closest('[data-empty-action]')?.dataset.emptyAction;
-    if (action === 'browse') navigate(false);
-    if (action === 'reset') resetFilters();
-  });
+  $('clear-filters').addEventListener('click', resetFilters);
   $('load-more').addEventListener('click', (event) => {
     const firstNew = limit; limit += pageSize; drawCards();
     if (event.detail === 0) $('cards').querySelectorAll('.card-open')[firstNew]?.focus();
@@ -655,8 +592,6 @@
     if(control)setParams({own:control.dataset.own});
   });
   $('cards').addEventListener('click', (event) => {
-    const bookmark = event.target.closest('[data-save]');
-    if (bookmark) { toggleSave(bookmark.dataset.save); return; }
     const button = event.target.closest('[data-open]');
     if (button) openGuide(button.dataset.open, button.dataset.build, button, button.dataset.lineup,
       button.querySelector('.card-profile:not(.absent)')?'panel':null);
@@ -681,7 +616,6 @@
       setParams({ b:button.dataset.play === '0' ? null : button.dataset.play });
       $('detail-inner').querySelector('[data-play="' + button.dataset.play + '"]')?.focus({preventScroll:true});
     } else if (button.dataset.tab) setParams({ t:button.dataset.tab === 'build' ? null : button.dataset.tab });
-    else if (button.dataset.save) toggleSave(button.dataset.save);
     else if (button.dataset.teammate) openGuide(button.dataset.teammate, Number(button.dataset.mateBuild), null, button.dataset.lineup);
   });
   $('detail-dialog').addEventListener('change', (event) => {
@@ -720,9 +654,6 @@
   window.addEventListener('hashchange', sync);
   window.addEventListener('storage', (event) => {
     if (event.key === account.storageKey || event.key === null) { account.reload(); lastFilterKey=null;sync(); }
-    if (event.key === bookmarkKey || event.key === null) {
-      saved = readSaved(); drawCatalog(route()); activeGuide = ''; sync();
-    }
   });
   sync();
 })();
